@@ -1,0 +1,3958 @@
+<!doctype html>
+<html lang="ko" data-visualize-standalone>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/; style-src 'unsafe-inline' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/charts/; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>행렬과 대각화</title>
+<style>:root{color-scheme:light dark;background:light-dark(rgb(255 255 255), rgb(24 24 24))}html,body{margin:0}body{box-sizing:border-box;padding:1rem;background:inherit}iframe{display:block;width:100%;max-width:1100px;height:calc(100vh - 2rem);margin:0 auto;border:0}</style>
+
+</head>
+<body>
+<iframe id="codex-visualization" sandbox="allow-scripts" referrerpolicy="no-referrer" title="행렬과 대각화" data-srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;ko&quot; data-visualize-standalone&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;meta name=&quot;referrer&quot; content=&quot;no-referrer&quot;&gt;
+&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; script-src &#x27;unsafe-inline&#x27; &#x27;unsafe-eval&#x27; &#x27;wasm-unsafe-eval&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/; style-src &#x27;unsafe-inline&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/charts/; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot;&gt;
+&lt;title&gt;행렬과 대각화&lt;/title&gt;
+&lt;style&gt;:root {
+  color-scheme: light dark;
+  background-color: var(
+    --background,
+    var(--color-background-primary, light-dark(rgb(255 255 255), rgb(24 24 24)))
+  ) !important;
+
+  /* Agent-facing contract; keep in sync with SKILL.md. */
+  --background: var(
+    --color-background-primary,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --card: color-mix(in oklab, var(--foreground) 5%, var(--background));
+  --card-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --popover: var(
+    --color-background-secondary,
+    light-dark(rgb(255 255 255), rgb(45 45 45))
+  );
+  --popover-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --primary: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --primary-foreground: var(
+    --color-text-inverse,
+    light-dark(rgb(255 255 255), rgb(13 13 13))
+  );
+  --secondary: var(
+    --color-background-secondary,
+    light-dark(rgb(255 255 255 / 96%), rgb(54 54 54 / 96%))
+  );
+  --secondary-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --muted: color-mix(in srgb, var(--foreground) 10%, transparent);
+  --muted-foreground: var(
+    --color-text-secondary,
+    light-dark(rgb(26 28 31 / 49.4%), rgb(255 255 255 / 49.8%))
+  );
+  --accent: var(
+    --color-background-info,
+    light-dark(rgb(229 242 255), rgb(13 39 63))
+  );
+  --accent-foreground: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --destructive: var(
+    --color-text-warning,
+    light-dark(rgb(226 85 7), rgb(255 133 73))
+  );
+  --border: var(
+    --color-border-secondary,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+  --input: var(
+    --color-border-primary,
+    light-dark(
+      rgb(26 28 31 / 11.8%),
+      color-mix(in oklab, rgb(0 0 0) 10%, transparent)
+    )
+  );
+  --ring: var(
+    --color-ring-primary,
+    light-dark(rgb(51 156 255), rgb(131 195 255 / 76%))
+  );
+  --font-size-base: var(--font-text-md-size, 16px);
+  --blue: light-dark(rgb(51 156 255), rgb(51 156 255));
+  --orange: light-dark(rgb(226 85 7), rgb(251 106 34));
+  --green: light-dark(rgb(0 162 64), rgb(64 201 119));
+  --red: light-dark(rgb(224 46 42), rgb(255 103 100));
+  --purple: light-dark(rgb(146 79 247), rgb(173 123 249));
+  --yellow: light-dark(rgb(255 195 0), rgb(255 210 64));
+  --viz-series-1: var(--primary);
+  --viz-series-2: light-dark(rgb(243 136 59), rgb(245 154 86));
+  --viz-series-3: light-dark(rgb(93 201 119), rgb(116 213 139));
+  --viz-series-4: light-dark(rgb(235 119 177), rgb(240 143 192));
+  --viz-series-5: light-dark(rgb(155 121 236), rgb(170 145 239));
+  --viz-series-6: light-dark(rgb(58 185 177), rgb(90 203 194));
+
+  /* Internal implementation variables; not part of the agent contract. */
+  --font-sans:
+    -apple-system-body, ui-sans-serif, -apple-system, system-ui, &quot;Segoe UI&quot;,
+    Helvetica, &quot;Apple Color Emoji&quot;, Arial, sans-serif, &quot;Segoe UI Emoji&quot;,
+    &quot;Segoe UI Symbol&quot;;
+  --font-mono:
+    ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, &quot;Liberation Mono&quot;,
+    monospace;
+  --font-size-normal: max(11px, var(--font-size-base));
+  --font-size-tooltip: calc(var(--font-size-base) - 1px);
+  --font-size-small: max(11px, calc(var(--font-size-base) - 2px));
+  --font-size-h1: calc(var(--font-size-normal) * 1.7142857143);
+  --font-size-h2: calc(var(--font-size-normal) * 1.4285714286);
+  --font-size-h3: calc(var(--font-size-normal) * 1.2857142857);
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --icon-size: 16px;
+  --line-height-normal: calc(var(--font-size-normal) * 1.5);
+  --line-height-tooltip: calc(var(--font-size-tooltip) * 1.4285714286);
+  --line-height-small: calc(var(--font-size-small) + 4px);
+  --corner-shape: round;
+  --radius: var(--border-radius-lg, 8px);
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-full: 9999px;
+  --shadow-sm: 0 1px 2px -1px rgb(0 0 0 / 8%);
+  --checkmark-image: url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 17 17&#x27;%3E%3Cpath d=&#x27;M12.8961 3.64101C13.1297 3.41418 13.4984 3.37523 13.7779 3.56581C14.0571 3.75635 14.1554 4.11331 14.0299 4.41347L13.9615 4.53847L7.71151 13.7045C7.59411 13.8767 7.4063 13.9877 7.19881 14.0072C6.99136 14.0267 6.78564 13.9533 6.63826 13.806L2.88826 10.056L2.79842 9.9457C2.6192 9.67407 2.64927 9.30496 2.88826 9.06581C3.12738 8.82669 3.49647 8.79676 3.76815 8.97597L3.8785 9.06581L7.03084 12.2182L12.8053 3.74941L12.8961 3.64101Z&#x27;/%3E%3C/svg%3E&quot;);
+
+  /* Legacy aliases; not part of the current agent contract. */
+  --viz-bg: transparent;
+  --viz-panel: var(--card);
+  --viz-border: var(--border);
+  --viz-text: var(--foreground);
+  --viz-muted: var(--muted-foreground);
+  --viz-accent: var(--primary);
+  --viz-accent-text: var(--primary-foreground);
+  --viz-accent-bg: var(--accent);
+  --viz-font-size: var(--font-size-base);
+  --viz-warning: var(--destructive);
+}
+
+:root[data-theme=&quot;light&quot;] {
+  color-scheme: light;
+}
+
+:root[data-theme=&quot;dark&quot;] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html &gt; body {
+  /* Preserve MCP aliases for older inline renderers without creating :root cycles. */
+  --color-background-primary: var(
+    --background,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --color-text-primary: var(
+    --foreground,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --color-border-secondary: var(
+    --border,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+
+  margin: 0;
+  padding: var(--visualize-paint-gutter, 0px);
+  color: var(--foreground);
+  background: transparent !important;
+  font-family: var(--font-sans) !important;
+  -webkit-font-smoothing: antialiased;
+  font-size: var(--font-size-base);
+  line-height: calc(var(--font-size-base) * 1.625);
+  font-weight: var(--font-weight-normal);
+}
+
+.cursor-interaction {
+  cursor: var(--cursor-interaction, pointer);
+}
+
+a {
+  color: color-mix(in srgb, var(--viz-accent) 80%, var(--viz-text) 20%);
+  cursor: var(--cursor-interaction, pointer);
+  text-decoration: none;
+  text-underline-offset: 2px;
+  font-weight: inherit;
+}
+
+a:is(:hover, :focus-visible) {
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-thickness: 0.5px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin-block: 0;
+}
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+li,
+.table {
+  font-family: var(--font-sans);
+}
+
+h1 {
+  font-size: calc(var(--font-size-base) * 1.5);
+  line-height: 1.3333333333;
+}
+
+h2 {
+  font-size: calc(var(--font-size-base) * 1.25);
+  line-height: 1.4;
+}
+h3 {
+  font-size: calc(var(--font-size-base) * 1.125);
+  line-height: 1.5555555556;
+}
+h4 {
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+}
+h5,
+h6 {
+  font-size: var(--font-size-base);
+  line-height: calc(var(--font-size-base) * 1.625);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+b,
+strong,
+th {
+  font-weight: 600;
+}
+
+code:not(pre code) {
+  display: inline;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  corner-shape: var(--corner-shape);
+  background: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  word-break: break-word;
+}
+pre,
+pre code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.table {
+  width: 100%;
+  color: var(--foreground);
+  font: inherit;
+  text-align: start;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: calc(var(--font-size-base) * 0.875);
+  line-height: calc(var(--font-size-base) * 1.625);
+  font-family: var(--font-sans);
+}
+
+.table :is(th, td) {
+  padding-block: 10px;
+  padding-inline: 0 24px;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--border);
+  text-align: start;
+  vertical-align: top;
+  border-bottom-color: color-mix(in srgb, var(--foreground) 5%, transparent);
+}
+.table :is(th, td):not(:last-child) {
+  padding-inline-end: calc(var(--font-size-base) * 1.5);
+}
+
+.table-responsive &gt; .table :is(th, td) {
+  overflow-wrap: break-word;
+}
+
+.table :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+
+.table :is(caption, thead th) {
+  font-weight: 600;
+}
+
+.table thead :is(th, td) {
+  border-bottom-color: var(--border-strong, var(--input));
+  padding-block: calc(var(--font-size-base) / 2);
+  line-height: var(--font-size-base);
+}
+
+.table tbody tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+.table tbody :is(th, td) {
+  padding-block: calc(var(--font-size-base) * 0.625);
+}
+
+.table.table-sm :is(th, td) {
+  padding-block: 8px;
+}
+
+.table.table-sm :is(th, td):not(:last-child) {
+  padding-inline-end: 16px;
+}
+
+.table :is(.text-end, [align=&quot;right&quot;]) {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.table :is(.text-center, [align=&quot;center&quot;]) {
+  text-align: center;
+}
+
+.table .text-nowrap {
+  white-space: nowrap;
+}
+
+#widget {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  background: transparent !important;
+}
+
+.card {
+  min-width: 0;
+  padding: 12px;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  border-radius: var(--radius-2xl);
+  corner-shape: var(--corner-shape);
+  color: var(--card-foreground);
+  background: var(--card);
+}
+
+.widget {
+  min-width: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-lg);
+  corner-shape: var(--corner-shape);
+  box-shadow: 0 0 0 0.5px var(--border-strong, var(--border));
+  color: var(--foreground);
+  background: var(--background);
+}
+
+#widget &gt; :not(.card, .widget, .progress) {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.tooltip {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: min(
+    20rem,
+    var(--tooltip-available-width, calc(100vw - 10px)),
+    calc(100vw - 10px)
+  );
+  max-height: min(
+    var(--tooltip-available-height, calc(100vh - 10px)),
+    calc(100vh - 10px)
+  );
+  border: 1px solid var(--border);
+  corner-shape: var(--corner-shape);
+  overflow-wrap: break-word;
+  white-space: normal;
+  pointer-events: none;
+  user-select: none;
+  font-family: var(--font-sans);
+  padding: 5px 12px;
+  border-color: color-mix(
+    in oklab,
+    light-dark(var(--primary-foreground), var(--foreground)) 5%,
+    transparent
+  );
+  border-radius: var(--radius-2xl);
+  color: light-dark(var(--primary-foreground), var(--foreground));
+  background: light-dark(var(--foreground), var(--popover));
+  box-shadow: 0 8px 18px rgb(15 23 42 / 20%);
+  letter-spacing: -0.15px;
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+}
+
+.viz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(180px, 24%), 1fr));
+  gap: 10px;
+}
+
+.viz-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.viz-stat-value {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+.viz-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+hr {
+  width: 100%;
+  height: 1px;
+  margin-block: 6px;
+  border: 0;
+  background: var(--border);
+}
+
+.nav {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+}
+
+.progress {
+  display: flex;
+  height: 8px;
+  margin-block: calc((var(--line-height-normal, 1.5em) - 8px) / 2);
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+}
+
+.progress-bar:only-child {
+  border-radius: var(--radius-full);
+}
+
+.progress-bar {
+  height: 100%;
+  flex-shrink: 0;
+  border: 0;
+  background: var(--viz-series-1);
+}
+
+.viz-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  color: color-mix(in srgb, var(--foreground) 40%, var(--muted-foreground));
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  font-family: var(--font-sans);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 1;
+}
+
+small,
+.text-small {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+}
+
+.text-muted {
+  color: var(--muted-foreground);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.viz-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.viz-controls &gt; .form-label {
+  display: grid;
+  min-width: min(100%, 260px);
+  flex: 1 1 280px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin-bottom: 0;
+}
+
+.viz-controls &gt; .form-label &gt; :is(.form-control, .form-range, .form-select) {
+  grid-column: 1 / -1;
+}
+
+.btn,
+.nav-link,
+.form-check-input,
+.form-control,
+.form-range,
+.form-select {
+  font: inherit;
+}
+
+/* Match inline alignment without overriding a containing flex or grid layout. */
+.btn,
+.nav-link,
+.form-control,
+.form-select,
+.form-range,
+.form-check {
+  vertical-align: middle;
+}
+
+.btn,
+.nav-link {
+  --btn-size: calc(12px + 2 * var(--control-spacing, 12px));
+  appearance: button;
+  display: inline-flex;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0 8px;
+  -webkit-app-region: no-drag;
+  border: 1px solid var(--input);
+  corner-shape: var(--corner-shape);
+  cursor: var(--cursor-interaction, pointer);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-font-smoothing: inherit;
+  font-family: var(--font-sans);
+  height: fit-content;
+  min-height: var(--btn-size);
+  padding-inline: var(--control-spacing, 12px);
+  border-color: transparent;
+  border-radius: var(--radius-full);
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+}
+
+.btn {
+  border-color: var(--border);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+}
+
+/* Codex Button size=&quot;compact&quot;; appearance stays with the button variant. */
+.btn-sm {
+  --btn-size: 24px;
+  padding-inline: 8px;
+  font-size: calc(var(--font-size-base) * 12 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 12 / 16), 1px);
+  line-height: 16px;
+}
+
+.btn:is(.btn-block, .viz-tile) {
+  inline-size: 100%;
+}
+
+.btn.viz-tile {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+a.btn {
+  cursor: var(--cursor-interaction, pointer);
+  text-decoration: none;
+}
+
+.btn:not(:disabled):hover {
+  background: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.nav-link:not(:disabled):not([aria-disabled=&quot;true&quot;]):hover {
+  background: color-mix(in srgb, var(--foreground) 10%, transparent);
+}
+
+.btn-primary {
+  border-color: var(--border);
+  color: var(--primary-foreground);
+  background: var(--foreground);
+  background-clip: border-box;
+}
+
+.btn-primary .text-muted {
+  color: color-mix(in srgb, var(--primary-foreground) 50%, transparent);
+}
+
+.btn-primary:not(:disabled):hover {
+  background: color-mix(in srgb, var(--foreground) 80%, transparent);
+  background-clip: border-box;
+}
+
+.btn-ghost {
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.btn-ghost:not(:disabled):hover {
+  color: var(--muted-foreground);
+  background: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.nav-pills .nav-link {
+  min-width: 0;
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.nav-justified .nav-link {
+  flex: 1 1 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.nav-pills .nav-link.active {
+  color: var(--foreground);
+  background: var(--muted);
+}
+
+/* Shared preview chrome; product styles stay inside each variant. */
+.viz-dotted-background {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--foreground) 14%, transparent) 0.8px,
+    transparent 0.8px
+  );
+  background-position: center;
+  background-size: 16px 16px;
+}
+
+.viz-carousel {
+  position: relative;
+  min-width: 0;
+}
+
+.viz-carousel:has(&gt; .viz-carousel-controls) {
+  min-height: calc(60px + var(--viz-carousel-picker-height, 0px));
+  padding-bottom: 60px;
+}
+
+.viz-carousel &gt; [data-variant][hidden] {
+  display: none !important;
+}
+
+.viz-carousel &gt; [data-variant] {
+  isolation: isolate;
+}
+
+.viz-carousel-controls {
+  --viz-carousel-hover: light-dark(
+    color-mix(in srgb, var(--foreground) 5.4%, transparent),
+    color-mix(in srgb, var(--foreground) 7.8%, transparent)
+  );
+  position: absolute;
+  z-index: 2;
+  bottom: 8px;
+  left: 50%;
+  display: flex;
+  width: max-content;
+  /* Leave room for the host&#x27;s design-controls launcher at the trailing edge. */
+  max-width: calc(100% - 96px);
+  align-items: center;
+  gap: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-sans);
+  /* Match the settings dropdown chrome independently of the content font size. */
+  font-size: 13px;
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+  transform: translateX(-50%);
+  user-select: none;
+}
+
+/* Keep authored mockup button styles out of the shared carousel chrome. */
+.viz-carousel-controls button,
+.viz-carousel-picker &gt; summary {
+  display: flex !important;
+  height: auto !important;
+  min-height: 30px;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px;
+  padding: 0 6px !important;
+  -webkit-app-region: no-drag;
+  border: 0 !important;
+  border-radius: 14px !important;
+  color: inherit !important;
+  background: transparent !important;
+  font: inherit !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.viz-carousel-controls &gt; button,
+.viz-carousel-picker &gt; summary {
+  position: relative;
+  isolation: isolate;
+}
+
+.viz-carousel-controls &gt; button {
+  --icon-size: 16px;
+  width: 30px !important;
+  padding: 0 !important;
+}
+
+.viz-carousel-picker &gt; summary {
+  padding-inline: 12px !important;
+}
+
+.viz-carousel-controls .viz-carousel-caret {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  margin: 0;
+  color: inherit;
+  transform: rotate(180deg);
+}
+
+.viz-carousel-controls &gt; button &gt; svg,
+.viz-carousel-controls .viz-carousel-caret,
+.viz-carousel-count {
+  opacity: 0.5;
+}
+
+.viz-carousel-controls &gt; button::before,
+.viz-carousel-picker &gt; summary::before {
+  position: absolute;
+  z-index: -1;
+  inset: 3px;
+  border-radius: 12px;
+  content: &quot;&quot;;
+  pointer-events: none;
+}
+
+.viz-carousel-controls &gt; button:hover::before,
+.viz-carousel-picker &gt; summary:hover::before {
+  background: var(--viz-carousel-hover);
+}
+
+.viz-carousel-controls &gt; button,
+.viz-carousel-controls [data-lucide],
+.viz-carousel-controls .lucide {
+  flex-shrink: 0;
+}
+
+.viz-carousel-picker {
+  min-width: 0;
+}
+
+.viz-carousel-picker &gt; summary {
+  min-width: 0;
+  list-style: none;
+}
+
+.viz-carousel-picker &gt; summary::-webkit-details-marker {
+  display: none;
+}
+
+.viz-carousel-count {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.viz-carousel-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.viz-carousel-options {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 4px);
+  left: 0;
+  display: flex;
+  max-height: 240px;
+  flex-direction: column;
+  gap: 2px;
+  overflow: auto;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--background);
+  box-shadow: 0 4px 12px light-dark(rgb(0 0 0 / 6%), rgb(0 0 0 / 25%));
+}
+
+.viz-carousel-options &gt; button {
+  border-radius: max(0px, calc(var(--radius-lg) - 5px)) !important;
+  width: 100% !important;
+  min-height: 28px;
+  justify-content: flex-start !important;
+  padding: 4px 8px !important;
+  font-size: var(--font-size-small) !important;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.viz-carousel-options &gt; [aria-current=&quot;true&quot;],
+.viz-carousel-options &gt; button:hover {
+  background: var(--viz-carousel-hover) !important;
+}
+
+.btn:disabled,
+.nav-link:disabled,
+.nav-link[aria-disabled=&quot;true&quot;] {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+[data-lucide] {
+  stroke-width: 1.6;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--foreground);
+}
+
+.form-control {
+  display: block;
+  width: 100%;
+  padding: 0 8px;
+  outline: none;
+  border: 1px solid var(--input);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  padding-inline: calc(4px + var(--control-spacing, 12px) / 2);
+  border-color: var(--input);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--popover) 96%, transparent);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 1.4285714286;
+}
+.form-control:is(
+  [type=&quot;file&quot;],
+  [type=&quot;date&quot;],
+  [type=&quot;datetime-local&quot;],
+  [type=&quot;month&quot;],
+  [type=&quot;week&quot;],
+  [type=&quot;color&quot;]
+) {
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  line-height: 18px;
+}
+.form-control:is(
+  [type=&quot;date&quot;],
+  [type=&quot;datetime-local&quot;],
+  [type=&quot;month&quot;],
+  [type=&quot;week&quot;]
+) {
+  padding-inline: var(--control-spacing, 12px);
+}
+
+.form-control::placeholder {
+  color: var(--muted-foreground);
+}
+
+.form-control[type=&quot;file&quot;] {
+  overflow: hidden;
+  cursor: var(--cursor-interaction, pointer);
+  padding: 0;
+}
+
+.form-control[type=&quot;file&quot;]::file-selector-button {
+  padding: 0 8px;
+  border: 0;
+  border-right: 1px solid var(--input);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+  cursor: inherit;
+  font: inherit;
+  min-height: calc(10px + 2 * var(--control-spacing, 12px));
+  padding-inline: var(--control-spacing, 12px);
+  margin-inline-end: var(--control-spacing, 12px);
+}
+
+.form-control[type=&quot;file&quot;]:not(:disabled):hover::file-selector-button {
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.form-control-color[type=&quot;color&quot;] {
+  width: 40px;
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  padding: 3px;
+  cursor: var(--cursor-interaction, pointer);
+}
+
+.form-control-color[type=&quot;color&quot;]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.form-control-color[type=&quot;color&quot;]::-webkit-color-swatch {
+  border: 0;
+  border-radius: calc(var(--radius-lg) - 4px);
+  corner-shape: var(--corner-shape);
+}
+
+textarea.form-control {
+  height: auto;
+  resize: vertical;
+  min-height: 96px;
+  padding: 8px 10px;
+}
+
+.form-control:focus-visible {
+  border-color: var(--ring);
+  box-shadow: none;
+}
+.form-control:disabled {
+  color: var(--muted-foreground);
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  opacity: 1;
+}
+.form-control[aria-invalid=&quot;true&quot;] {
+  border-color: var(--red);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--red) 20%, transparent);
+}
+
+.form-control:disabled,
+.form-select:disabled {
+  cursor: not-allowed;
+}
+
+.form-select {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: fit-content;
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  margin: 0;
+  /* The secondary icon role is 14px at compact density and 16px at web density. */
+  --icon-size: calc(10px + var(--control-spacing, 12px) / 2);
+  /* Settings dropdowns retain a 12px inset and a 4px text-to-chevron gap. */
+  padding: 0 calc(16px + var(--icon-size)) 0 12px;
+  outline: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  background-color: var(--secondary);
+  background-image:
+    linear-gradient(
+      45deg,
+      transparent calc(50% - 0.6px),
+      var(--muted-foreground) calc(50% - 0.6px) calc(50% + 0.6px),
+      transparent calc(50% + 0.6px)
+    ),
+    linear-gradient(
+      135deg,
+      transparent calc(50% - 0.6px),
+      var(--muted-foreground) calc(50% - 0.6px) calc(50% + 0.6px),
+      transparent calc(50% + 0.6px)
+    );
+  background-position:
+    calc(100% - 12px - var(--icon-size) / 2) 50%,
+    calc(100% - 12px - var(--icon-size) * 0.18) 50%;
+  background-repeat: no-repeat;
+  background-size: calc(var(--icon-size) * 0.32) calc(var(--icon-size) * 0.32);
+  cursor: var(--cursor-interaction, default);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+}
+
+.form-select :is(option, optgroup) {
+  color: var(--popover-foreground);
+  background-color: var(--popover);
+}
+
+.form-select :is(option, optgroup):disabled {
+  color: var(--muted-foreground);
+}
+
+.form-select:not(:disabled):hover {
+  background-color: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.form-select:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+}
+.form-select:disabled {
+  opacity: 0.4;
+}
+
+.form-check {
+  display: flex;
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  align-items: center;
+  gap: 6px;
+}
+
+.form-check-input {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  margin: 0;
+  border: 1px solid var(--input);
+  color: var(--primary-foreground);
+  background-color: transparent;
+  cursor: var(--cursor-interaction, default);
+  transition:
+    background-color 150ms,
+    border-color 150ms,
+    box-shadow 150ms;
+}
+
+.form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;] {
+  corner-shape: round;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  width: calc(10px + var(--control-spacing, 12px) / 2);
+  height: calc(10px + var(--control-spacing, 12px) / 2);
+  border-color: var(--border-strong, var(--input));
+  border-radius: calc(var(--radius-sm) / 2);
+  background-color: transparent;
+  color: var(--foreground);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input:not(:disabled):not(:checked):hover {
+  background-color: var(--card);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;checkbox&quot;]:is(:checked, :indeterminate) {
+  border-color: var(--border-strong, var(--input));
+  background-color: color-mix(in srgb, var(--popover) 96%, transparent);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;checkbox&quot;]:checked::before {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--primary-foreground);
+  content: &quot;&quot;;
+  mask: var(--checkmark-image) center / 12px 12px no-repeat;
+  background-color: var(--foreground);
+}
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;checkbox&quot;]:indeterminate::before {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 65%;
+  height: 6.65%;
+  margin: auto;
+  border-radius: var(--radius-full);
+  background: var(--foreground);
+  mask: none;
+  content: &quot;&quot;;
+}
+
+.form-check-input[type=&quot;radio&quot;] {
+  border-radius: var(--radius-full);
+  width: 16px;
+  height: 16px;
+  border: 0;
+  box-shadow: inset 0 0 0 1px var(--input);
+}
+
+.form-check-input[type=&quot;radio&quot;]:checked {
+  border: 0;
+  background: radial-gradient(
+    circle,
+    var(--primary-foreground) 0 3px,
+    var(--foreground) 3px
+  );
+  box-shadow: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;]:focus-visible {
+  border-color: var(--ring);
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+}
+.form-check:not(.form-switch) .form-check-input[type=&quot;radio&quot;]:disabled,
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;radio&quot;]:disabled
+  + .form-check-label {
+  opacity: 0.5;
+}
+
+.form-switch .form-check-input:disabled,
+.form-switch .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.form-check-label {
+  color: var(--foreground);
+  cursor: var(--cursor-interaction, default);
+}
+
+.form-switch .form-check-input {
+  position: relative;
+  width: 32px;
+  height: 20px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+  box-shadow: none;
+  transition: background-color 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.form-switch .form-check-input::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 1px solid light-dark(var(--primary-foreground), var(--foreground));
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-sm);
+  content: &quot;&quot;;
+  transform: translate(2px, -50%);
+  transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
+  border-color: #fff;
+  background: #fff;
+}
+
+.form-switch .form-check-input:checked {
+  background: var(--blue);
+}
+
+.form-switch .form-check-input:checked::before {
+  transform: translate(14px, -50%);
+}
+
+.form-switch .form-check-input:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+  outline: none;
+}
+
+.form-range {
+  appearance: none;
+  display: block;
+  width: 100%;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  accent-color: var(--primary);
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  outline: none;
+  border-radius: var(--radius-full);
+  color: var(--foreground);
+  background: transparent;
+}
+
+.form-range::-webkit-slider-runnable-track {
+  background: var(--form-range-track, var(--border));
+  height: 2px;
+  border-radius: var(--radius-full);
+}
+
+.form-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  margin-top: -9px;
+  border-color: transparent;
+  background: currentColor;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Outline the native track and thumb, preserving the larger input hit area. */
+.form-range:focus-visible::-webkit-slider-runnable-track {
+  outline: 2px auto Highlight;
+  outline-color: -webkit-focus-ring-color;
+}
+
+.form-range::-moz-range-track {
+  background: var(--form-range-track, var(--border));
+  height: 2px;
+  border-radius: var(--radius-full);
+}
+
+.form-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  border-color: transparent;
+  background: currentColor;
+  box-shadow: var(--shadow-sm);
+}
+
+.form-range:focus-visible::-moz-range-thumb {
+  outline: 2px solid Highlight;
+  outline-offset: 2px;
+}
+
+.form-range:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.btn:not(.btn-primary, .viz-tile):is(
+  [aria-pressed=&quot;true&quot;],
+  [aria-selected=&quot;true&quot;],
+  .is-selected
+) {
+  border-color: transparent;
+  color: var(--primary-foreground);
+  background: var(--blue);
+}
+
+.btn.viz-tile:is([aria-pressed=&quot;true&quot;], [aria-selected=&quot;true&quot;], .is-selected) {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.btn:focus-visible,
+.nav-link:focus-visible {
+  outline-offset: 2px;
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.viz-carousel-controls :is(button, summary):focus-visible {
+  outline: 2px solid var(--ring) !important;
+  outline-offset: 2px !important;
+}
+
+/* Web recipes are the default, including on renderers without inline style queries. */
+@supports (border-radius: if(style(--corner-shape: round): 1px; else: 2px)) {
+  /* Match the host&#x27;s proportional text-sm scale at every text preference. */
+  .tooltip,
+  .viz-badge,
+  .btn,
+  .nav-link,
+  .form-control,
+  .form-select {
+    font-size: if(
+      style(--corner-shape: round): round(
+          nearest,
+          calc(var(--font-size-base) * 14 / 16),
+          1px
+        );
+        else: round(nearest, calc(var(--font-size-base) * 13 / 14), 1px)
+    );
+  }
+
+  .btn-sm {
+    font-size: if(
+      style(--corner-shape: round): round(
+          nearest,
+          calc(var(--font-size-base) * 12 / 16),
+          1px
+        );
+        else: round(nearest, calc(var(--font-size-base) * 12 / 14), 1px)
+    );
+  }
+
+  .btn,
+  .nav-link,
+  .form-select {
+    border-radius: if(
+      style(--corner-shape: round): var(--radius-full); else: var(--radius-lg)
+    );
+  }
+
+  .form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;] {
+    border-radius: if(
+      style(--corner-shape: round): calc(var(--radius-sm) / 2);
+        else: calc(var(--radius-lg) * 0.4)
+    );
+  }
+
+  .tooltip {
+    font-weight: if(
+      style(--corner-shape: round): 600; else: var(--font-weight-normal)
+    );
+  }
+}
+
+@media (pointer: coarse) {
+  .viz-carousel:has(&gt; .viz-carousel-controls) {
+    min-height: calc(76px + var(--viz-carousel-picker-height, 0px));
+    padding-bottom: 76px;
+  }
+
+  .btn,
+  .nav-link,
+  .viz-carousel-controls button,
+  .viz-carousel-picker &gt; summary,
+  .form-control,
+  .form-select {
+    --btn-size: 44px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* Keep small-screen WebKit from zooming when a text field receives focus. */
+  .form-control,
+  .form-select {
+    font-size: max(16px, calc(var(--font-size-base) * 14 / 16));
+    font-size: max(
+      16px,
+      round(nearest, calc(var(--font-size-base) * 14 / 16), 1px)
+    );
+  }
+  .form-control:is(
+    [type=&quot;file&quot;],
+    [type=&quot;date&quot;],
+    [type=&quot;datetime-local&quot;],
+    [type=&quot;month&quot;],
+    [type=&quot;week&quot;],
+    [type=&quot;time&quot;],
+    [type=&quot;color&quot;]
+  ) {
+    height: 44px;
+    min-height: 44px;
+    font-size: max(16px, calc(var(--font-size-base) * 14 / 16));
+    font-size: max(
+      16px,
+      round(nearest, calc(var(--font-size-base) * 14 / 16), 1px)
+    );
+  }
+
+  .form-control[type=&quot;file&quot;]::file-selector-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .form-control-color[type=&quot;color&quot;] {
+    width: 44px;
+    height: 44px;
+  }
+
+  .form-control:is(
+    [type=&quot;date&quot;],
+    [type=&quot;datetime-local&quot;],
+    [type=&quot;month&quot;],
+    [type=&quot;time&quot;],
+    [type=&quot;week&quot;]
+  ) {
+    min-width: 0;
+    max-width: 100%;
+    padding-block: 8px;
+  }
+
+  .form-check {
+    min-height: 44px;
+    padding-inline: 15px;
+  }
+
+  .form-check-input {
+    position: relative;
+  }
+
+  .form-check-input::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    content: &quot;&quot;;
+    transform: translate(-50%, -50%);
+  }
+
+  .form-check-label {
+    display: inline-flex;
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .form-range {
+    height: 44px;
+    touch-action: pan-y;
+  }
+}
+
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+#widget &gt; svg {
+  width: 100%;
+}
+
+/* Model-authored chart rules can otherwise stretch icons after these styles load. */
+svg.lucide {
+  display: block;
+  width: var(--icon-size) !important;
+  height: var(--icon-size) !important;
+  flex: none;
+  margin: 0 !important;
+  stroke-width: 1.6;
+}
+
+.text-warning,
+.text-destructive {
+  color: var(--destructive);
+}
+
+html&gt;body{padding:0}&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;script type=&quot;application/json&quot; id=&quot;codex-visualization-widget-state&quot;&gt;__CODEX_VISUALIZATION_WIDGET_STATE__&lt;/script&gt;
+&lt;script&gt;(() =&gt; {
+  const root = document.documentElement;
+  const mediaQuery = globalThis.matchMedia(&quot;(prefers-color-scheme: dark)&quot;);
+  const apply = Reflect.apply;
+  const isArray = Array.isArray;
+  const hasOwn = Object.hasOwn;
+  const parentWindow = globalThis.parent;
+  const stringify = JSON.stringify;
+  const parse = JSON.parse;
+  const encode = TextEncoder.prototype.encode.bind(new TextEncoder());
+  const initialStateElement = document.getElementById(
+    &quot;codex-visualization-widget-state&quot;,
+  );
+  const initialGlobals = parse(initialStateElement?.textContent ?? &quot;{}&quot;);
+  initialStateElement?.remove();
+  /** @type {Record&lt;string, unknown&gt; | null} */
+  let state = initialGlobals.widgetState ?? null;
+  const statePersistence = initialGlobals.statePersistence ?? &quot;none&quot;;
+  let nextStateRequestId = 0;
+  /** @type {Map&lt;number, { resolve: () =&gt; void; reject: (error: Error) =&gt; void; timeout: ReturnType&lt;typeof globalThis.setTimeout&gt;; serializedState: string }&gt;} */
+  const pendingStateWrites = new Map();
+  const persistenceError = () =&gt;
+    Object.assign(
+      new Error(&quot;The host could not persist the widget state update&quot;),
+      {
+        code: -32000,
+        data: { code: &quot;widget_state_persistence_failed&quot;, retryable: false },
+      },
+    );
+  /**
+   * @param {object} prototype
+   * @param {string} property
+   */
+  const getPrototypeGetter = (prototype, property) =&gt; {
+    // oxlint-disable-next-line typescript/unbound-method -- invoked through captured Reflect.apply
+    const getter = Object.getOwnPropertyDescriptor(prototype, property)?.get;
+    if (getter == null) {
+      throw new Error(`Missing ${property} getter`);
+    }
+    return getter;
+  };
+  const getMessageData = getPrototypeGetter(MessageEvent.prototype, &quot;data&quot;);
+  const getMessagePorts = getPrototypeGetter(MessageEvent.prototype, &quot;ports&quot;);
+  const getMessageSource = getPrototypeGetter(MessageEvent.prototype, &quot;source&quot;);
+  // oxlint-disable-next-line typescript/unbound-method -- captured before the untrusted fragment runs
+  const addHostMessageListener = MessagePort.prototype.addEventListener;
+  // oxlint-disable-next-line typescript/unbound-method -- captured before the untrusted fragment runs
+  const postHostMessage = MessagePort.prototype.postMessage;
+  // oxlint-disable-next-line typescript/unbound-method -- captured before the untrusted fragment runs
+  const startHostPort = MessagePort.prototype.start;
+  // oxlint-disable-next-line typescript/unbound-method -- captured before the untrusted fragment runs
+  const stopMessagePropagation = Event.prototype.stopImmediatePropagation;
+  /** @type {MessagePort | null} */
+  let hostPort = null;
+  const postToHost = (type, payload) =&gt; {
+    if (hostPort != null) {
+      apply(postHostMessage, hostPort, [{ type, ...payload }]);
+    }
+  };
+  const openExternal = ({ href }) =&gt; {
+    if (globalThis.navigator.userActivation?.isActive === true) {
+      postToHost(&quot;open-external&quot;, { href });
+    }
+  };
+  const sendFollowUpMessage = ({ context, prompt, title }) =&gt; {
+    if (globalThis.navigator.userActivation?.isActive === true) {
+      postToHost(&quot;follow-up&quot;, { context, prompt, title });
+    }
+    return Promise.resolve();
+  };
+  /**
+   * @param {Record&lt;string, unknown&gt; | ((previous: Record&lt;string, unknown&gt; | null) =&gt; Record&lt;string, unknown&gt;)} next
+   * @returns {Promise&lt;void&gt;}
+   */
+  const setWidgetState = async (next) =&gt; {
+    const nextState = typeof next === &quot;function&quot; ? next(state) : next;
+    if (
+      nextState == null ||
+      typeof nextState !== &quot;object&quot; ||
+      isArray(nextState)
+    ) {
+      throw new TypeError(&quot;Widget state must be a JSON object&quot;);
+    }
+    const inputState = stringify(
+      nextState,
+      (_key, /** @type {unknown} */ value) =&gt; {
+        if (
+          typeof value === &quot;undefined&quot; ||
+          typeof value === &quot;function&quot; ||
+          typeof value === &quot;symbol&quot; ||
+          (typeof value === &quot;number&quot; &amp;&amp; !Number.isFinite(value))
+        ) {
+          throw new TypeError(&quot;Widget state must be a JSON object&quot;);
+        }
+        return value;
+      },
+    );
+    const parsedState = parse(inputState);
+    if (
+      parsedState == null ||
+      typeof parsedState !== &quot;object&quot; ||
+      isArray(parsedState)
+    ) {
+      throw new TypeError(&quot;Widget state must be a JSON object&quot;);
+    }
+    const storedState = {
+      modelContent: null,
+      privateContent: null,
+      ...parsedState,
+    };
+    const serializedState = stringify(storedState);
+    if (encode(serializedState).length &gt; 16 * 1024) {
+      throw new TypeError(
+        &quot;Widget state must be a JSON object of at most 16 KiB&quot;,
+      );
+    }
+    if (
+      hasOwn(storedState, &quot;imageIds&quot;) &amp;&amp;
+      (!isArray(storedState.imageIds) ||
+        storedState.imageIds.some(
+          (/** @type {unknown} */ id) =&gt; typeof id !== &quot;string&quot;,
+        ))
+    ) {
+      throw new TypeError(&quot;Widget state imageIds must be an array of strings&quot;);
+    }
+    if (storedState.imageIds?.length &gt; 0) {
+      throw Object.assign(
+        new TypeError(&quot;Visualization state does not support image attachments&quot;),
+        { code: -32602, data: { code: &quot;images_unsupported&quot; } },
+      );
+    }
+    state = storedState;
+    globalThis.openai.widgetState = state;
+    globalThis.dispatchEvent(
+      new CustomEvent(&quot;openai:set_globals&quot;, {
+        detail: { globals: { widgetState: state } },
+      }),
+    );
+    if (statePersistence === &quot;none&quot;) {
+      throw persistenceError();
+    }
+    const id = ++nextStateRequestId;
+    return new Promise((resolve, reject) =&gt; {
+      const timeout = globalThis.setTimeout(() =&gt; {
+        pendingStateWrites.delete(id);
+        reject(persistenceError());
+      }, 30_000);
+      pendingStateWrites.set(id, { resolve, reject, timeout, serializedState });
+      postToHost(&quot;widget-state-write&quot;, { id, state: serializedState });
+    });
+  };
+  const mockElement = document.getElementById(&quot;codex-connector-mocks&quot;);
+  const connectorGlobals = {};
+  if (mockElement != null) {
+    const values = new Map(Object.entries(parse(mockElement.textContent)));
+    mockElement.remove();
+    connectorGlobals.visualizationData = {
+      updates: Array.from(values, ([name, value]) =&gt; ({
+        name,
+        revision: 1,
+        state: &quot;ready&quot;,
+        value: { type: &quot;json&quot;, value },
+      })),
+    };
+    connectorGlobals.visualization = {
+      /** @param {string} name @param {(value: unknown) =&gt; void} callback */
+      onData(name, callback) {
+        if (typeof callback !== &quot;function&quot;) {
+          throw new TypeError(&quot;onData requires a callback&quot;);
+        }
+        try {
+          callback(values.get(name));
+        } catch (error) {
+          // oxlint-disable-next-line no-console -- Keep authored callback failures local.
+          console.error(&quot;Live visualization data callback failed&quot;, error);
+        }
+        // A static preview delivers the current fixture once per subscription.
+        return () =&gt; {};
+      },
+    };
+  }
+  const syncTheme = () =&gt; {
+    const theme = mediaQuery.matches ? &quot;dark&quot; : &quot;light&quot;;
+    root.dataset.theme = theme;
+    globalThis.openai = {
+      ...globalThis.openai,
+      ...connectorGlobals,
+      openExternal,
+      sendFollowUpMessage,
+      setWidgetState,
+      theme,
+      visualizationStyleVariables: {},
+      visualizationTheme: theme,
+      widgetState: state,
+      statePersistence,
+      stateModelContext: &quot;none&quot;,
+    };
+    globalThis.dispatchEvent(
+      new CustomEvent(&quot;openai:set_globals&quot;, {
+        detail: { globals: globalThis.openai },
+      }),
+    );
+  };
+  const sendHeight = () =&gt; {
+    postToHost(&quot;height&quot;, {
+      height: Math.ceil(
+        Math.max(
+          document.body.scrollHeight,
+          document.body.getBoundingClientRect().height,
+        ),
+      ),
+    });
+  };
+
+  globalThis.addEventListener(
+    &quot;message&quot;,
+    (event) =&gt; {
+      const data = apply(getMessageData, event, []);
+      const ports = apply(getMessagePorts, event, []);
+      const source = apply(getMessageSource, event, []);
+      if (
+        hostPort != null ||
+        source !== parentWindow ||
+        typeof data !== &quot;object&quot; ||
+        data?.type !== &quot;codex-visualization-initialize&quot; ||
+        !isArray(ports) ||
+        ports.length !== 1
+      ) {
+        return;
+      }
+      apply(stopMessagePropagation, event, []);
+      const nextHostPort = ports[0];
+      try {
+        apply(addHostMessageListener, nextHostPort, [
+          &quot;message&quot;,
+          (event) =&gt; {
+            const data = apply(getMessageData, event, []);
+            if (typeof data === &quot;object&quot; &amp;&amp; data?.type === &quot;measure&quot;) {
+              sendHeight();
+            } else if (
+              typeof data === &quot;object&quot; &amp;&amp;
+              data?.type === &quot;widget-state-result&quot;
+            ) {
+              /** @type {unknown} */
+              const id = data.id;
+              if (typeof id !== &quot;number&quot;) {
+                return;
+              }
+              const pending = pendingStateWrites.get(id);
+              if (pending != null) {
+                pendingStateWrites.delete(id);
+                globalThis.clearTimeout(pending.timeout);
+                if (data.ok === true) {
+                  pending.resolve();
+                } else {
+                  pending.reject(persistenceError());
+                }
+              }
+            }
+          },
+        ]);
+        apply(startHostPort, nextHostPort, []);
+      } catch {
+        return;
+      }
+      hostPort = nextHostPort;
+      for (const [id, { serializedState }] of pendingStateWrites) {
+        postToHost(&quot;widget-state-write&quot;, { id, state: serializedState });
+      }
+      sendHeight();
+    },
+    { capture: true },
+  );
+  document.currentScript?.remove();
+  mediaQuery.addEventListener(&quot;change&quot;, syncTheme);
+  globalThis.addEventListener(&quot;click&quot;, (event) =&gt; {
+    if (event.defaultPrevented) {
+      return;
+    }
+    let element = null;
+    if (event.target instanceof globalThis.Element) {
+      element = event.target;
+    } else if (event.target instanceof globalThis.Node) {
+      element = event.target.parentElement;
+    }
+    const link = element?.closest(&quot;a[href]&quot;);
+    const href = link?.getAttribute(&quot;href&quot;);
+    if (href == null) {
+      return;
+    }
+    if (href.startsWith(&quot;#&quot;)) {
+      let id;
+      try {
+        id = decodeURIComponent(href.slice(1));
+      } catch {
+        return;
+      }
+      const target = id.length === 0 ? root : document.getElementById(id);
+      if (
+        target == null ||
+        globalThis.navigator.userActivation?.isActive !== true
+      ) {
+        return;
+      }
+      event.preventDefault();
+      postToHost(&quot;scroll-to&quot;, {
+        top: target.getBoundingClientRect().top + globalThis.scrollY,
+      });
+      return;
+    }
+    event.preventDefault();
+    openExternal({ href });
+  });
+  new ResizeObserver(sendHeight).observe(document.body);
+  syncTheme();
+})();
+&lt;/script&gt;
+&lt;div id=&quot;linear-diagonalization-explorer&quot;&gt;
+  &lt;h2&gt;행렬과 대각화&lt;/h2&gt;
+  &lt;div class=&quot;lv-workspace&quot;&gt;
+    &lt;section class=&quot;lv-settings&quot; aria-label=&quot;행렬 설정&quot;&gt;
+      &lt;label class=&quot;form-label&quot;&gt;수업 예제
+        &lt;select class=&quot;form-select&quot; data-preset&gt;
+          &lt;option value=&quot;&quot;&gt;직접 입력&lt;/option&gt;
+          &lt;optgroup label=&quot;2×2 행렬&quot;&gt;
+            &lt;option value=&quot;shear&quot; selected&gt;기울어진 고유기저&lt;/option&gt;
+            &lt;option value=&quot;identity&quot;&gt;항등행렬&lt;/option&gt;
+            &lt;option value=&quot;defective&quot;&gt;같은 고윳값, 다른 고유공간&lt;/option&gt;
+            &lt;option value=&quot;rotation&quot;&gt;평면의 90° 회전&lt;/option&gt;
+          &lt;/optgroup&gt;
+          &lt;optgroup label=&quot;3×3 행렬 · 고유평면&quot;&gt;
+            &lt;option value=&quot;symmetric&quot;&gt;평면에 수직인 고유직선&lt;/option&gt;
+            &lt;option value=&quot;oblique&quot;&gt;평면에 비스듬한 고유직선&lt;/option&gt;
+            &lt;option value=&quot;plane-only&quot;&gt;고유평면만 있는 경우&lt;/option&gt;
+            &lt;option value=&quot;line-projection&quot;&gt;직선으로의 사영&lt;/option&gt;
+          &lt;/optgroup&gt;
+          &lt;option value=&quot;rectangular&quot;&gt;3차원에서 평면으로&lt;/option&gt;
+        &lt;/select&gt;
+      &lt;/label&gt;
+      &lt;div class=&quot;lv-dimensions&quot;&gt;
+        &lt;label class=&quot;form-label&quot;&gt;행 수 m
+          &lt;select class=&quot;form-select&quot; data-m&gt;&lt;option&gt;1&lt;/option&gt;&lt;option selected&gt;2&lt;/option&gt;&lt;option&gt;3&lt;/option&gt;&lt;/select&gt;
+        &lt;/label&gt;
+        &lt;label class=&quot;form-label&quot;&gt;열 수 n
+          &lt;select class=&quot;form-select&quot; data-n&gt;&lt;option&gt;1&lt;/option&gt;&lt;option selected&gt;2&lt;/option&gt;&lt;option&gt;3&lt;/option&gt;&lt;/select&gt;
+        &lt;/label&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;lv-matrix-label&quot;&gt;&lt;b data-caption&gt;&lt;/b&gt;&lt;span class=&quot;text-small text-muted&quot;&gt;정수 −99~99&lt;/span&gt;&lt;/div&gt;
+      &lt;div data-matrix class=&quot;lv-matrix&quot; role=&quot;group&quot; aria-label=&quot;행렬 A의 성분&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;lv-actions viz-row&quot;&gt;
+        &lt;button class=&quot;btn&quot; type=&quot;button&quot; data-random&gt;무작위 행렬&lt;/button&gt;
+        &lt;button class=&quot;btn&quot; type=&quot;button&quot; data-symmetric&gt;무작위 대칭행렬&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;p data-error role=&quot;alert&quot; class=&quot;text-destructive text-small&quot; hidden&gt;&lt;/p&gt;
+    &lt;/section&gt;
+    &lt;section class=&quot;lv-scene&quot; aria-label=&quot;공간 시각화&quot;&gt;
+      &lt;div class=&quot;lv-scene-heading&quot;&gt;
+        &lt;b data-scene-heading&gt;&lt;/b&gt;
+        &lt;span data-rotation-hint class=&quot;text-small text-muted&quot; hidden&gt;드래그하여 회전&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div data-plots class=&quot;lv-plots&quot;&gt;
+        &lt;div class=&quot;lv-plot-wrap&quot;&gt;
+          &lt;div class=&quot;lv-plot-heading&quot;&gt;&lt;span data-input-heading&gt;&lt;/span&gt;&lt;span data-input-caption class=&quot;text-small text-muted&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+          &lt;svg data-input-plot class=&quot;lv-plot&quot; role=&quot;img&quot; aria-label=&quot;고유공간과 입력 공간 그림&quot;&gt;&lt;/svg&gt;
+        &lt;/div&gt;
+        &lt;div data-output-wrap class=&quot;lv-plot-wrap&quot; hidden&gt;
+          &lt;div class=&quot;lv-plot-heading&quot;&gt;&lt;span data-output-heading&gt;&lt;/span&gt;&lt;span data-output-caption class=&quot;text-small text-muted&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+          &lt;svg data-output-plot class=&quot;lv-plot&quot; role=&quot;img&quot; aria-label=&quot;출력 공간 그림&quot;&gt;&lt;/svg&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/div&gt;
+  &lt;div data-analysis class=&quot;lv-analysis&quot; aria-live=&quot;polite&quot;&gt;
+    &lt;div class=&quot;lv-results-heading&quot;&gt;
+      &lt;p data-polynomial class=&quot;tabular-nums&quot;&gt;&lt;/p&gt;
+      &lt;p data-verdict&gt;&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div data-eigen class=&quot;lv-eigen viz-row&quot;&gt;&lt;/div&gt;
+    &lt;p data-eigen-basis class=&quot;tabular-nums text-small&quot; hidden&gt;&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;section data-diagonalization class=&quot;lv-section&quot; aria-labelledby=&quot;lv-diagonalization-heading&quot; hidden&gt;
+    &lt;h3 id=&quot;lv-diagonalization-heading&quot;&gt;대각화&lt;/h3&gt;
+    &lt;p&gt;P의 각 열은 선택한 고유벡터입니다. D의 같은 위치에는 그 벡터의 고윳값이 들어갑니다.&lt;/p&gt;
+    &lt;div data-basis class=&quot;lv-basis tabular-nums&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
+    &lt;div data-columns class=&quot;lv-columns viz-row tabular-nums&quot; role=&quot;group&quot; aria-label=&quot;그림에서 강조할 고유벡터&quot;&gt;&lt;/div&gt;
+    &lt;details class=&quot;lv-edit&quot;&gt;
+      &lt;summary&gt;고유벡터 선택 바꾸기&lt;/summary&gt;
+      &lt;p class=&quot;text-small&quot;&gt;같은 고유공간의 기준 벡터를 몇 배씩 더할지 정하세요. 열 순서를 바꾸면 고윳값도 함께 이동합니다.&lt;/p&gt;
+      &lt;div data-editor&gt;&lt;/div&gt;
+      &lt;button class=&quot;btn btn-ghost&quot; type=&quot;button&quot; data-reset-basis&gt;처음 선택으로&lt;/button&gt;
+    &lt;/details&gt;
+    &lt;p data-basis-error class=&quot;text-destructive&quot; role=&quot;alert&quot; hidden&gt;&lt;/p&gt;
+  &lt;/section&gt;
+  &lt;div data-svd-container hidden&gt;
+    &lt;button class=&quot;btn&quot; type=&quot;button&quot; data-toggle-svd aria-controls=&quot;lv-svd-results&quot; aria-expanded=&quot;false&quot;&gt;특잇값 분해(SVD) 보기&lt;/button&gt;
+    &lt;section id=&quot;lv-svd-results&quot; data-svd-results class=&quot;lv-section&quot; aria-labelledby=&quot;lv-svd-heading&quot; hidden&gt;
+      &lt;h3 id=&quot;lv-svd-heading&quot;&gt;특잇값 분해&lt;/h3&gt;
+      &lt;p&gt;V의 열은 입력 방향, U의 열은 출력 방향입니다. Σ의 대각성분인 특잇값은 각 방향의 길이가 몇 배가 되는지 나타냅니다.&lt;/p&gt;
+      &lt;div data-svd-matrices class=&quot;lv-basis tabular-nums&quot;&gt;&lt;/div&gt;
+      &lt;div data-svd-vectors class=&quot;viz-row lv-actions&quot; role=&quot;group&quot; aria-label=&quot;그림에서 강조할 특이벡터&quot;&gt;&lt;/div&gt;
+      &lt;p data-svd-pair class=&quot;tabular-nums&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;
+    &lt;/section&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;style&gt;
+#linear-diagonalization-explorer {
+  --lv-in: var(--viz-series-1,var(--blue,var(--foreground)));
+  --lv-out: var(--viz-series-2,var(--orange,var(--foreground)));
+  --lv-space: var(--viz-series-3,var(--green,var(--foreground)));
+  --lv-space-b: var(--viz-series-4,var(--purple,var(--foreground)));
+  --lv-space-c: var(--viz-series-5,var(--red,var(--foreground)));
+  display: grid;
+  gap: calc(var(--font-size-base,14px) * .85);
+  color: var(--foreground);
+}
+#linear-diagonalization-explorer [hidden] { display: none !important; }
+#linear-diagonalization-explorer .lv-workspace { display: grid; grid-template-columns: minmax(230px, 16em) minmax(0,1fr); gap: 1.35em; }
+#linear-diagonalization-explorer .lv-settings { display: grid; gap: .55em; align-content: start; }
+#linear-diagonalization-explorer .lv-settings label { margin: 0; min-width: 0; }
+#linear-diagonalization-explorer .lv-dimensions { display: grid; grid-template-columns: 1fr 1fr; gap: .6em; }
+#linear-diagonalization-explorer .lv-scene { min-width: 0; }
+#linear-diagonalization-explorer .lv-scene-heading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25em .7em; }
+#linear-diagonalization-explorer .lv-matrix-label { display: flex; align-items: baseline; flex-wrap: wrap; gap: .55em; }
+#linear-diagonalization-explorer .lv-matrix {
+  display: grid;
+  width: max-content;
+  max-width: 100%;
+  grid-template-columns: repeat(var(--lv-cols),minmax(0,4.2em));
+  gap: .3em;
+  margin: 0;
+  padding: .2em .52em;
+  border-inline: 1px solid var(--foreground);
+}
+#linear-diagonalization-explorer .lv-actions,
+#linear-diagonalization-explorer .lv-eigen,
+#linear-diagonalization-explorer .lv-columns { gap: .45em; }
+#linear-diagonalization-explorer .lv-eigen i { display: inline-block; width: .57em; height: .57em; border-radius: 50%; flex: none; }
+#linear-diagonalization-explorer .lv-plots { display: grid; grid-template-columns: minmax(0,1fr); gap: .9em; }
+#linear-diagonalization-explorer .lv-plots.lv-two { grid-template-columns: repeat(2,minmax(0,1fr)); }
+#linear-diagonalization-explorer .lv-plot-heading { display: flex; justify-content: space-between; gap: .4em; align-items: baseline; flex-wrap: wrap; }
+#linear-diagonalization-explorer .lv-plot { display: block; width: 100%; height: 316px; overflow: hidden; }
+#linear-diagonalization-explorer .lv-plot[data-rotatable] {
+  cursor: grab;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+#linear-diagonalization-explorer .lv-plot[data-rotatable] &gt; * { pointer-events: none; }
+#linear-diagonalization-explorer .lv-plot[data-rotating] { cursor: grabbing; }
+#linear-diagonalization-explorer .lv-analysis { display: grid; gap: .6em; border-top: 1px solid var(--border); padding-top: .8em; }
+#linear-diagonalization-explorer .lv-analysis p { margin: 0; overflow-wrap: anywhere; }
+#linear-diagonalization-explorer .lv-results-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3em 1.2em; }
+#linear-diagonalization-explorer [data-verdict] { font-weight: 500; }
+#linear-diagonalization-explorer .lv-section {
+  display: grid;
+  gap: .55em;
+  border-top: 1px solid var(--border);
+  padding-top: .8em;
+}
+#linear-diagonalization-explorer .lv-section p { margin: 0; overflow-wrap: anywhere; }
+#linear-diagonalization-explorer [data-svd-results] { margin-top: .75em; }
+#linear-diagonalization-explorer [data-editor] { display: grid; gap: .55em; }
+#linear-diagonalization-explorer .lv-columns button { max-width: 100%; white-space: normal; }
+#linear-diagonalization-explorer .lv-edit { margin: .1em 0; }
+#linear-diagonalization-explorer .lv-edit[open] &gt; p { margin-block: .5em; }
+#linear-diagonalization-explorer .lv-edit-row {
+  display: grid;
+  gap: .35em;
+  border-top: 1px solid var(--border);
+  padding-block: .55em;
+}
+#linear-diagonalization-explorer .lv-edit-row p { overflow-wrap: anywhere; }
+#linear-diagonalization-explorer .lv-weights { display: flex; gap: .45em; flex-wrap: wrap; align-items: end; }
+#linear-diagonalization-explorer .lv-weights &gt; label { width: 5em; margin: 0; }
+#linear-diagonalization-explorer [data-reset-basis] { margin-top: .35em; }
+#linear-diagonalization-explorer .lv-basis { display: flex; gap: .45em 1em; flex-wrap: wrap; align-items: center; }
+#linear-diagonalization-explorer .lv-equation { display: inline-flex; gap: .38em; align-items: center; }
+#linear-diagonalization-explorer .lv-mini-matrix {
+  display: inline-grid;
+  grid-template-columns: repeat(var(--lv-mini-cols),auto);
+  gap: .05em .5em;
+  padding: .05em .4em;
+  border-inline: 1px solid var(--muted-foreground);
+  text-align: right;
+}
+#linear-diagonalization-explorer b { font-weight: 500; }
+#linear-diagonalization-explorer .lv-eigen button { display: inline-flex; align-items: center; gap: .35em; }
+@media (max-width: 720px) {
+  #linear-diagonalization-explorer .lv-workspace { grid-template-columns: minmax(0,1fr); }
+  #linear-diagonalization-explorer .lv-plot { height: 255px; }
+}
+@media (max-width: 470px) {
+  #linear-diagonalization-explorer .lv-plots.lv-two { grid-template-columns: minmax(0,1fr); }
+}
+&lt;/style&gt;
+&lt;script&gt;
+(function () {
+  &quot;use strict&quot;;
+  // getAngles(plot) provides this plot&#x27;s 3D state; call sync() when dimensions change.
+  function installPlotRotation(plotElements, getAngles, onRotate, onEnd = () =&gt; {}) {
+    const plotList = Array.from(plotElements);
+    const sensitivity = 0.55;
+    const wrap = degrees =&gt; ((degrees + 180) % 360 + 360) % 360 - 180;
+    const clampTilt = degrees =&gt; Math.max(-85, Math.min(85, degrees));
+    let drag = null;
+    let frame = null;
+
+    function drawPending() {
+      frame = null;
+      if (!drag?.pending || !getAngles(drag.plot).enabled) return;
+      const { az, tilt } = drag.pending;
+      drag.pending = null;
+      if (az === drag.applied.az &amp;&amp; tilt === drag.applied.tilt) return;
+      drag.applied = { az, tilt };
+      drag.changed = true;
+      onRotate(az, tilt);
+    }
+
+    function update(event) {
+      drag.pending = {
+        az: wrap(drag.startAz + (event.clientX - drag.startX) * sensitivity),
+        tilt: clampTilt(drag.startTilt - (event.clientY - drag.startY) * sensitivity)
+      };
+    }
+
+    function finish(event) {
+      if (!drag || (event &amp;&amp; (event.currentTarget !== drag.plot || event.pointerId !== drag.id))) return;
+      if (event?.type === &#x27;pointerup&#x27;) update(event);
+      if (frame !== null) cancelAnimationFrame(frame);
+      drawPending();
+      const { plot, id, changed } = drag;
+      drag = null;
+      plot.removeAttribute(&#x27;data-rotating&#x27;);
+      if (plot.hasPointerCapture(id)) plot.releasePointerCapture(id);
+      if (changed) onEnd();
+    }
+
+    function start(event) {
+      const plot = event.currentTarget;
+      const { enabled, az, tilt } = getAngles(plot);
+      if (drag || !enabled || event.button !== 0 || event.isPrimary === false) return;
+      event.preventDefault();
+      plot.setPointerCapture(event.pointerId);
+      drag = {
+        plot, id: event.pointerId, startAz: az, startTilt: tilt,
+        startX: event.clientX, startY: event.clientY,
+        applied: { az, tilt }, pending: null, changed: false
+      };
+      plot.setAttribute(&#x27;data-rotating&#x27;, &#x27;&#x27;);
+    }
+
+    function move(event) {
+      if (!drag || event.currentTarget !== drag.plot || event.pointerId !== drag.id) return;
+      if (!getAngles(drag.plot).enabled || (event.pointerType === &#x27;mouse&#x27; &amp;&amp; (event.buttons &amp; 1) === 0)) {
+        finish(event);
+        return;
+      }
+      update(event);
+      if (frame === null) frame = requestAnimationFrame(drawPending);
+    }
+
+    for (const plot of plotList) {
+      plot.addEventListener(&#x27;pointerdown&#x27;, start);
+      plot.addEventListener(&#x27;pointermove&#x27;, move);
+      plot.addEventListener(&#x27;pointerup&#x27;, finish);
+      plot.addEventListener(&#x27;pointercancel&#x27;, finish);
+      plot.addEventListener(&#x27;lostpointercapture&#x27;, finish);
+    }
+
+    function sync() {
+      for (const plot of plotList) {
+        const { enabled } = getAngles(plot);
+        plot.toggleAttribute(&#x27;data-rotatable&#x27;, enabled);
+        plot.style.touchAction = enabled ? &#x27;none&#x27; : &#x27;&#x27;;
+      }
+      if (drag &amp;&amp; !getAngles(drag.plot).enabled) finish();
+    }
+    sync();
+    return sync;
+  }
+  // A choice {group, weights} selects the linear combination of the supplied
+  // basis for eig[group]. Columns appear in the order of choices.
+  function defaultEigenbasisChoices(eig) {
+    return eig.flatMap((entry, group) =&gt;
+      entry.basis.map((_, column) =&gt; ({
+        group,
+        weights: entry.basis.map((_, i) =&gt; Number(i === column))
+      }))
+    );
+  }
+
+  function editEigenbasis(eig, choices) {
+    const fail = (reason, column = null) =&gt; ({ ok: false, reason, column });
+    const n = eig.find(entry =&gt; entry.basis.length)?.basis[0]?.length;
+    if (![1, 2, 3].includes(n) || eig.reduce((sum, entry) =&gt; sum + entry.basis.length, 0) !== n) {
+      return fail(&quot;not-diagonalizable&quot;);
+    }
+    if (!Array.isArray(choices) || choices.length !== n) return fail(&quot;count&quot;);
+
+    const columns = [], directions = [], values = [], lengths = [];
+    const counts = eig.map(() =&gt; 0);
+    for (let j = 0; j &lt; n; j++) {
+      const { group, weights } = choices[j] ?? {};
+      if (!Number.isInteger(group) || !eig[group]) return fail(&quot;group&quot;, j);
+      const { value, basis } = eig[group];
+      if (!Array.isArray(weights) || weights.length !== basis.length || !weights.every(Number.isFinite)) {
+        return fail(&quot;weights&quot;, j);
+      }
+      counts[group]++;
+      const vector = Array.from({ length: n }, (_, i) =&gt;
+        basis.reduce((sum, v, k) =&gt; sum + v[i] * weights[k], 0)
+      );
+      if (!vector.every(Number.isFinite)) return fail(&quot;numerical-range&quot;, j);
+      const scale = Math.max(...vector.map(Math.abs));
+      if (scale === 0) return fail(&quot;zero&quot;, j);
+      const scaled = vector.map(x =&gt; x / scale);
+      const length = Math.hypot(...scaled);
+      const actualLength = scale * length;
+      if (!Number.isFinite(actualLength)) return fail(&quot;numerical-range&quot;, j);
+      columns.push(vector);
+      directions.push(scaled.map(x =&gt; x / length));
+      values.push(value);
+      lengths.push(actualLength);
+    }
+    if (counts.some((count, group) =&gt; count !== eig[group].basis.length)) return fail(&quot;group-count&quot;);
+
+    const inner = (a, b) =&gt; a.reduce((sum, x, i) =&gt; sum + x * b[i], 0);
+    const ortho = [];
+    for (const [j, direction] of directions.entries()) {
+      let residual = direction.slice();
+      // Reorthogonalize once, so dependence is measured on unit directions and
+      // is not accidentally inferred from a column&#x27;s original scale.
+      for (let pass = 0; pass &lt; 2; pass++) {
+        for (const q of ortho) {
+          const coefficient = inner(q, residual);
+          residual = residual.map((x, i) =&gt; x - coefficient * q[i]);
+        }
+      }
+      const length = Math.hypot(...residual);
+      if (length &lt;= 64 * Number.EPSILON * n) return fail(&quot;dependent&quot;, j);
+      ortho.push(residual.map(x =&gt; x / length));
+    }
+    const orthonormal = lengths.every(length =&gt; Math.abs(length - 1) &lt;= 1e-10)
+      &amp;&amp; directions.every((v, i) =&gt; directions.slice(0, i).every(u =&gt; Math.abs(inner(u, v)) &lt;= 1e-10));
+    return {
+      ok: true,
+      P: Array.from({ length: n }, (_, i) =&gt; columns.map(v =&gt; v[i])),
+      D: values.map((value, i) =&gt; values.map((_, j) =&gt; i === j ? value : 0)),
+      columns,
+      values,
+      directions,
+      lengths,
+      orthonormal
+    };
+  }
+
+  // Real full SVD for the explorer&#x27;s 1–3 dimensional integer matrices.
+  const fullSvd = (() =&gt; {
+    const transpose = (a) =&gt; a[0].map((_,i)=&gt;a.map(row=&gt;row[i]));
+    const dot = (x,y) =&gt; x.reduce((sum,v,i)=&gt;sum+v*y[i],0);
+    const norm = (x) =&gt; Math.hypot(...x);
+    const standard = (n,j) =&gt; Array.from({length:n},(_,i)=&gt;+(i===j));
+    const fromColumns = (cols) =&gt; transpose(cols);
+
+    function exactRank(a) {
+      const m=a.length, n=a[0].length;
+      if (m===3 &amp;&amp; n===3) {
+        const [x,y,z]=a;
+        const determinant=x[0]*(y[1]*z[2]-y[2]*z[1])
+          -x[1]*(y[0]*z[2]-y[2]*z[0])+x[2]*(y[0]*z[1]-y[1]*z[0]);
+        if (determinant!==0) return 3;
+      }
+      for (let i=0;i&lt;m;i++) for (let j=i+1;j&lt;m;j++) {
+        for (let k=0;k&lt;n;k++) for (let l=k+1;l&lt;n;l++) {
+          if (a[i][k]*a[j][l]!==a[i][l]*a[j][k]) return 2;
+        }
+      }
+      return +a.some(row=&gt;row.some(x=&gt;x!==0));
+    }
+
+    function remainingDirection(cols, n) {
+      let selected = null;
+      let best = -1;
+      for (let j=0;j&lt;n;j++) {
+        let w=standard(n,j);
+        for (let pass=0;pass&lt;2;pass++) for (const u of cols) {
+          const projection=dot(w,u);
+          w=w.map((x,i)=&gt;x-projection*u[i]);
+        }
+        const length=norm(w);
+        if (length&gt;best) {
+          selected=w;
+          best=length;
+        }
+      }
+      return selected.map(x=&gt;x/best);
+    }
+
+    // Rotate two columns so their dot product becomes zero. Applying the
+    // same rotations to V maintains B = A V without forming Aᵀ A.
+    function orthogonalizeColumns(B,V) {
+      for (let sweep=0;sweep&lt;36;sweep++) {
+        let changed=false;
+        for (let j=0;j&lt;B.length;j++) for (let k=j+1;k&lt;B.length;k++) {
+          const bj=B[j], bk=B[k];
+          const alpha=dot(bj,bj), beta=dot(bk,bk), gamma=dot(bj,bk);
+          if (Math.abs(gamma)&lt;=12*Number.EPSILON*Math.sqrt(alpha)*Math.sqrt(beta)) continue;
+          const tau=(beta-alpha)/(2*gamma);
+          const t=(tau&lt;0?-1:1)/(Math.abs(tau)+Math.hypot(1,tau));
+          const c=1/Math.hypot(1,t), s=c*t;
+          const vj=V[j], vk=V[k];
+          B[j]=bj.map((x,i)=&gt;c*x-s*bk[i]);
+          B[k]=bk.map((x,i)=&gt;s*bj[i]+c*x);
+          V[j]=vj.map((x,i)=&gt;c*x-s*vk[i]);
+          V[k]=vk.map((x,i)=&gt;s*vj[i]+c*x);
+          changed=true;
+        }
+        if (!changed) return;
+      }
+    }
+
+    function solveTall(A) {
+      const m=A.length, n=A[0].length;
+      const B=transpose(A);
+      const right=Array.from({length:n},(_,j)=&gt;standard(n,j));
+      orthogonalizeColumns(B,right);
+      const lengths=B.map(norm);
+      const order=lengths.map((_,j)=&gt;j).sort((a,b)=&gt;lengths[b]-lengths[a]);
+      const rank=exactRank(A);
+      const values=order.map((j,i)=&gt;i&lt;rank?lengths[j]:0);
+      const left=order.slice(0,rank).map(j=&gt;B[j].map(x=&gt;x/lengths[j]));
+      while (left.length&lt;m) left.push(remainingDirection(left,m));
+      return {U:fromColumns(left),V:fromColumns(order.map(j=&gt;right[j])),values,rank};
+    }
+
+    return function fullSvd(A) {
+      const m=A.length, n=A[0].length;
+      const factors=solveTall(m&gt;=n?A:transpose(A));
+      const {values,rank}=factors;
+      const U=m&gt;=n?factors.U:factors.V;
+      const V=m&gt;=n?factors.V:factors.U;
+      const S=Array.from({length:m},(_,i)=&gt;Array.from({length:n},(_,j)=&gt;i===j?values[i]:0));
+      let error=0;
+      for (let i=0;i&lt;m;i++) for (let j=0;j&lt;n;j++) {
+        const entry=values.reduce((sum,sigma,k)=&gt;sum+sigma*U[i][k]*V[j][k],0);
+        error=Math.max(error,Math.abs(A[i][j]-entry));
+      }
+      return {U,S,V,values,rank,error};
+    };
+  })();
+  const analyze = (() =&gt; {
+    const absInt = x =&gt; x &lt; 0n ? -x : x;
+    const gcd = (a, b) =&gt; {
+      a = absInt(a);
+      b = absInt(b);
+      while (b !== 0n) [a, b] = [b, a % b];
+      return a;
+    };
+    const primitive = row =&gt; {
+      const common = row.reduce(gcd, 0n);
+      if (common === 0n) return row;
+      const sign = row.find(x =&gt; x !== 0n) &lt; 0n ? -1n : 1n;
+      return row.map(x =&gt; x / (sign * common));
+    };
+
+    function exactSpaces(matrix) {
+      const n = matrix[0].length;
+      const rows = matrix.map(row =&gt; primitive(row.map(BigInt)));
+      const pivotColumns = [];
+      for (let col = 0; col &lt; n &amp;&amp; pivotColumns.length &lt; rows.length; col++) {
+        const k = pivotColumns.length;
+        const next = rows.findIndex((row, i) =&gt; i &gt;= k &amp;&amp; row[col] !== 0n);
+        if (next &lt; 0) continue;
+        [rows[k], rows[next]] = [rows[next], rows[k]];
+        const pivot = rows[k][col];
+        for (let i = 0; i &lt; rows.length; i++) {
+          if (i === k || rows[i][col] === 0n) continue;
+          const factor = rows[i][col];
+          rows[i] = primitive(rows[i].map((x, j) =&gt; pivot * x - factor * rows[k][j]));
+        }
+        pivotColumns.push(col);
+      }
+
+      const kernel = [];
+      for (let col = 0; col &lt; n; col++) {
+        if (pivotColumns.includes(col)) continue;
+        let common = 1n;
+        for (let i = 0; i &lt; pivotColumns.length; i++) {
+          if (rows[i][col] === 0n) continue;
+          const pivot = absInt(rows[i][pivotColumns[i]]);
+          common = common / gcd(common, pivot) * pivot;
+        }
+        const vector = Array(n).fill(0n);
+        vector[col] = common;
+        pivotColumns.forEach((p, i) =&gt; {
+          vector[p] = -rows[i][col] * common / rows[i][p];
+        });
+        kernel.push(primitive(vector).map(Number));
+      }
+      return { kernel, image: pivotColumns.map(col =&gt; matrix.map(row =&gt; row[col])) };
+    }
+
+    function characteristic(matrix) {
+      const a = matrix.map(row =&gt; row.map(BigInt));
+      const n = a.length;
+      const tr = a.reduce((sum, row, i) =&gt; sum + row[i], 0n);
+      if (n === 1) return [1n, -tr];
+      let minors = 0n;
+      for (let i = 0; i &lt; n; i++) {
+        for (let j = i + 1; j &lt; n; j++) minors += a[i][i] * a[j][j] - a[i][j] * a[j][i];
+      }
+      if (n === 2) return [1n, -tr, minors];
+      const determinant = a[0][0] * (a[1][1] * a[2][2] - a[1][2] * a[2][1])
+        - a[0][1] * (a[1][0] * a[2][2] - a[1][2] * a[2][0])
+        + a[0][2] * (a[1][0] * a[2][1] - a[1][1] * a[2][0]);
+      return [1n, -tr, minors, -determinant];
+    }
+
+    function polyString(coefficients) {
+      const symbols = [&quot;&quot;, &quot;t&quot;, &quot;t²&quot;, &quot;t³&quot;];
+      return coefficients.map((c, i) =&gt; {
+        if (c === 0n) return &quot;&quot;;
+        const variable = symbols[coefficients.length - 1 - i];
+        const magnitude = absInt(c);
+        const sign = i === 0 ? &quot;&quot; : c &lt; 0n ? &quot; − &quot; : &quot; + &quot;;
+        return sign + (variable &amp;&amp; magnitude === 1n ? &quot;&quot; : magnitude.toString()) + variable;
+      }).join(&quot;&quot;);
+    }
+
+    function realRoots(poly, bound) {
+      const [, b, c, d] = poly;
+      const n = poly.length - 1;
+      const mono = n === 1 ? { roots: [[Number(-b), 1]], nonReal: 0 } : null;
+      if (mono) return mono;
+      if (n === 2) {
+        const delta = b * b - 4n * c;
+        if (delta &lt; 0n) return { roots: [], nonReal: 2 };
+        if (delta === 0n) return { roots: [[Number(-b) / 2, 2]], nonReal: 0 };
+        const q = -(Number(b) + (b &lt; 0n ? -1 : 1) * Math.sqrt(Number(delta))) / 2;
+        return { roots: [[q, 1], [Number(c) / q, 1]], nonReal: 0 };
+      }
+
+      const delta = b * b * c * c - 4n * c ** 3n - 4n * b ** 3n * d
+        - 27n * d * d + 18n * b * c * d;
+      const critical = b * b - 3n * c;
+      if (delta === 0n) {
+        if (critical === 0n) return { roots: [[Number(-b) / 3, 3]], nonReal: 0 };
+        const repeated = Number((9n * d - b * c) / (2n * critical));
+        return { roots: [[repeated, 2], [-Number(b) - 2 * repeated, 1]], nonReal: 0 };
+      }
+
+      // The derivative separates the three simple roots. Evaluate each bisection
+      // sign with exact scaled integers, even if the local extrema are near zero.
+      const scale = 1000000000000n;
+      const signAt = x =&gt; ((x + b * scale) * x + c * scale ** 2n) * x + d * scale ** 3n;
+      const limit = BigInt(bound) * scale;
+      const bisect = (lo, hi) =&gt; {
+        const fLo = signAt(lo);
+        if (fLo === 0n) return Number(lo) / Number(scale);
+        if (signAt(hi) === 0n) return Number(hi) / Number(scale);
+        while (hi - lo &gt; 1n) {
+          const mid = lo + (hi - lo) / 2n;
+          const f = signAt(mid);
+          if (f === 0n) return Number(mid) / Number(scale);
+          if ((f &lt; 0n) === (fLo &lt; 0n)) lo = mid;
+          else hi = mid;
+        }
+        return (Number(lo) + Number(hi)) / (2 * Number(scale));
+      };
+      if (delta &lt; 0n) return { roots: [[bisect(-limit, limit), 1]], nonReal: 2 };
+      const rootCritical = Math.sqrt(Number(critical));
+      const left = BigInt(Math.round(((-Number(b) - rootCritical) / 3) * Number(scale)));
+      const right = BigInt(Math.round(((-Number(b) + rootCritical) / 3) * Number(scale)));
+      return {
+        roots: [[bisect(-limit, left), 1], [bisect(left, right), 1], [bisect(right, limit), 1]],
+        nonReal: 0
+      };
+    }
+
+    function simpleEigenvector(shifted) {
+      const norm = vector =&gt; Math.hypot(...vector);
+      let v;
+      if (shifted.length === 2) {
+        const row = shifted.reduce((best, x) =&gt; norm(best) &gt;= norm(x) ? best : x);
+        v = [-row[1], row[0]];
+      } else {
+        const cross = (a, b) =&gt; [
+          a[1] * b[2] - a[2] * b[1],
+          a[2] * b[0] - a[0] * b[2],
+          a[0] * b[1] - a[1] * b[0]
+        ];
+        const [a, b, c] = shifted;
+        v = [cross(a, b), cross(a, c), cross(b, c)]
+          .reduce((best, x) =&gt; norm(best) &gt;= norm(x) ? best : x);
+      }
+      const length = norm(v);
+      const i = v.reduce((largest, x, j) =&gt; Math.abs(x) &gt; Math.abs(v[largest]) ? j : largest, 0);
+      return v.map(x =&gt; x / (Math.sign(v[i]) * length));
+    }
+
+    return function analyze(A) {
+      if (!Array.isArray(A) || A.length &lt; 1 || A.length &gt; 3
+          || !Array.isArray(A[0]) || A[0].length &lt; 1 || A[0].length &gt; 3
+          || A.some(row =&gt; !Array.isArray(row) || row.length !== A[0].length
+                      || row.some(x =&gt; !Number.isInteger(x) || Math.abs(x) &gt; 99))) {
+        throw new RangeError(&quot;A must have 1 to 3 rows and columns and integer entries from −99 to 99.&quot;);
+      }
+
+      const m = A.length, n = A[0].length;
+      const square = m === n;
+      const symmetric = square &amp;&amp; A.every((row, i) =&gt; row.every((x, j) =&gt; x === A[j][i]));
+      const result = {
+        square, symmetric, ...exactSpaces(A), polynomial: &quot;&quot;, eig: [], nonReal: 0, diagonalizable: null
+      };
+      if (!square) return result;
+      const coefficients = characteristic(A);
+      result.polynomial = polyString(coefficients);
+      const bound = 1 + Math.max(...A.map(row =&gt; row.reduce((s, x) =&gt; s + Math.abs(x), 0)));
+      const { roots, nonReal } = realRoots(coefficients, bound);
+      result.nonReal = nonReal;
+      result.eig = roots.map(([approx, multiplicity]) =&gt; {
+        const nearest = Math.round(approx) || 0;
+        const integer = Math.abs(nearest - approx) &lt; 1e-8
+          &amp;&amp; coefficients.reduce((sum, a) =&gt; sum * BigInt(nearest) + a, 0n) === 0n;
+        const value = integer ? nearest : approx;
+        const shifted = A.map((row, i) =&gt; row.map((x, j) =&gt; i === j ? x - value : x));
+        const basis = integer ? exactSpaces(shifted).kernel : [simpleEigenvector(shifted)];
+        return { value, multiplicity, basis, approximate: !integer };
+      }).sort((a, b) =&gt; a.value - b.value);
+      result.diagonalizable = result.eig.reduce((sum, x) =&gt; sum + x.basis.length, 0) === n;
+      return result;
+    };
+  })();
+  const root = document.getElementById(&quot;linear-diagonalization-explorer&quot;);
+  const el = (key) =&gt; root.querySelector(&quot;[data-&quot; + key + &quot;]&quot;);
+  const ns = &quot;http://www.w3.org/2000/svg&quot;;
+  const palette = [&quot;var(--lv-space)&quot;, &quot;var(--lv-space-b)&quot;, &quot;var(--lv-space-c)&quot;];
+  const presets = {
+    shear: [[2,1],[0,1]],
+    identity: [[1,0],[0,1]],
+    defective: [[1,1],[0,1]],
+    rotation: [[0,-1],[1,0]],
+    symmetric: [[2,1,1],[1,2,1],[1,1,2]],
+    oblique: [[3,2,2],[0,1,0],[1,1,2]],
+    &quot;plane-only&quot;: [[2,1,1],[-1,0,-1],[0,0,1]],
+    &quot;line-projection&quot;: [[1,-1,1],[1,-1,1],[1,-1,1]],
+    rectangular: [[1,0,1],[0,1,1]]
+  };
+  const subscript = [&quot;₁&quot;,&quot;₂&quot;,&quot;₃&quot;];
+  const dimensions = [&quot;&quot;,&quot;ℝ¹&quot;,&quot;ℝ²&quot;,&quot;ℝ³&quot;];
+  const toMatrix = (rows) =&gt; rows.map((row) =&gt; row.slice());
+  const norm = (v) =&gt; Math.hypot(...v);
+  const dot = (u,v) =&gt; u.reduce((sum,value,index) =&gt; sum + value*v[index], 0);
+  const product = (A,x) =&gt; A.map((row) =&gt; dot(row,x));
+  const format = (x, digits = 4) =&gt; {
+    if (Math.abs(x) &lt; 5e-11) return &quot;0&quot;;
+    const a = Number.isInteger(x) ? x : Number(x.toPrecision(digits));
+    return String(a).replace(&quot;-&quot;, &quot;−&quot;);
+  };
+  const tuple = (v) =&gt; &quot;(&quot; + v.map(x=&gt;format(x)).join(&quot;, &quot;) + &quot;)&quot;;
+  const symbol = (e) =&gt; &quot;λ &quot; + (e.approximate ? &quot;≈ &quot; : &quot;= &quot;) + format(e.value, 8);
+  const shape = (d) =&gt; [&quot;원점&quot;,&quot;직선&quot;,&quot;평면&quot;,&quot;공간&quot;][d];
+  const bounded = (v,a,b) =&gt; Math.max(a,Math.min(b,v));
+  const n = () =&gt; state.A[0].length;
+  const m = () =&gt; state.A.length;
+  const space = (basis,dim) =&gt; basis.length === dim ? dimensions[dim] : shape(basis.length);
+  const state = { A:toMatrix(presets.shear), az:35, tilt:28, active:0, preset:&quot;shear&quot; };
+  let result;
+  let choiceSpaces = [];
+  let choices = [];
+  let pendingChoices = null;
+  let basisColumn = null;
+  let svd = null;
+  let singularColumn = null;
+  let svdOpen = false;
+  let queued = 0;
+
+  function restore(snapshot) {
+    const saved = snapshot &amp;&amp; snapshot.privateContent;
+    if (!saved || !Array.isArray(saved.A) || ![1,2,3].includes(saved.A.length)) return false;
+    const cols = saved.A[0]?.length;
+    if (![1,2,3].includes(cols) || !saved.A.every(row=&gt;Array.isArray(row) &amp;&amp; row.length===cols &amp;&amp; row.every(x=&gt;Number.isInteger(x)&amp;&amp;Math.abs(x)&lt;=99))) return false;
+    state.A = toMatrix(saved.A);
+    state.az = Number.isFinite(saved.az) ? bounded(saved.az,-180,180) : 35;
+    state.tilt = Number.isFinite(saved.tilt) ? bounded(saved.tilt,-85,85) : 28;
+    state.active = Number.isInteger(saved.active) ? Math.max(0,saved.active) : 0;
+    state.preset = &quot;&quot;;
+    pendingChoices = Array.isArray(saved.choices) ? saved.choices : null;
+    return true;
+  }
+
+  function remember() {
+    if (typeof window.openai?.setWidgetState !== &quot;function&quot;) return;
+    window.openai.setWidgetState({
+      modelContent:{ matrix:state.A, selectedEigenvalue:result.eig?.[state.active]?.value ?? null },
+      privateContent:{
+        A:state.A, az:state.az, tilt:state.tilt, active:state.active,
+        choices:choices.every(c=&gt;c.weights.every(Number.isFinite)) ? choices : null
+      }
+    }).catch(()=&gt;{});
+  }
+
+  function matrixControls() {
+    el(&quot;n&quot;).value = n();
+    el(&quot;m&quot;).value = m();
+    el(&quot;preset&quot;).value = state.preset;
+    el(&quot;caption&quot;).textContent = &quot;A · &quot; + m() + &quot;×&quot; + n();
+    el(&quot;matrix&quot;).style.setProperty(&quot;--lv-cols&quot;, n());
+    el(&quot;matrix&quot;).replaceChildren();
+    state.A.forEach((row,i) =&gt; row.forEach((value,j) =&gt; {
+      const field = document.createElement(&quot;input&quot;);
+      field.type = &quot;text&quot;;
+      field.inputMode = &quot;numeric&quot;;
+      field.className = &quot;form-control tabular-nums&quot;;
+      field.setAttribute(&quot;aria-label&quot;,(i+1) + &quot;행 &quot; + (j+1) + &quot;열&quot;);
+      field.value = String(value);
+      field.dataset.entry = &quot;&quot;;
+      el(&quot;matrix&quot;).append(field);
+    }));
+    el(&quot;symmetric&quot;).disabled = n() !== m();
+    el(&quot;error&quot;).hidden = true;
+    el(&quot;error&quot;).textContent = &quot;&quot;;
+  }
+
+  function miniMatrix(name, rows) {
+    const box = document.createElement(&quot;span&quot;);
+    box.className = &quot;lv-equation&quot;;
+    const label = document.createElement(&quot;span&quot;);
+    label.textContent = name + (rows.some(row=&gt;row.some(value=&gt;Number(format(value).replace(&quot;−&quot;,&quot;-&quot;)) !== value)) ? &quot; ≈&quot; : &quot; =&quot;);
+    const cells = document.createElement(&quot;span&quot;);
+    cells.className = &quot;lv-mini-matrix&quot;;
+    cells.style.setProperty(&quot;--lv-mini-cols&quot;,rows[0].length);
+    rows.forEach((row) =&gt; row.forEach((value) =&gt; {
+      const cell = document.createElement(&quot;span&quot;);
+      cell.textContent = format(value);
+      cells.append(cell);
+    }));
+    box.append(label,cells);
+    return box;
+  }
+
+  function uiButton(label, key, value) {
+    const button = document.createElement(&quot;button&quot;);
+    button.type = &quot;button&quot;;
+    button.className = &quot;btn&quot;;
+    button.textContent = label;
+    button.dataset[key] = String(value);
+    return button;
+  }
+
+  function buildEigenbasis() {
+    choiceSpaces = result.diagonalizable ? result.eig.map(e=&gt;({
+      ...e, basis: result.symmetric ? orthonormal(e.basis) : e.basis
+    })) : [];
+    const saved = pendingChoices;
+    pendingChoices = null;
+    choices = defaultEigenbasisChoices(choiceSpaces);
+    if (saved?.length===choices.length &amp;&amp; saved.every(choice=&gt;
+      Number.isInteger(choice?.group) &amp;&amp; choiceSpaces[choice.group] &amp;&amp;
+      Array.isArray(choice.weights) &amp;&amp; choice.weights.length===choiceSpaces[choice.group].basis.length &amp;&amp;
+      choice.weights.every(v=&gt;Number.isFinite(v)&amp;&amp;Math.abs(v)&lt;=99)
+    )) {
+      const check = editEigenbasis(choiceSpaces,saved);
+      if (check.ok || check.reason===&quot;zero&quot; || check.reason===&quot;dependent&quot;) choices = saved;
+    }
+    drawBasisEditor();
+    refreshDiagonalization();
+  }
+
+  function drawBasisEditor() {
+    el(&quot;editor&quot;).replaceChildren();
+    choices.forEach((choice,j)=&gt;{
+      const eigen = choiceSpaces[choice.group];
+      const row = document.createElement(&quot;div&quot;);
+      row.className = &quot;lv-edit-row&quot;;
+      const title = document.createElement(&quot;p&quot;);
+      title.textContent = &quot;p&quot; + subscript[j] + &quot; · &quot; + symbol(eigen);
+      const fixedBasis = document.createElement(&quot;p&quot;);
+      fixedBasis.className = &quot;text-small text-muted&quot;;
+      fixedBasis.textContent = eigen.basis.map((b,i)=&gt;&quot;b&quot;+subscript[i]+
+        (eigen.approximate || b.some(v=&gt;!Number.isInteger(v)) ? &quot; ≈ &quot; : &quot; = &quot;)+tuple(b)).join(&quot; · &quot;);
+      const actions = document.createElement(&quot;div&quot;);
+      actions.className = &quot;lv-weights&quot;;
+      choice.weights.forEach((value,k)=&gt;{
+        const label = document.createElement(&quot;label&quot;);
+        label.className = &quot;form-label&quot;;
+        label.append(&quot;b&quot;+subscript[k]+&quot;의 계수&quot;);
+        const input = document.createElement(&quot;input&quot;);
+        input.type = &quot;number&quot;;
+        input.step = &quot;any&quot;;
+        input.min = -99;
+        input.max = 99;
+        input.value = Number.isFinite(value) ? value : &quot;&quot;;
+        input.dataset.weightColumn = j;
+        input.dataset.weightIndex = k;
+        input.className = &quot;form-control tabular-nums&quot;;
+        input.setAttribute(&quot;aria-label&quot;,&quot;p&quot;+subscript[j]+&quot;에서 b&quot;+subscript[k]+&quot;의 계수&quot;);
+        label.append(input);
+        actions.append(label);
+      });
+      const earlier = uiButton(&quot;앞으로&quot;,&quot;moveEarlier&quot;,j);
+      earlier.disabled = j===0;
+      earlier.setAttribute(&quot;aria-label&quot;,&quot;p&quot;+subscript[j]+&quot; 열을 앞으로 이동&quot;);
+      const later = uiButton(&quot;뒤로&quot;,&quot;moveLater&quot;,j);
+      later.disabled = j===choices.length-1;
+      later.setAttribute(&quot;aria-label&quot;,&quot;p&quot;+subscript[j]+&quot; 열을 뒤로 이동&quot;);
+      actions.append(earlier,later);
+      row.append(title,fixedBasis,actions);
+      el(&quot;editor&quot;).append(row);
+    });
+  }
+
+  function columnVector(choice) {
+    const basis = choiceSpaces[choice.group].basis;
+    return basis[0].map((_,i)=&gt;dot(basis.map(v=&gt;v[i]),choice.weights));
+  }
+
+  function refreshDiagonalization() {
+    const show = !!result.diagonalizable;
+    el(&quot;diagonalization&quot;).hidden = !show;
+    el(&quot;basis-error&quot;).hidden = true;
+    if (!show) return;
+    const selected = editEigenbasis(choiceSpaces,choices);
+    el(&quot;columns&quot;).replaceChildren();
+    choices.forEach((choice,j)=&gt;{
+      const eigen = choiceSpaces[choice.group];
+      const vector = columnVector(choice);
+      const label = &quot;p&quot; + subscript[j] + (vector.every(Number.isFinite)
+        ? (eigen.approximate || vector.some(v=&gt;Number(format(v).replace(&quot;−&quot;,&quot;-&quot;))!==v) ? &quot; ≈ &quot; : &quot; = &quot;) + tuple(vector) : &quot;&quot;) + &quot; · &quot; + symbol(eigen);
+      const button = uiButton(label,&quot;basisVector&quot;,j);
+      button.disabled = !vector.every(Number.isFinite) || norm(vector)===0;
+      button.setAttribute(&quot;aria-pressed&quot;,String(!button.disabled &amp;&amp; j===basisColumn));
+      el(&quot;columns&quot;).append(button);
+    });
+    if (!selected.ok) {
+      const name = selected.column === null ? &quot;선택한 벡터&quot; : &quot;p&quot;+subscript[selected.column];
+      const errors = {
+        weights: name + &quot;의 계수에 −99~99 사이의 수를 입력하세요.&quot;,
+        zero: name + &quot;가 영벡터입니다. 계수를 바꿔 영벡터가 아닌 벡터를 고르세요.&quot;,
+        dependent: &quot;선택한 벡터들이 일차독립이어야 합니다. &quot; + name + &quot;를 앞 열들과 독립인 방향으로 바꿔 보세요.&quot;
+      };
+      el(&quot;basis-error&quot;).textContent = errors[selected.reason] || &quot;선택한 열로 기저를 만들 수 없습니다.&quot;;
+      el(&quot;basis-error&quot;).hidden = false;
+      el(&quot;basis&quot;).replaceChildren();
+      return;
+    }
+    el(&quot;basis&quot;).replaceChildren(
+      document.createTextNode(selected.orthonormal ? &quot;PᵀAP = D&quot; : &quot;P⁻¹AP = D&quot;),
+      miniMatrix(&quot;P&quot;,selected.P),
+      miniMatrix(&quot;D&quot;,selected.D)
+    );
+  }
+
+  const transpose = rows =&gt; rows[0].map((_,i)=&gt;rows.map(r=&gt;r[i]));
+
+  function updateSvdPair() {
+    if (!svdOpen || !svd || singularColumn===null) return;
+    const i = singularColumn;
+    const v = svd.V.map(row=&gt;row[i]);
+    const input = &quot;v&quot; + subscript[i] + &quot;: &quot; + tuple(v);
+    const output = &quot;Av&quot; + subscript[i] + &quot;: &quot; + tuple(product(state.A,v));
+    const matched = i &lt; svd.values.length;
+    const scale = matched ? &quot; · σ&quot; + subscript[i] + &quot;: &quot; + format(svd.values[i]) : &quot;&quot;;
+    const direction = matched &amp;&amp; svd.values[i]&gt;0 ? &quot; · u&quot; + subscript[i] + &quot;: &quot; + tuple(svd.U.map(row=&gt;row[i])) : &quot;&quot;;
+    const identity = matched ? &quot; · Av&quot;+subscript[i]+&quot; = σ&quot;+subscript[i]+&quot;u&quot;+subscript[i] : &quot; · Av&quot;+subscript[i]+&quot; = 0&quot;;
+    el(&quot;svd-pair&quot;).textContent = input + &quot; → &quot; + output + scale + direction + identity;
+  }
+
+  function refreshSvd() {
+    const available = !result.diagonalizable;
+    el(&quot;svd-container&quot;).hidden = !available;
+    if (!available) {
+      svdOpen = false;
+      svd = null;
+      singularColumn = null;
+    }
+    const visible = available &amp;&amp; svdOpen;
+    el(&quot;toggle-svd&quot;).setAttribute(&quot;aria-expanded&quot;,String(visible));
+    el(&quot;toggle-svd&quot;).textContent = visible ? &quot;특잇값 분해(SVD) 접기&quot; : &quot;특잇값 분해(SVD) 보기&quot;;
+    el(&quot;svd-results&quot;).hidden = !visible;
+    if (!visible) return;
+    if (!svd) svd = fullSvd(state.A);
+    if (singularColumn === null) singularColumn = 0;
+    el(&quot;svd-matrices&quot;).replaceChildren(
+      document.createTextNode(&quot;A = UΣVᵀ&quot;),
+      miniMatrix(&quot;U&quot;,svd.U),
+      miniMatrix(&quot;Σ&quot;,svd.S),
+      miniMatrix(&quot;Vᵀ&quot;,transpose(svd.V))
+    );
+    el(&quot;svd-vectors&quot;).replaceChildren();
+    el(&quot;svd-pair&quot;).textContent = &quot;&quot;;
+    for (let i=0; i&lt;n(); i++) {
+      const sigma = svd.values[i] ?? 0;
+      const button = uiButton(&quot;방향 &quot; + (i+1) + &quot; · &quot; + (i&lt;svd.values.length
+        ? &quot;σ&quot;+subscript[i]+(Number.isInteger(sigma) ? &quot; = &quot; : &quot; ≈ &quot;)+format(sigma) : &quot;출력 0&quot;), &quot;singularVector&quot;, i);
+      button.setAttribute(&quot;aria-pressed&quot;,String(i===singularColumn));
+      el(&quot;svd-vectors&quot;).append(button);
+    }
+    updateSvdPair();
+  }
+
+  function setPlotHeadings() {
+    const split = !result.square || svdOpen;
+    el(&quot;output-wrap&quot;).hidden = !split;
+    el(&quot;plots&quot;).classList.toggle(&quot;lv-two&quot;,split);
+    el(&quot;scene-heading&quot;).textContent = svdOpen ? &quot;특이벡터 방향&quot; : split ? &quot;입력과 출력 공간&quot; : &quot;고유공간 · &quot; + dimensions[n()];
+    el(&quot;input-heading&quot;).textContent = split ? &quot;입력 &quot; + dimensions[n()] : &quot;&quot;;
+    el(&quot;output-heading&quot;).textContent = &quot;출력 &quot; + dimensions[m()];
+    el(&quot;input-caption&quot;).textContent = !svdOpen &amp;&amp; !result.square ? &quot;영공간 · &quot; + space(result.kernel,n()) : &quot;&quot;;
+    el(&quot;output-caption&quot;).textContent = !svdOpen &amp;&amp; !result.square ? &quot;열공간 · &quot; + space(result.image,m()) : &quot;&quot;;
+    el(&quot;rotation-hint&quot;).hidden = n() !== 3 &amp;&amp; (!split || m() !== 3);
+    syncPlotRotation();
+  }
+
+  function summarize() {
+    setPlotHeadings();
+    el(&quot;polynomial&quot;).hidden = !result.square;
+    el(&quot;polynomial&quot;).textContent = result.square ? &quot;특성다항식  det(tI − A) = &quot; + result.polynomial : &quot;&quot;;
+    el(&quot;eigen&quot;).replaceChildren();
+    el(&quot;eigen-basis&quot;).hidden = true;
+    el(&quot;eigen&quot;).hidden = result.eig.length === 0;
+    if (!result.square) {
+      el(&quot;verdict&quot;).textContent = &quot;영공간 차원 &quot; + result.kernel.length + &quot; · 열공간 차원 &quot; + result.image.length + &quot; · 고윳값과 대각화는 정사각행렬에서 다룹니다.&quot;;
+      return;
+    }
+    if (result.eig.length) state.active = Math.min(state.active,result.eig.length-1);
+    result.eig.forEach((e,i)=&gt;{
+      const b = document.createElement(&quot;button&quot;);
+      b.type = &quot;button&quot;;
+      b.className = &quot;btn tabular-nums&quot;;
+      b.dataset.eigenIndex = i;
+      b.setAttribute(&quot;aria-pressed&quot;,String(i === state.active));
+      const swatch=document.createElement(&quot;i&quot;);
+      swatch.style.background=palette[i];
+      swatch.setAttribute(&quot;aria-hidden&quot;,&quot;true&quot;);
+      b.append(swatch,document.createTextNode(symbol(e) + &quot; · 중복도 &quot; + e.multiplicity + &quot; · 차원 &quot; + e.basis.length));
+      el(&quot;eigen&quot;).append(b);
+    });
+    const selected = result.eig[state.active];
+    if (selected) {
+      if (!svdOpen) el(&quot;input-caption&quot;).textContent = symbol(selected) + &quot;의 고유공간 · &quot; + space(selected.basis,n());
+      el(&quot;eigen-basis&quot;).hidden = false;
+      el(&quot;eigen-basis&quot;).textContent = &quot;선택한 고유공간의 기저 &quot; + (selected.approximate ? &quot;(근삿값) &quot; : &quot;&quot;) + &quot;{ &quot; + selected.basis.map(tuple).join(&quot;, &quot;) + &quot; }&quot;;
+    }
+    if (!selected &amp;&amp; !svdOpen) el(&quot;input-caption&quot;).textContent = &quot;실수 고유공간 없음&quot;;
+    const count = result.eig.reduce((sum,e)=&gt;sum+e.basis.length,0);
+    const extra = result.nonReal ? &quot; · 실수가 아닌 근 &quot; + result.nonReal + &quot;개&quot; : &quot;&quot;;
+    el(&quot;verdict&quot;).textContent = result.uncertain ? &quot;고유공간의 기저를 안정적으로 계산하지 못했습니다.&quot;
+      : result.diagonalizable
+        ? (result.symmetric ? &quot;실수에서 직교대각화 가능&quot; : &quot;실수에서 대각화 가능&quot;) + &quot; · 고유공간 차원의 합 &quot; + count
+        : &quot;실수에서 대각화 불가 · 고유공간 차원의 합 &quot; + count + &quot; &lt; &quot; + n() + extra;
+  }
+
+  function svgNode(svg,name,attrs,value) {
+    const node = document.createElementNS(ns,name);
+    Object.entries(attrs).forEach(([key,val])=&gt;node.setAttribute(key,String(val)));
+    if (value !== undefined) node.textContent=value;
+    svg.append(node);
+    return node;
+  }
+
+  function orthonormal(basis) {
+    const u=[];
+    for (const v of basis) {
+      let w=v.slice();
+      for (const e of u) {
+        const d=dot(w,e);
+        w=w.map((x,i)=&gt;x-d*e[i]);
+      }
+      const length=norm(w);
+      if (length&gt;1e-10) u.push(w.map(x=&gt;x/length));
+    }
+    return u;
+  }
+
+  function draw(svg,dim,arrows,spaces,limit,commonScale) {
+    const w = Math.max(180, Math.round(svg.getBoundingClientRect().width));
+    const h = svg.clientHeight || 240;
+    const scale = commonScale ?? (dim === 1 ? w*.39 : Math.min(w,h)*.353)/limit;
+    const left = w/2, top = h/2;
+    const az = state.az * Math.PI/180, tilt=state.tilt*Math.PI/180;
+    function project(v) {
+      if (dim === 1) return [left+v[0]*scale,top];
+      if (dim === 2) return [left+v[0]*scale,top-v[1]*scale];
+      const depth = Math.sin(az)*v[0]+Math.cos(az)*v[1];
+      return [left+(Math.cos(az)*v[0]-Math.sin(az)*v[1])*scale,
+        top+(Math.sin(tilt)*depth-Math.cos(tilt)*v[2])*scale];
+    }
+    const origin = Array(dim).fill(0);
+    const axes = origin.map((_,i)=&gt;origin.map((_,j)=&gt;i===j?1:0));
+    function line(v,z,color,width,opacity=1) {
+      const a=project(v),b=project(z);
+      svgNode(svg,&quot;line&quot;,{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:color,&quot;stroke-width&quot;:width,opacity,&quot;stroke-linecap&quot;:&quot;round&quot;});
+    }
+    const labelBounds=[];
+    function label([x,y],value) {
+      const width=value.length*8+3;
+      for (const [dx,dy] of [[7,-7],[7,16],[-width-7,-7],[-width-7,16],[7,-23]]) {
+        const lx=bounded(x+dx,5,w-width-5), ly=bounded(y+dy,15,h-5);
+        const box={left:lx,right:lx+width,top:ly-13,bottom:ly+3};
+        if (labelBounds.some(b=&gt;box.left&lt;b.right &amp;&amp; box.right&gt;b.left &amp;&amp; box.top&lt;b.bottom &amp;&amp; box.bottom&gt;b.top)) continue;
+        labelBounds.push(box);
+        svgNode(svg,&quot;text&quot;,{x:lx,y:ly,fill:&quot;var(--foreground)&quot;,&quot;font-size&quot;:13,&quot;paint-order&quot;:&quot;stroke&quot;,stroke:&quot;var(--background)&quot;,&quot;stroke-width&quot;:2.5},value);
+        break;
+      }
+    }
+    function times(v,s) { return v.map(x=&gt;x*s); }
+    const view = (svg===el(&quot;input-plot&quot;) ? &quot;입력&quot; : &quot;출력&quot;) + &quot; &quot; + dimensions[dim];
+    const arrowsText = arrows.map(a=&gt;a.name + &quot; = &quot; + tuple(a.v)).join(&quot; · &quot;);
+    svg.setAttribute(&quot;aria-label&quot;,arrowsText ? view + &quot; · &quot; + arrowsText : view);
+    svg.setAttribute(&quot;viewBox&quot;,&quot;0 0 &quot; + w + &quot; &quot; + h);
+    svg.replaceChildren();
+    if (dim &gt;= 2) {
+      const step = limit/2;
+      const opacity=dim===3 ? .65*Math.min(1,Math.abs(Math.sin(tilt))*4) : .85;
+      for (let i=-2;i&lt;=2;i++) {
+        if (i===0) continue;
+        const t=i*step;
+        line([-limit,t,0],[limit,t,0],&quot;var(--border)&quot;,1,opacity);
+        line([t,-limit,0],[t,limit,0],&quot;var(--border)&quot;,1,opacity);
+      }
+    }
+    for (const item of spaces) {
+      const b=orthonormal(item.basis);
+      const opacity=item.active ? 1 : .55;
+      if (!b.length &amp;&amp; item.origin) {
+        svgNode(svg,&quot;circle&quot;,{cx:left,cy:top,r:4,fill:item.color,opacity:.75});
+      } else if (b.length===1) {
+        line(times(b[0],-limit*1.06),times(b[0],limit*1.06),item.color,2.7,opacity);
+      } else if (b.length===2) {
+        const r=limit*.9;
+        const directions=dim===2 ? axes : b;
+        const point=(s,t)=&gt;directions[0].map((x,j)=&gt;s*x+t*directions[1][j]);
+        const corners=[point(-r,-r),point(r,-r),point(r,r),point(-r,r)];
+        svgNode(svg,&quot;polygon&quot;,{
+          points:corners.map(v=&gt;project(v).join(&quot;,&quot;)).join(&quot; &quot;),
+          fill:&quot;none&quot;,stroke:item.color,&quot;stroke-width&quot;:1.5,&quot;stroke-linejoin&quot;:&quot;round&quot;,opacity
+        });
+        if (dim===3) {
+          const [a,p,q]=[corners[0],corners[1],corners[3]].map(project);
+          const area=Math.abs((p[0]-a[0])*(q[1]-a[1])-(p[1]-a[1])*(q[0]-a[0]));
+          const longestEdge=Math.max(Math.hypot(p[0]-a[0],p[1]-a[1]),Math.hypot(q[0]-a[0],q[1]-a[1]));
+          const gridOpacity=.4*opacity*bounded((area/longestEdge-8)/36,0,1);
+          for (const t of [-r/3,r/3]) {
+            line(point(-r,t),point(r,t),item.color,1,gridOpacity);
+            line(point(t,-r),point(t,r),item.color,1,gridOpacity);
+          }
+        }
+      } else if (b.length===3) {
+        const r=limit*.7;
+        const corners=[[-r,-r],[r,-r],[r,r],[-r,r]];
+        corners.forEach(([x,y],i)=&gt;{
+          const [nextX,nextY]=corners[(i+1)%corners.length];
+          line([x,y,-r],[nextX,nextY,-r],item.color,1.1,.62*opacity);
+          line([x,y,r],[nextX,nextY,r],item.color,1.1,.62*opacity);
+          line([x,y,-r],[x,y,r],item.color,1.1,.62*opacity);
+        });
+      }
+    }
+    for (const v of axes) {
+      line(times(v,-limit*1.18),times(v,limit*1.18),&quot;var(--foreground)&quot;,1,.56);
+    }
+    const arrowLabels=[];
+    arrows.forEach((arrow)=&gt;{
+      const p=project(arrow.v);
+      const dx=p[0]-left,dy=p[1]-top,l=Math.hypot(dx,dy);
+      if (l&lt;1) {
+        svgNode(svg,&quot;circle&quot;,{cx:left,cy:top,r:norm(arrow.v)&lt;1e-8?4.8:3,fill:arrow.color});
+      } else {
+        const ux=dx/l,uy=dy/l;
+        const tip=Math.min(9,l*.65),spread=tip*.52;
+        line(origin,arrow.v,arrow.color,3.2);
+        svgNode(svg,&quot;polygon&quot;,{
+          points:p.join(&quot;,&quot;)+&quot; &quot;+[p[0]-ux*tip-uy*spread,p[1]-uy*tip+ux*spread].join(&quot;,&quot;)+&quot; &quot;+[p[0]-ux*tip+uy*spread,p[1]-uy*tip-ux*spread].join(&quot;,&quot;),
+          fill:arrow.color
+        });
+      }
+      const labelText=arrow.name+(norm(arrow.v)&lt;1e-8?&quot; = 0&quot;:&quot;&quot;);
+      arrowLabels.push([p,labelText]);
+    });
+    for (const [point,value] of arrowLabels) label(point,value);
+    label([left,top],&quot;0&quot;);
+    const axisName=svg===el(&quot;input-plot&quot;) ? &quot;x&quot; : &quot;y&quot;;
+    axes.forEach((v,i)=&gt;{
+      const p=project(times(v,limit*1.18));
+      if (Math.hypot(p[0]-left,p[1]-top)&gt;18) label(p,axisName+subscript[i]);
+    });
+  }
+
+  function drawPlots() {
+    if (svdOpen &amp;&amp; svd) {
+      const input = el(&quot;input-plot&quot;), output = el(&quot;output-plot&quot;);
+      const sides = [input,output].map(svg=&gt;Math.min(svg.getBoundingClientRect().width,svg.clientHeight||240));
+      const i = singularColumn;
+      const inputDirection = svd.V.map(row=&gt;row[i]);
+      const factor = svd.values[i] ?? 0;
+      const outputDirection = factor===0 ? Array(m()).fill(0) : svd.U.map(row=&gt;row[i]*factor);
+      const limit = Math.max(2,factor) * 1.06;
+      const commonScale = Math.max(180,Math.min(...sides))*.353/limit;
+      draw(input,n(),[{v:inputDirection,name:&quot;v&quot;+subscript[i],color:&quot;var(--lv-in)&quot;}],[],limit,commonScale);
+      draw(output,m(),[{v:outputDirection,name:&quot;Av&quot;+subscript[i],color:&quot;var(--lv-out)&quot;}],[],limit,commonScale);
+    } else if (result.square) {
+      const spaces=result.eig.map((e,i)=&gt;({basis:e.basis,color:palette[i],active:i===state.active}));
+      const choice = choices[basisColumn];
+      const vector = choice ? columnVector(choice) : [];
+      const length = norm(vector);
+      const arrows = Number.isFinite(length) &amp;&amp; length&gt;0
+        ? [{v:vector,name:&quot;p&quot;+subscript[basisColumn],color:palette[choice.group]}] : [];
+      const limit = arrows.length ? Math.max(2,length) * 1.06 : 2;
+      draw(el(&quot;input-plot&quot;),n(),arrows,spaces,limit);
+    } else {
+      draw(el(&quot;input-plot&quot;),n(),[],[{basis:result.kernel,color:palette[0],active:true,origin:true}],2);
+      draw(el(&quot;output-plot&quot;),m(),[],[{basis:result.image,color:palette[0],active:true,origin:true}],2);
+    }
+  }
+
+  function showBasisColumn(column) {
+    basisColumn = column;
+    if (column !== null) state.active = choices[column].group;
+    refreshDiagonalization();
+    summarize();
+    drawPlots();
+  }
+
+  function recalculate() {
+    result=analyze(state.A);
+    basisColumn = null;
+    svd = null;
+    singularColumn = null;
+    buildEigenbasis();
+    refreshSvd();
+    summarize();
+    drawPlots();
+  }
+
+  function setMatrix(A,preset=&quot;&quot;) {
+    state.A=toMatrix(A);
+    state.active=0;
+    state.preset=preset;
+    svdOpen = false;
+    matrixControls();
+    recalculate();
+    remember();
+  }
+
+  function readMatrix() {
+    const fields=[...el(&quot;matrix&quot;).querySelectorAll(&quot;input&quot;)];
+    let valid=true;
+    const values=fields.map(field=&gt;{
+      const value=field.value.trim().replace(&quot;−&quot;,&quot;-&quot;);
+      const good=/^[+-]?\d{1,2}$/.test(value);
+      field.setAttribute(&quot;aria-invalid&quot;,String(!good));
+      if (!good) valid=false;
+      return Number(value);
+    });
+    el(&quot;error&quot;).hidden=valid;
+    el(&quot;error&quot;).textContent=valid?&quot;&quot;:&quot;−99부터 99까지의 정수를 입력하면 그림이 갱신됩니다.&quot;;
+    if (!valid) return false;
+    if (state.A.every((row,i)=&gt;row.every((v,j)=&gt;values[i*n()+j]===v))) return true;
+    state.A=Array.from({length:m()},(_,i)=&gt;values.slice(i*n(),(i+1)*n()));
+    state.active=0;
+    state.preset=&quot;&quot;;
+    el(&quot;preset&quot;).value=&quot;&quot;;
+    recalculate();
+    return true;
+  }
+
+  const smallInteger=()=&gt;Math.floor(Math.random()*7)-3;
+  root.addEventListener(&quot;input&quot;,(event)=&gt;{
+    const t=event.target;
+    if (t.hasAttribute(&quot;data-entry&quot;)) readMatrix();
+    else if (t.hasAttribute(&quot;data-weight-column&quot;)) {
+      const value = t.value === &quot;&quot; ? NaN : Number(t.value);
+      const ok = Number.isFinite(value) &amp;&amp; Math.abs(value)&lt;=99;
+      choices[Number(t.dataset.weightColumn)].weights[Number(t.dataset.weightIndex)] = ok ? value : NaN;
+      t.setAttribute(&quot;aria-invalid&quot;,String(!ok));
+      showBasisColumn(Number(t.dataset.weightColumn));
+    }
+  });
+  root.addEventListener(&quot;change&quot;,(event)=&gt;{
+    const t=event.target;
+    if (t===el(&quot;n&quot;) || t===el(&quot;m&quot;)) {
+      const rows=Number(el(&quot;m&quot;).value),cols=Number(el(&quot;n&quot;).value);
+      setMatrix(Array.from({length:rows},(_,i)=&gt;Array.from({length:cols},(_,j)=&gt;state.A[i]?.[j]??0)));
+    } else if (t===el(&quot;preset&quot;)) {
+      if (presets[t.value]) setMatrix(presets[t.value],t.value);
+    } else if (t.hasAttribute(&quot;data-entry&quot;)) {
+      if (readMatrix()) remember();
+    } else remember();
+  });
+  root.addEventListener(&quot;click&quot;,(event)=&gt;{
+    const b=event.target.closest(&quot;button&quot;);
+    if (!b || b.disabled) return;
+    if (b===el(&quot;random&quot;)) {
+      setMatrix(Array.from({length:m()},()=&gt;Array.from({length:n()},smallInteger)));
+    } else if (b===el(&quot;symmetric&quot;)) {
+      const A=Array.from({length:n()},()=&gt;Array(n()).fill(0));
+      for (let i=0;i&lt;n();i++) for (let j=i;j&lt;n();j++) A[i][j]=A[j][i]=smallInteger();
+      setMatrix(A);
+    } else if (b.hasAttribute(&quot;data-eigen-index&quot;)) {
+      state.active=Number(b.dataset.eigenIndex);
+      showBasisColumn(null);
+      const next=el(&quot;eigen&quot;).querySelector(&#x27;[data-eigen-index=&quot;&#x27;+state.active+&#x27;&quot;]&#x27;);
+      if (next &amp;&amp; document.activeElement===document.body) next.focus();
+      remember();
+    } else if (b.hasAttribute(&quot;data-basis-vector&quot;)) {
+      const column = Number(b.dataset.basisVector);
+      showBasisColumn(column === basisColumn ? null : column);
+      el(&quot;columns&quot;).querySelector(&#x27;[data-basis-vector=&quot;&#x27;+column+&#x27;&quot;]&#x27;)?.focus();
+      remember();
+    } else if (b.hasAttribute(&quot;data-move-earlier&quot;) || b.hasAttribute(&quot;data-move-later&quot;)) {
+      const earlier = b.hasAttribute(&quot;data-move-earlier&quot;);
+      const from = Number(earlier ? b.dataset.moveEarlier : b.dataset.moveLater);
+      const to = from + (earlier ? -1 : 1);
+      [choices[from],choices[to]] = [choices[to],choices[from]];
+      drawBasisEditor();
+      showBasisColumn(to);
+      const target = el(&quot;editor&quot;).querySelector(&#x27;[data-weight-column=&quot;&#x27;+to+&#x27;&quot;]&#x27;);
+      if (target) target.focus();
+      remember();
+    } else if (b===el(&quot;reset-basis&quot;)) {
+      choices = defaultEigenbasisChoices(choiceSpaces);
+      drawBasisEditor();
+      showBasisColumn(null);
+      remember();
+    } else if (b===el(&quot;toggle-svd&quot;)) {
+      svdOpen = !svdOpen;
+      refreshSvd();
+      summarize();
+      drawPlots();
+    } else if (b.hasAttribute(&quot;data-singular-vector&quot;)) {
+      singularColumn = Number(b.dataset.singularVector);
+      el(&quot;svd-vectors&quot;).querySelectorAll(&quot;button&quot;).forEach((button,i)=&gt;
+        button.setAttribute(&quot;aria-pressed&quot;,String(i===singularColumn)));
+      updateSvdPair();
+      drawPlots();
+    }
+  });
+  const syncPlotRotation = installPlotRotation(
+    [el(&quot;input-plot&quot;),el(&quot;output-plot&quot;)],
+    svg=&gt;({
+      enabled: svg===el(&quot;input-plot&quot;) ? n()===3 : !el(&quot;output-wrap&quot;).hidden &amp;&amp; m()===3,
+      az:state.az, tilt:state.tilt
+    }),
+    (az,tilt)=&gt;{ state.az=az; state.tilt=tilt; drawPlots(); },
+    remember
+  );
+  window.addEventListener(&quot;openai:set_globals&quot;,(event)=&gt;{
+    if (!restore(event.detail?.globals?.widgetState)) return;
+    matrixControls();
+    recalculate();
+  });
+  restore(window.openai?.widgetState);
+  matrixControls();
+  recalculate();
+  if (typeof ResizeObserver===&quot;function&quot;) {
+    new ResizeObserver(()=&gt;{
+      cancelAnimationFrame(queued);
+      queued=requestAnimationFrame(drawPlots);
+    }).observe(el(&quot;plots&quot;));
+  }
+})();
+&lt;/script&gt;
+
+&lt;script&gt;
+(() =&gt; {
+  if (window.FloatingUIDOM == null) {
+    return;
+  }
+  const { autoUpdate, computePosition, flip, offset, shift, size } =
+    window.FloatingUIDOM;
+  const tooltipPlacements = new Set([&quot;top&quot;, &quot;right&quot;, &quot;bottom&quot;, &quot;left&quot;]);
+  const tooltipId = `codex-visualization-tooltip-${
+    window.crypto?.randomUUID?.() ?? Date.now().toString(36)
+  }`;
+  const tooltipGap = 5;
+  const hoverDelay = 700;
+  const skipDelay = 300;
+  let activeTrigger = null;
+  let pendingTrigger = null;
+  let tooltip = null;
+  let openTimeout = null;
+  let autoUpdateCleanup = null;
+  let positionRequest = 0;
+  let skipDelayUntil = 0;
+  let lastPointerWasTouch = false;
+  let pinnedByTouch = false;
+
+  const getTrigger = (event) =&gt; {
+    for (const target of event.composedPath()) {
+      if (target?.nodeType === Node.ELEMENT_NODE) {
+        const trigger = target.closest(&quot;[data-tooltip]&quot;);
+        if (trigger) return trigger;
+      }
+    }
+    return null;
+  };
+  const containsTarget = (trigger, target) =&gt;
+    target?.nodeType != null &amp;&amp; trigger.contains(target);
+  const getContent = (trigger) =&gt;
+    trigger.getAttribute(&quot;data-tooltip&quot;)?.trim() ?? &quot;&quot;;
+  const getPlacement = (trigger) =&gt; {
+    const placement = trigger.getAttribute(&quot;data-tooltip-placement&quot;);
+    return tooltipPlacements.has(placement) ? placement : &quot;top&quot;;
+  };
+  const getTooltip = () =&gt; {
+    if (tooltip == null) {
+      tooltip = document.createElement(&quot;div&quot;);
+      tooltip.id = tooltipId;
+      tooltip.className = &quot;tooltip&quot;;
+      tooltip.setAttribute(&quot;role&quot;, &quot;tooltip&quot;);
+    }
+    return tooltip;
+  };
+  const setDescribedBy = (trigger, described) =&gt; {
+    const ids = new Set(
+      (trigger.getAttribute(&quot;aria-describedby&quot;) ?? &quot;&quot;)
+        .split(/\s+/)
+        .filter(Boolean),
+    );
+    if (described) {
+      ids.add(tooltipId);
+    } else {
+      ids.delete(tooltipId);
+    }
+    if (ids.size === 0) {
+      trigger.removeAttribute(&quot;aria-describedby&quot;);
+    } else {
+      trigger.setAttribute(&quot;aria-describedby&quot;, [...ids].join(&quot; &quot;));
+    }
+  };
+  const clearOpenTimeout = () =&gt; {
+    if (openTimeout != null) {
+      window.clearTimeout(openTimeout);
+      openTimeout = null;
+    }
+    pendingTrigger = null;
+  };
+  const closeTooltip = (activateSkipDelay = true) =&gt; {
+    clearOpenTimeout();
+    pinnedByTouch = false;
+    positionRequest += 1;
+    autoUpdateCleanup?.();
+    autoUpdateCleanup = null;
+    if (activeTrigger == null) {
+      return;
+    }
+    setDescribedBy(activeTrigger, false);
+    activeTrigger = null;
+    tooltip?.remove();
+    if (activateSkipDelay) {
+      skipDelayUntil = Date.now() + skipDelay;
+    }
+  };
+  const updatePosition = (trigger, floating) =&gt; {
+    const request = ++positionRequest;
+    void computePosition(trigger, floating, {
+      middleware: [
+        offset(tooltipGap),
+        flip({ padding: tooltipGap }),
+        shift({ padding: tooltipGap }),
+        size({
+          padding: tooltipGap,
+          apply({ availableHeight, availableWidth, elements }) {
+            elements.floating.style.setProperty(
+              &quot;--tooltip-available-width&quot;,
+              `${Math.max(0, availableWidth)}px`,
+            );
+            elements.floating.style.setProperty(
+              &quot;--tooltip-available-height&quot;,
+              `${Math.max(0, availableHeight)}px`,
+            );
+          },
+        }),
+      ],
+      placement: getPlacement(trigger),
+      strategy: &quot;fixed&quot;,
+    })
+      .then(({ x, y }) =&gt; {
+        if (activeTrigger !== trigger || request !== positionRequest) {
+          return;
+        }
+        const scale = window.devicePixelRatio || 1;
+        floating.style.transform = `translate(${Math.round(x * scale) / scale}px, ${Math.round(y * scale) / scale}px)`;
+        floating.style.visibility = &quot;visible&quot;;
+      })
+      .catch(() =&gt; {
+        if (activeTrigger === trigger &amp;&amp; request === positionRequest) {
+          closeTooltip(false);
+        }
+      });
+  };
+  const openTooltip = (trigger) =&gt; {
+    const content = getContent(trigger);
+    if (!trigger.isConnected || content.length === 0) {
+      return;
+    }
+    clearOpenTimeout();
+    if (activeTrigger === trigger) {
+      return;
+    }
+    closeTooltip();
+    const floating = getTooltip();
+    floating.textContent = content;
+    floating.style.visibility = &quot;hidden&quot;;
+    floating.style.transform = &quot;translate(0, 0)&quot;;
+    document.body.appendChild(floating);
+    activeTrigger = trigger;
+    setDescribedBy(trigger, true);
+    autoUpdateCleanup = autoUpdate(trigger, floating, () =&gt; {
+      updatePosition(trigger, floating);
+    });
+  };
+  const requestOpen = (trigger, immediate = false) =&gt; {
+    if (
+      getContent(trigger).length === 0 ||
+      activeTrigger === trigger ||
+      pendingTrigger === trigger
+    ) {
+      return;
+    }
+    clearOpenTimeout();
+    pendingTrigger = trigger;
+    const delay =
+      immediate || activeTrigger != null || Date.now() &lt; skipDelayUntil
+        ? 0
+        : hoverDelay;
+    if (delay === 0) {
+      openTooltip(trigger);
+      return;
+    }
+    openTimeout = window.setTimeout(() =&gt; {
+      openTimeout = null;
+      pendingTrigger = null;
+      openTooltip(trigger);
+    }, delay);
+  };
+  const handlePointerOpen = (event) =&gt; {
+    if (event.pointerType === &quot;touch&quot;) {
+      return;
+    }
+    const trigger = getTrigger(event);
+    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
+      return;
+    }
+    requestOpen(trigger);
+  };
+  const handlePointer = (event) =&gt; {
+    lastPointerWasTouch =
+      event.type === &quot;pointerdown&quot; &amp;&amp; event.pointerType === &quot;touch&quot;;
+  };
+  const handleTouchClick = (event) =&gt; {
+    const isTouch = event.pointerType === &quot;touch&quot; || lastPointerWasTouch;
+    lastPointerWasTouch = false;
+    if (!isTouch || event.detail === 0) {
+      return;
+    }
+    const trigger = getTrigger(event);
+    if (
+      trigger == null ||
+      !trigger.isConnected ||
+      getContent(trigger).length === 0 ||
+      (pinnedByTouch &amp;&amp; activeTrigger === trigger)
+    ) {
+      if (pinnedByTouch) {
+        closeTooltip();
+      }
+      return;
+    }
+    openTooltip(trigger);
+    pinnedByTouch = activeTrigger === trigger;
+    window.setTimeout(() =&gt; {
+      if (activeTrigger === trigger &amp;&amp; !trigger.isConnected) {
+        closeTooltip(false);
+      }
+    }, 0);
+  };
+  const handleLeave = (event) =&gt; {
+    if (pinnedByTouch) {
+      return;
+    }
+    const trigger = getTrigger(event);
+    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
+      return;
+    }
+    if (activeTrigger === trigger || pendingTrigger === trigger) {
+      closeTooltip();
+    }
+  };
+  const handleFocusIn = (event) =&gt; {
+    const trigger = getTrigger(event);
+    if (trigger?.matches(&quot;:focus-visible&quot;)) {
+      requestOpen(trigger, true);
+    }
+  };
+  const handleKeyDown = (event) =&gt; {
+    if (event.key === &quot;Escape&quot;) {
+      closeTooltip();
+    }
+  };
+  const handleContextMenu = (event) =&gt; {
+    lastPointerWasTouch = false;
+    const trigger = getTrigger(event);
+    if (activeTrigger === trigger || pendingTrigger === trigger) {
+      closeTooltip();
+    }
+  };
+  const handlers = {
+    pointerover: handlePointerOpen,
+    pointerdown: handlePointer,
+    pointercancel: handlePointer,
+    click: handleTouchClick,
+    pointerout: handleLeave,
+    focusin: handleFocusIn,
+    focusout: handleLeave,
+    keydown: handleKeyDown,
+    contextmenu: handleContextMenu,
+  };
+  const roots = new Map();
+  const handledEvents = new WeakSet();
+  const handleEvent = (event) =&gt; {
+    if (handledEvents.has(event)) return;
+    handledEvents.add(event);
+    handlers[event.type](event);
+  };
+  const discoverRoots = (node) =&gt; {
+    if (node.shadowRoot) listen(node.shadowRoot);
+    for (const element of node.querySelectorAll(&quot;*&quot;)) {
+      if (element.shadowRoot) listen(element.shadowRoot);
+    }
+  };
+  const listen = (root) =&gt; {
+    if (roots.has(root)) return;
+    for (const type of Object.keys(handlers)) root.addEventListener(type, handleEvent);
+    const observer = new window.MutationObserver((records) =&gt; {
+      for (const { addedNodes } of records) {
+        for (const node of addedNodes) {
+          if (node.nodeType === Node.ELEMENT_NODE) discoverRoots(node);
+        }
+      }
+      for (const [root, cleanup] of roots) {
+        if (root.host &amp;&amp; !root.host.isConnected) {
+          cleanup();
+          roots.delete(root);
+        }
+      }
+      if (activeTrigger &amp;&amp; !activeTrigger.isConnected) closeTooltip(false);
+    });
+    observer.observe(root, { childList: true, subtree: true });
+    roots.set(root, () =&gt; {
+      observer.disconnect();
+      for (const type of Object.keys(handlers)) root.removeEventListener(type, handleEvent);
+    });
+    discoverRoots(root);
+  };
+  const destroy = () =&gt; {
+    closeTooltip(false);
+    lastPointerWasTouch = false;
+    for (const cleanup of roots.values()) cleanup();
+    roots.clear();
+    tooltip = null;
+  };
+
+  // Events between children of one shadow root never reach the document.
+  listen(document);
+  window.addEventListener(&quot;pagehide&quot;, destroy, { once: true });
+})();
+&lt;/script&gt;
+&lt;script id=&quot;codex-visualization-tabs&quot;&gt;
+(() =&gt; {
+  const selector = &#x27;.nav[role=&quot;tablist&quot;] [role=&quot;tab&quot;]&#x27;;
+  const disabled = &#x27;:disabled,[aria-disabled=&quot;true&quot;]&#x27;;
+  const selectTab = (selected) =&gt; {
+    const panelId = selected.getAttribute(&quot;aria-controls&quot;);
+    for (const tab of selected.closest(&#x27;[role=&quot;tablist&quot;]&#x27;).querySelectorAll(&#x27;[role=&quot;tab&quot;]&#x27;)) {
+      const active = tab === selected;
+      tab.classList.toggle(&quot;active&quot;, active);
+      tab.setAttribute(&quot;aria-selected&quot;, String(active));
+      const id = tab.getAttribute(&quot;aria-controls&quot;);
+      const panel = id &amp;&amp; document.getElementById(id);
+      if (panel != null) {
+        panel.hidden = id !== panelId;
+        if (!panel.hidden &amp;&amp; selected.id) {
+          panel.setAttribute(&quot;aria-labelledby&quot;, selected.id);
+        }
+      }
+    }
+  };
+  const interact = (event) =&gt; {
+    const tab = event.target?.closest?.(selector);
+    if (event.defaultPrevented || tab == null || tab.matches(disabled)) {
+      return;
+    }
+    if (event.type === &quot;click&quot;) {
+      selectTab(tab);
+      return;
+    }
+    const tabs = Array.from(
+      tab.closest(&#x27;[role=&quot;tablist&quot;]&#x27;).querySelectorAll(&#x27;[role=&quot;tab&quot;]&#x27;),
+    ).filter((candidate) =&gt; !candidate.matches(disabled));
+    const current = tabs.indexOf(tab);
+    let next;
+    if (event.key === &quot;ArrowRight&quot; || event.key === &quot;ArrowDown&quot;) {
+      next = (current + 1) % tabs.length;
+    } else if (event.key === &quot;ArrowLeft&quot; || event.key === &quot;ArrowUp&quot;) {
+      next = (current + tabs.length - 1) % tabs.length;
+    } else if (event.key === &quot;Home&quot;) {
+      next = 0;
+    } else if (event.key === &quot;End&quot;) {
+      next = tabs.length - 1;
+    } else {
+      return;
+    }
+    event.preventDefault();
+    tabs[next].focus();
+    selectTab(tabs[next]);
+  };
+
+  for (const list of document.querySelectorAll(&#x27;.nav[role=&quot;tablist&quot;]&#x27;)) {
+    const selected =
+      list.querySelector(&#x27;[role=&quot;tab&quot;][aria-selected=&quot;true&quot;]&#x27;) ??
+      list.querySelector(&#x27;[role=&quot;tab&quot;].active&#x27;) ??
+      list.querySelector(&#x27;[role=&quot;tab&quot;]&#x27;);
+    if (selected != null) {
+      selectTab(selected);
+    }
+  }
+  document.addEventListener(&quot;click&quot;, interact);
+  document.addEventListener(&quot;keydown&quot;, interact);
+  window.addEventListener(&quot;pagehide&quot;, () =&gt; {
+    document.removeEventListener(&quot;click&quot;, interact);
+    document.removeEventListener(&quot;keydown&quot;, interact);
+  }, { once: true });
+})();
+&lt;/script&gt;
+&lt;script id=&quot;codex-visualization-carousel&quot;&gt;
+  (() =&gt; {
+    for (const root of document.querySelectorAll(&quot;.viz-carousel&quot;)) {
+      const panels = Array.from(
+        root.querySelectorAll(&quot;:scope &gt; [data-variant]&quot;),
+      );
+      if (panels.length === 0) {
+        continue;
+      }
+      root.setAttribute(&quot;role&quot;, &quot;group&quot;);
+      panels.forEach((panel, index) =&gt; {
+        panel.hidden = index !== 0;
+        panel.setAttribute(&quot;role&quot;, &quot;group&quot;);
+        if (!panel.hasAttribute(&quot;aria-label&quot;)) {
+          panel.setAttribute(&quot;aria-label&quot;, panel.dataset.variant);
+        }
+      });
+      root.dataset.activeVariant = panels[0].dataset.variant;
+      if (panels.length === 1) {
+        continue;
+      }
+
+      const controls = document.createElement(&quot;div&quot;);
+      controls.className = &quot;viz-carousel-controls&quot;;
+      // Portable copy of the settings dropdown&#x27;s legacy glyph; no 14px icon-package preset matches it.
+      // https://github.com/openai/openai/blob/master/codex/codex-apps/webview/src/icons/chevron.svg
+      controls.innerHTML = `
+      &lt;button type=&quot;button&quot; class=&quot;viz-carousel-previous cursor-interaction&quot;&gt;&lt;i data-lucide=&quot;chevron-left&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+      &lt;details class=&quot;viz-carousel-picker&quot;&gt;
+        &lt;summary class=&quot;cursor-interaction&quot;&gt;
+          &lt;span class=&quot;viz-carousel-count tabular-nums&quot;&gt;&lt;/span&gt;
+          &lt;span class=&quot;viz-carousel-name&quot;&gt;&lt;/span&gt;
+          &lt;svg class=&quot;viz-carousel-caret&quot; width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 20 21&quot; fill=&quot;none&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;
+            &lt;path d=&quot;M15.2793 7.71101C15.539 7.45131 15.961 7.45131 16.2207 7.71101C16.4804 7.97071 16.4804 8.39272 16.2207 8.65242L10.4707 14.4024C10.211 14.6621 9.78902 14.6621 9.52932 14.4024L3.77932 8.65242L3.69436 8.54792C3.52385 8.28979 3.55205 7.93828 3.77932 7.71101C4.00659 7.48374 4.3581 7.45554 4.61623 7.62605L4.72073 7.71101L10 12.9903L15.2793 7.71101Z&quot; fill=&quot;currentColor&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;0.6&quot; /&gt;
+          &lt;/svg&gt;
+        &lt;/summary&gt;
+        &lt;div class=&quot;viz-carousel-options&quot;&gt;&lt;/div&gt;
+      &lt;/details&gt;
+      &lt;button type=&quot;button&quot; class=&quot;viz-carousel-next cursor-interaction&quot;&gt;&lt;i data-lucide=&quot;chevron-right&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;&lt;/button&gt;`;
+      const previous = controls.querySelector(&quot;.viz-carousel-previous&quot;);
+      const next = controls.querySelector(&quot;.viz-carousel-next&quot;);
+      const picker = controls.querySelector(&quot;.viz-carousel-picker&quot;);
+      const summary = picker.querySelector(&quot;summary&quot;);
+      const count = controls.querySelector(&quot;.viz-carousel-count&quot;);
+      const name = controls.querySelector(&quot;.viz-carousel-name&quot;);
+      const options = controls.querySelector(&quot;.viz-carousel-options&quot;);
+      const status = document.createElement(&quot;span&quot;);
+      status.className = &quot;sr-only&quot;;
+      status.setAttribute(&quot;role&quot;, &quot;status&quot;);
+      status.setAttribute(&quot;aria-live&quot;, &quot;polite&quot;);
+      status.setAttribute(&quot;aria-atomic&quot;, &quot;true&quot;);
+      previous.setAttribute(
+        &quot;aria-label&quot;,
+        root.dataset.previousLabel ?? &quot;Previous variant&quot;,
+      );
+      next.setAttribute(&quot;aria-label&quot;, root.dataset.nextLabel ?? &quot;Next variant&quot;);
+
+      let active = 0;
+      let mousePointerId = null;
+      let summaryPointerHandled = false;
+      summary.addEventListener(&quot;pointerdown&quot;, (event) =&gt; {
+        summaryPointerHandled =
+          event.pointerType === &quot;mouse&quot; &amp;&amp; event.button === 0 &amp;&amp; !event.ctrlKey;
+        if (!summaryPointerHandled) {
+          return;
+        }
+        event.preventDefault();
+        summary.focus({ preventScroll: true });
+        picker.open = !picker.open;
+        mousePointerId = picker.open ? event.pointerId : null;
+      });
+      summary.addEventListener(&quot;click&quot;, (event) =&gt; {
+        if (summaryPointerHandled &amp;&amp; event.detail &gt; 0) {
+          event.preventDefault();
+        }
+      });
+      const choices = panels.map((panel, index) =&gt; {
+        const choice = document.createElement(&quot;button&quot;);
+        choice.type = &quot;button&quot;;
+        choice.className = &quot;cursor-interaction&quot;;
+        choice.textContent = panel.dataset.variant;
+        choice.addEventListener(&quot;click&quot;, () =&gt; {
+          select(index);
+          summary.focus();
+        });
+        choice.addEventListener(&quot;pointerup&quot;, (event) =&gt; {
+          if (
+            picker.open &amp;&amp;
+            event.pointerType === &quot;mouse&quot; &amp;&amp;
+            event.button === 0 &amp;&amp;
+            event.pointerId === mousePointerId
+          ) {
+            choice.click();
+          }
+        });
+        options.appendChild(choice);
+        return choice;
+      });
+      const select = (index) =&gt; {
+        const changed = active !== index;
+        active = index;
+        panels.forEach((panel, position) =&gt; {
+          panel.hidden = position !== active;
+          choices[position].setAttribute(
+            &quot;aria-current&quot;,
+            String(position === active),
+          );
+        });
+        root.dataset.activeVariant = panels[active].dataset.variant;
+        count.textContent = `${active + 1} / ${panels.length}`;
+        name.textContent = panels[active].dataset.variant;
+        picker.open = false;
+        mousePointerId = null;
+        if (changed) {
+          status.textContent = `${count.textContent}: ${name.textContent}`;
+        }
+      };
+      previous.addEventListener(&quot;click&quot;, () =&gt;
+        select((active + panels.length - 1) % panels.length),
+      );
+      next.addEventListener(&quot;click&quot;, () =&gt;
+        select((active + 1) % panels.length),
+      );
+      picker.addEventListener(&quot;keydown&quot;, (event) =&gt; {
+        if (event.key === &quot;Escape&quot; &amp;&amp; picker.open) {
+          event.preventDefault();
+          picker.open = false;
+          mousePointerId = null;
+          summary.focus();
+          return;
+        }
+        if (event.altKey || event.ctrlKey || event.metaKey) {
+          return;
+        }
+        const index = choices.indexOf(document.activeElement);
+        let nextIndex;
+        if (event.key === &quot;ArrowDown&quot;) {
+          nextIndex = index &lt; 0 ? active : (index + 1) % choices.length;
+        } else if (event.key === &quot;ArrowUp&quot;) {
+          nextIndex = index &lt; 0 ? active : (index + choices.length - 1) % choices.length;
+        } else if (picker.open &amp;&amp; event.key === &quot;Home&quot;) {
+          nextIndex = 0;
+        } else if (picker.open &amp;&amp; event.key === &quot;End&quot;) {
+          nextIndex = choices.length - 1;
+        } else {
+          return;
+        }
+        event.preventDefault();
+        picker.open = true;
+        choices[nextIndex].focus();
+      });
+      picker.addEventListener(&quot;focusout&quot;, (event) =&gt; {
+        if (!picker.contains(event.relatedTarget)) {
+          picker.open = false;
+          mousePointerId = null;
+        }
+      });
+      const dismiss = (event) =&gt; {
+        if (!summary.contains(event.target)) {
+          mousePointerId = null;
+        }
+        if (!picker.contains(event.target)) {
+          picker.open = false;
+        }
+      };
+      const endPointerSelection = () =&gt; {
+        mousePointerId = null;
+      };
+      const sizePicker = () =&gt; {
+        root.style.setProperty(
+          &quot;--viz-carousel-picker-height&quot;,
+          `${picker.open ? options.offsetHeight : 0}px`,
+        );
+      };
+      picker.addEventListener(&quot;toggle&quot;, sizePicker);
+      window.addEventListener(&quot;resize&quot;, sizePicker);
+      document.addEventListener(&quot;pointerdown&quot;, dismiss);
+      document.addEventListener(&quot;pointerup&quot;, endPointerSelection);
+      document.addEventListener(&quot;pointercancel&quot;, endPointerSelection);
+      window.addEventListener(&quot;blur&quot;, endPointerSelection);
+      window.addEventListener(
+        &quot;pagehide&quot;,
+        () =&gt; {
+          document.removeEventListener(&quot;pointerdown&quot;, dismiss);
+          document.removeEventListener(&quot;pointerup&quot;, endPointerSelection);
+          document.removeEventListener(&quot;pointercancel&quot;, endPointerSelection);
+          window.removeEventListener(&quot;blur&quot;, endPointerSelection);
+          window.removeEventListener(&quot;resize&quot;, sizePicker);
+        },
+        { once: true },
+      );
+      root.append(controls, status);
+      select(0);
+    }
+  })();
+&lt;/script&gt;
+&lt;script&gt;
+(() =&gt; {
+  const initialize = () =&gt; {
+    globalThis.lucide?.createIcons({ attrs: { width: 16, height: 16 } });
+  };
+  if (globalThis.lucide != null) {
+    initialize();
+    return;
+  }
+  document
+    .getElementById(&quot;codex-visualization-lucide&quot;)
+    ?.addEventListener(&quot;load&quot;, initialize, { once: true });
+})();
+&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+
+<script>(() => {
+  const frame = document.getElementById("codex-visualization");
+  if (!(frame instanceof HTMLIFrameElement)) {
+    return;
+  }
+  const isShare = document.documentElement.classList.contains(
+    "visualization-share-root",
+  );
+  let viewportHeight = globalThis.innerHeight;
+  let sizeFingerprint = null;
+  let sizeWriteTimeout;
+  let lastSize = null;
+  let pendingSize = null;
+  const storageKey = `codex:visualization-widget-state-v2:${JSON.stringify([
+    globalThis.location.pathname,
+    globalThis.location.search,
+  ])}`;
+  const sizeStorageKey = `${storageKey}:share-size-v1`;
+  const parseState = (serializedState) => {
+    if (
+      typeof serializedState !== "string" ||
+      new TextEncoder().encode(serializedState).length > 16 * 1024
+    ) {
+      throw new TypeError(
+        "Widget state must be a JSON object of at most 16 KiB",
+      );
+    }
+    /** @type {unknown} */
+    const state = JSON.parse(serializedState);
+    if (
+      state == null ||
+      typeof state !== "object" ||
+      Array.isArray(state) ||
+      ("imageIds" in state &&
+        (!Array.isArray(state.imageIds) || state.imageIds.length > 0))
+    ) {
+      throw new TypeError("Widget state must be a JSON object");
+    }
+    const storedState = { modelContent: null, privateContent: null, ...state };
+    const canonicalState = JSON.stringify(
+      storedState,
+      (_key, /** @type {unknown} */ value) => {
+        if (typeof value === "number" && !Number.isFinite(value)) {
+          throw new TypeError("Widget state must contain finite numbers");
+        }
+        return value;
+      },
+    );
+    if (new TextEncoder().encode(canonicalState).length > 16 * 1024) {
+      throw new TypeError(
+        "Widget state must be a JSON object of at most 16 KiB",
+      );
+    }
+    return storedState;
+  };
+  let storage = null;
+  let state = null;
+  try {
+    const localStorage = globalThis.localStorage;
+    const probeKey = `${storageKey}:probe`;
+    localStorage.setItem(probeKey, "1");
+    localStorage.removeItem(probeKey);
+    storage = localStorage;
+    const savedState = storage.getItem(storageKey);
+    if (savedState != null) {
+      try {
+        state = parseState(savedState);
+      } catch {
+        // Invalid saved state does not disable future writes.
+      }
+    }
+  } catch {
+    storage = null;
+  }
+  const persistSize = () => {
+    globalThis.clearTimeout(sizeWriteTimeout);
+    if (pendingSize == null) {
+      return;
+    }
+    try {
+      storage?.setItem(sizeStorageKey, pendingSize);
+    } catch {
+      // A denied or full cache must not affect the visualization.
+    }
+    pendingSize = null;
+  };
+  if (isShare) {
+    globalThis.addEventListener("pagehide", persistSize);
+  }
+  const initialGlobals = {
+    widgetState: state,
+    statePersistence: storage == null ? "none" : "local",
+  };
+
+  const channel = new MessageChannel();
+  channel.port1.addEventListener("message", (event) => {
+    const data = event.data;
+    if (typeof data !== "object" || data == null) {
+      return;
+    }
+    if (data.type === "widget-state-write") {
+      if (!Number.isSafeInteger(data.id) || data.id <= 0) {
+        return;
+      }
+      let ok = false;
+      try {
+        if (storage != null) {
+          const state = parseState(data.state);
+          storage.setItem(storageKey, JSON.stringify(state));
+          ok = true;
+        }
+      } catch {
+        // Storage denial, quota limits, and invalid state return a failed receipt.
+      }
+      channel.port1.postMessage({
+        type: "widget-state-result",
+        id: data.id,
+        ok,
+      });
+      return;
+    }
+    if (data.type === "height") {
+      const height = data.height;
+      if (
+        typeof height !== "number" ||
+        !Number.isFinite(height) ||
+        height < 0
+      ) {
+        return;
+      }
+      if (height <= 10_000) {
+        const width = isShare && storage != null ? frame.clientWidth : null;
+        frame.style.height = Math.ceil(height) + "px";
+        if (isShare && storage != null) {
+          const size = JSON.stringify({
+            fingerprint: sizeFingerprint,
+            width,
+            viewportHeight: globalThis.innerHeight,
+            dark: globalThis.matchMedia("(prefers-color-scheme: dark)").matches,
+            scale: globalThis.devicePixelRatio,
+            height: Math.ceil(height),
+          });
+          if (size !== lastSize) {
+            lastSize = size;
+            pendingSize = size;
+            globalThis.clearTimeout(sizeWriteTimeout);
+            sizeWriteTimeout = globalThis.setTimeout(persistSize, 100);
+          }
+        }
+      }
+      if (isShare) {
+        // Keep unusually tall content accessible without accepting an unbounded height.
+        if (height > 10_000 && Number.parseFloat(frame.style.height) === 0) {
+          frame.style.removeProperty("height");
+        }
+        frame.scrolling = height > 10_000 ? "auto" : "no";
+        document.documentElement.classList.add("visualization-share-ready");
+      }
+      return;
+    }
+    if (data.type === "scroll-to") {
+      const top = data.top;
+      if (
+        typeof top === "number" &&
+        Number.isFinite(top) &&
+        top >= 0 &&
+        globalThis.navigator.userActivation?.isActive === true
+      ) {
+        globalThis.scrollTo({
+          top: Math.ceil(
+            globalThis.scrollY + frame.getBoundingClientRect().top + top,
+          ),
+        });
+      }
+      return;
+    }
+    if (data.type === "open-external") {
+      const rawHref = data.href;
+      if (typeof rawHref !== "string") {
+        return;
+      }
+      let href;
+      try {
+        const url = new URL(rawHref, document.baseURI);
+        if (url.protocol !== "https:") {
+          return;
+        }
+        href = url.href;
+      } catch {
+        return;
+      }
+      if (globalThis.navigator.userActivation?.isActive === true) {
+        const anchor = document.createElement("a");
+        anchor.href = href;
+        anchor.rel = "noopener noreferrer";
+        anchor.target = "_blank";
+        document.body.appendChild(anchor);
+        anchor.click();
+        anchor.remove();
+      }
+      return;
+    }
+    if (data.type === "follow-up") {
+      const prompt = data.prompt;
+      if (
+        typeof prompt !== "string" ||
+        globalThis.navigator.userActivation?.isActive !== true
+      ) {
+        return;
+      }
+      const title = data.title;
+      globalThis.prompt(typeof title === "string" ? title : prompt, prompt);
+    }
+  });
+  channel.port1.start();
+  const srcdoc = frame.dataset.srcdoc;
+  if (srcdoc == null) {
+    return;
+  }
+  globalThis.addEventListener("resize", () => {
+    const height = Number.parseFloat(frame.style.height);
+    if (!isShare && (!Number.isFinite(height) || height <= viewportHeight)) {
+      frame.style.removeProperty("height");
+    }
+    viewportHeight = globalThis.innerHeight;
+    channel.port1.postMessage({ type: "measure" });
+  });
+  frame.addEventListener(
+    "load",
+    () => {
+      frame.contentWindow?.postMessage(
+        { type: "codex-visualization-initialize" },
+        "*",
+        [channel.port2],
+      );
+    },
+    { once: true },
+  );
+  // Match the trusted bootstrap element, not the same text in an authored title.
+  const frameHtml = srcdoc.replace(
+    '<script type="application/json" id="codex-visualization-widget-state">__CODEX_VISUALIZATION_WIDGET_STATE__<\/script>',
+    () =>
+      '<script type="application/json" id="codex-visualization-widget-state">' +
+      JSON.stringify(initialGlobals).replaceAll("<", "\\u003c") +
+      "<\/script>",
+  );
+  if (isShare && storage != null) {
+    // Fingerprint the rendered document, including restored widget state, without
+    // storing its content. This is a layout cache, not a security identity.
+    let hash = 5381;
+    for (let index = 0; index < frameHtml.length; index += 1) {
+      hash = (hash * 33 + frameHtml.charCodeAt(index)) % 4_294_967_296;
+    }
+    sizeFingerprint = hash.toString(36);
+    try {
+      const size = JSON.parse(storage.getItem(sizeStorageKey) ?? "null");
+      if (
+        size?.fingerprint === sizeFingerprint &&
+        size.width === frame.clientWidth &&
+        size.viewportHeight === globalThis.innerHeight &&
+        size.dark ===
+          globalThis.matchMedia("(prefers-color-scheme: dark)").matches &&
+        size.scale === globalThis.devicePixelRatio &&
+        typeof size.height === "number" &&
+        Number.isFinite(size.height) &&
+        size.height >= 0 &&
+        size.height <= 10_000
+      ) {
+        frame.style.height = size.height + "px";
+      }
+    } catch {
+      // Ignore missing or invalid cache entries and measure the live frame.
+    }
+  }
+  frame.srcdoc = frameHtml;
+  delete frame.dataset.srcdoc;
+})();
+</script>
+</body>
+</html>
