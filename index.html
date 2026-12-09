@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/; style-src 'unsafe-inline' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/charts/; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>행렬과 대각화</title>
+<title>기초선형대수학</title>
 <style>:root{color-scheme:light dark;background:light-dark(rgb(255 255 255), rgb(24 24 24))}html,body{margin:0}body{box-sizing:border-box;padding:1rem;background:inherit}iframe{display:block;width:100%;max-width:1100px;height:calc(100vh - 2rem);margin:0 auto;border:0}</style>
 
 </head>
 <body>
-<iframe id="codex-visualization" sandbox="allow-scripts" referrerpolicy="no-referrer" title="행렬과 대각화" data-srcdoc="&lt;!doctype html&gt;
+<iframe id="codex-visualization" sandbox="allow-scripts" referrerpolicy="no-referrer" title="기초선형대수학" data-srcdoc="&lt;!doctype html&gt;
 &lt;html lang=&quot;ko&quot; data-visualize-standalone&gt;
 &lt;head&gt;
 &lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
 &lt;meta name=&quot;referrer&quot; content=&quot;no-referrer&quot;&gt;
 &lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; script-src &#x27;unsafe-inline&#x27; &#x27;unsafe-eval&#x27; &#x27;wasm-unsafe-eval&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/; style-src &#x27;unsafe-inline&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/charts/; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot;&gt;
-&lt;title&gt;행렬과 대각화&lt;/title&gt;
+&lt;title&gt;기초선형대수학&lt;/title&gt;
 &lt;style&gt;:root {
   color-scheme: light dark;
   background-color: var(
@@ -1844,17 +1844,24 @@ html&gt;body{padding:0}&lt;/style&gt;
 })();
 &lt;/script&gt;
 &lt;div id=&quot;linear-diagonalization-explorer&quot;&gt;
-  &lt;h2&gt;행렬과 대각화&lt;/h2&gt;
+  &lt;h2&gt;기초선형대수학&lt;/h2&gt;
+  &lt;div class=&quot;viz-row lv-view-switch&quot; role=&quot;tablist&quot; aria-label=&quot;시각화 화면&quot;&gt;
+      &lt;button class=&quot;btn lv-tab&quot; type=&quot;button&quot; id=&quot;lv-tab-spaces&quot; role=&quot;tab&quot; data-view-spaces aria-controls=&quot;lv-spaces-view&quot; aria-selected=&quot;true&quot; aria-pressed=&quot;true&quot; tabindex=&quot;0&quot;&gt;고유공간&lt;/button&gt;
+      &lt;button class=&quot;btn lv-tab&quot; type=&quot;button&quot; id=&quot;lv-tab-composition&quot; role=&quot;tab&quot; data-view-composition aria-controls=&quot;lv-composition-view&quot; aria-selected=&quot;false&quot; aria-pressed=&quot;false&quot; tabindex=&quot;-1&quot;&gt;대각화·SVD&lt;/button&gt;
+      &lt;button class=&quot;btn lv-tab&quot; type=&quot;button&quot; id=&quot;lv-tab-representation&quot; role=&quot;tab&quot; data-view-representation aria-controls=&quot;lv-representation-view&quot; aria-selected=&quot;false&quot; aria-pressed=&quot;false&quot; tabindex=&quot;-1&quot;&gt;기저변환&lt;/button&gt;
+    &lt;/div&gt;
   &lt;div class=&quot;lv-workspace&quot;&gt;
-    &lt;section class=&quot;lv-settings&quot; aria-label=&quot;행렬 설정&quot;&gt;
+    &lt;aside class=&quot;lv-sidebar&quot; aria-label=&quot;입력 설정&quot;&gt;
+      &lt;section class=&quot;lv-settings&quot; aria-label=&quot;행렬 입력&quot;&gt;
+      &lt;h3 class=&quot;lv-panel-heading&quot;&gt;입력&lt;/h3&gt;
       &lt;div class=&quot;lv-setting-options&quot;&gt;
-        &lt;label class=&quot;form-label&quot;&gt;수업 예제
+        &lt;label class=&quot;form-label&quot;&gt;예제
           &lt;select class=&quot;form-select&quot; data-preset&gt;
             &lt;option value=&quot;&quot;&gt;직접 입력&lt;/option&gt;
             &lt;optgroup label=&quot;2×2 행렬&quot;&gt;
               &lt;option value=&quot;shear&quot;&gt;기울어진 고유기저&lt;/option&gt;
               &lt;option value=&quot;identity&quot;&gt;항등행렬&lt;/option&gt;
-              &lt;option value=&quot;defective&quot;&gt;같은 고윳값, 다른 고유공간&lt;/option&gt;
+              &lt;option value=&quot;defective&quot;&gt;중복 고윳값과 하나의 고유직선&lt;/option&gt;
               &lt;option value=&quot;rotation&quot;&gt;평면의 90° 회전&lt;/option&gt;
             &lt;/optgroup&gt;
             &lt;optgroup label=&quot;3×3 행렬 · 고유평면&quot;&gt;
@@ -1867,11 +1874,11 @@ html&gt;body{padding:0}&lt;/style&gt;
           &lt;/select&gt;
         &lt;/label&gt;
         &lt;div class=&quot;lv-dimensions&quot;&gt;
-          &lt;label class=&quot;form-label&quot;&gt;행 수 m
-            &lt;select class=&quot;form-select&quot; data-m&gt;&lt;option&gt;1&lt;/option&gt;&lt;option&gt;2&lt;/option&gt;&lt;option selected&gt;3&lt;/option&gt;&lt;/select&gt;
-          &lt;/label&gt;
-          &lt;label class=&quot;form-label&quot;&gt;열 수 n
+          &lt;label class=&quot;form-label&quot;&gt;입력 차원 n
             &lt;select class=&quot;form-select&quot; data-n&gt;&lt;option&gt;1&lt;/option&gt;&lt;option&gt;2&lt;/option&gt;&lt;option selected&gt;3&lt;/option&gt;&lt;/select&gt;
+          &lt;/label&gt;
+          &lt;label class=&quot;form-label&quot;&gt;출력 차원 m
+            &lt;select class=&quot;form-select&quot; data-m&gt;&lt;option&gt;1&lt;/option&gt;&lt;option&gt;2&lt;/option&gt;&lt;option selected&gt;3&lt;/option&gt;&lt;/select&gt;
           &lt;/label&gt;
         &lt;/div&gt;
       &lt;/div&gt;
@@ -1884,16 +1891,63 @@ html&gt;body{padding:0}&lt;/style&gt;
         &lt;button class=&quot;btn&quot; type=&quot;button&quot; data-symmetric&gt;무작위 대칭행렬&lt;/button&gt;
       &lt;/div&gt;
       &lt;p data-error role=&quot;alert&quot; class=&quot;text-destructive text-small&quot; hidden&gt;&lt;/p&gt;
+      &lt;section data-basis-settings class=&quot;lv-basis-settings&quot; hidden&gt;
+        &lt;details class=&quot;lv-edit&quot;&gt;
+          &lt;summary&gt;고유벡터 선택 바꾸기&lt;/summary&gt;
+          &lt;div data-editor&gt;&lt;/div&gt;
+          &lt;button class=&quot;btn btn-ghost&quot; type=&quot;button&quot; data-reset-basis&gt;처음 선택으로&lt;/button&gt;
+        &lt;/details&gt;
+        &lt;p data-basis-error class=&quot;text-destructive&quot; role=&quot;alert&quot; hidden&gt;&lt;/p&gt;
+      &lt;/section&gt;
     &lt;/section&gt;
-    &lt;div class=&quot;viz-row lv-view-switch&quot; role=&quot;group&quot; aria-label=&quot;시각화 화면&quot;&gt;
-      &lt;button class=&quot;btn&quot; type=&quot;button&quot; data-view-spaces aria-controls=&quot;lv-spaces-view&quot; aria-pressed=&quot;true&quot;&gt;고유공간&lt;/button&gt;
-      &lt;button class=&quot;btn&quot; type=&quot;button&quot; data-view-composition aria-controls=&quot;lv-composition-view&quot; aria-pressed=&quot;false&quot;&gt;기저변환&lt;/button&gt;
-    &lt;/div&gt;
-    &lt;section id=&quot;lv-spaces-view&quot; data-spaces-view class=&quot;lv-scene&quot; aria-label=&quot;공간 시각화&quot;&gt;
-      &lt;div class=&quot;lv-scene-heading&quot;&gt;
-        &lt;b data-scene-heading&gt;&lt;/b&gt;
-        &lt;span data-rotation-hint class=&quot;text-small text-muted&quot; hidden&gt;드래그하여 회전&lt;/span&gt;
+&lt;section data-cb-settings class=&quot;cb-settings&quot; aria-label=&quot;기저변환 입력&quot; hidden&gt;
+  &lt;div class=&quot;cb-editors&quot;&gt;
+    &lt;section class=&quot;cb-input-block&quot; data-cb-input-group=&quot;M&quot; aria-labelledby=&quot;cb-function-heading&quot;&gt;
+      &lt;h3 id=&quot;cb-function-heading&quot;&gt;선형함수 T&lt;/h3&gt;
+      &lt;div class=&quot;cb-map-domains&quot;&gt;
+        &lt;select class=&quot;form-select&quot; data-cb-n aria-label=&quot;정의역 차원&quot;&gt;
+          &lt;option value=&quot;1&quot;&gt;ℝ¹&lt;/option&gt;&lt;option value=&quot;2&quot;&gt;ℝ²&lt;/option&gt;&lt;option value=&quot;3&quot; selected&gt;ℝ³&lt;/option&gt;
+        &lt;/select&gt;
+        &lt;span aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;
+        &lt;select class=&quot;form-select&quot; data-cb-m aria-label=&quot;공역 차원&quot;&gt;
+          &lt;option value=&quot;1&quot;&gt;ℝ¹&lt;/option&gt;&lt;option value=&quot;2&quot;&gt;ℝ²&lt;/option&gt;&lt;option value=&quot;3&quot; selected&gt;ℝ³&lt;/option&gt;
+        &lt;/select&gt;
       &lt;/div&gt;
+      &lt;span class=&quot;text-small text-muted&quot;&gt;표준행렬 M&lt;/span&gt;
+      &lt;div data-cb-editor=&quot;M&quot; class=&quot;lv-matrix&quot; role=&quot;group&quot; aria-label=&quot;선형함수 T의 표준행렬 M&quot;&gt;&lt;/div&gt;
+    &lt;/section&gt;
+    &lt;section class=&quot;cb-input-block&quot; data-cb-input-group=&quot;PB&quot; aria-labelledby=&quot;cb-domain-basis-heading&quot;&gt;
+      &lt;h3 id=&quot;cb-domain-basis-heading&quot;&gt;정의역의 기저 ℬ&lt;/h3&gt;
+      &lt;div data-cb-editor=&quot;PB&quot; class=&quot;cb-basis-vectors&quot; role=&quot;group&quot; aria-label=&quot;정의역의 기저벡터&quot;&gt;&lt;/div&gt;
+    &lt;/section&gt;
+    &lt;section class=&quot;cb-input-block&quot; data-cb-input-group=&quot;PA&quot; aria-labelledby=&quot;cb-codomain-basis-heading&quot;&gt;
+      &lt;h3 id=&quot;cb-codomain-basis-heading&quot;&gt;공역의 기저 𝒜&lt;/h3&gt;
+      &lt;div data-cb-editor=&quot;PA&quot; class=&quot;cb-basis-vectors&quot; role=&quot;group&quot; aria-label=&quot;공역의 기저벡터&quot;&gt;&lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/div&gt;
+  &lt;p data-cb-error class=&quot;text-destructive&quot; role=&quot;alert&quot; hidden&gt;&lt;/p&gt;
+  &lt;details class=&quot;cb-examples&quot; data-cb-examples&gt;
+    &lt;summary&gt;예시 불러오기&lt;/summary&gt;
+    &lt;select class=&quot;form-select&quot; data-cb-preset aria-label=&quot;불러올 예시&quot;&gt;
+      &lt;option value=&quot;&quot; disabled&gt;예시 선택&lt;/option&gt;
+      &lt;option value=&quot;identity3&quot; selected&gt;기저만 바꾸기 · 3차원&lt;/option&gt;
+      &lt;option value=&quot;different2&quot;&gt;선형변환 포함 · 2차원&lt;/option&gt;
+      &lt;option value=&quot;same3&quot;&gt;같은 기저 사용 · 3차원&lt;/option&gt;
+      &lt;option value=&quot;rectangular&quot;&gt;차원이 다른 경우 · 3→2&lt;/option&gt;
+    &lt;/select&gt;
+  &lt;/details&gt;
+&lt;/section&gt;
+    &lt;/aside&gt;
+    &lt;div class=&quot;lv-main&quot; data-visual-main&gt;
+      &lt;div data-legacy-toolbar class=&quot;lv-scene-heading lv-main-heading&quot;&gt;
+      &lt;b data-scene-heading&gt;&lt;/b&gt;
+      &lt;div class=&quot;lv-plot-controls&quot;&gt;
+        &lt;span data-rotation-hint class=&quot;text-small text-muted&quot; hidden&gt;드래그하여 회전&lt;/span&gt;
+        &lt;button class=&quot;btn btn-ghost&quot; type=&quot;button&quot; data-reset-camera hidden&gt;시점 초기화&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+&lt;section id=&quot;lv-spaces-view&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;lv-tab-spaces&quot; data-spaces-view class=&quot;lv-scene&quot; aria-label=&quot;공간 시각화&quot;&gt;
+
       &lt;div class=&quot;lv-analysis&quot; aria-live=&quot;polite&quot;&gt;
         &lt;p data-verdict&gt;&lt;/p&gt;
         &lt;div data-eigen class=&quot;lv-eigen viz-row&quot;&gt;&lt;/div&gt;
@@ -1909,28 +1963,20 @@ html&gt;body{padding:0}&lt;/style&gt;
         &lt;/div&gt;
       &lt;/div&gt;
     &lt;/section&gt;
-    &lt;section id=&quot;lv-composition-view&quot; data-composition-view class=&quot;lv-routes&quot; aria-label=&quot;기저변환&quot; hidden&gt;
-      &lt;div class=&quot;lv-scene-heading&quot;&gt;
+&lt;section id=&quot;lv-composition-view&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;lv-tab-composition&quot; data-composition-view class=&quot;lv-routes&quot; aria-label=&quot;대각화와 특잇값 분해&quot; hidden&gt;
+      &lt;div class=&quot;lv-figure-toolbar&quot;&gt;
         &lt;div class=&quot;viz-row lv-actions&quot; role=&quot;group&quot; aria-label=&quot;분해 방법&quot;&gt;
           &lt;button class=&quot;btn&quot; type=&quot;button&quot; data-show-diagonal aria-controls=&quot;lv-composition-panel&quot; aria-pressed=&quot;true&quot;&gt;대각화&lt;/button&gt;
-          &lt;button class=&quot;btn&quot; type=&quot;button&quot; data-toggle-svd aria-controls=&quot;lv-composition-panel&quot; aria-pressed=&quot;false&quot;&gt;특잇값 분해(SVD)&lt;/button&gt;
+          &lt;button class=&quot;btn&quot; type=&quot;button&quot; data-toggle-svd aria-controls=&quot;lv-composition-panel&quot; aria-pressed=&quot;false&quot;&gt;SVD&lt;/button&gt;
         &lt;/div&gt;
-        &lt;div class=&quot;lv-plot-controls&quot;&gt;
-          &lt;label class=&quot;form-check&quot;&gt;
-            &lt;input type=&quot;checkbox&quot; class=&quot;form-check-input&quot; data-show-sample&gt;
-            &lt;span class=&quot;form-check-label&quot;&gt;예시 벡터 표시&lt;/span&gt;
-          &lt;/label&gt;
-          &lt;span class=&quot;text-small text-muted&quot;&gt;&lt;span data-direct-scale&gt;&lt;/span&gt;&lt;span data-direct-hint hidden&gt; · 드래그하여 회전&lt;/span&gt;&lt;/span&gt;
-          &lt;button class=&quot;btn&quot; type=&quot;button&quot; data-reset-camera hidden&gt;시점 초기화&lt;/button&gt;
-        &lt;/div&gt;
+        &lt;label class=&quot;form-check&quot;&gt;
+          &lt;input type=&quot;checkbox&quot; class=&quot;form-check-input&quot; data-show-sample&gt;
+          &lt;span class=&quot;form-check-label&quot;&gt;예시 벡터&lt;/span&gt;
+        &lt;/label&gt;
       &lt;/div&gt;
-      &lt;div data-track-vectors class=&quot;viz-row lv-actions lv-track-vectors&quot; role=&quot;group&quot; aria-label=&quot;따라갈 벡터&quot;&gt;
-        &lt;span class=&quot;text-small&quot;&gt;벡터 따라가기&lt;/span&gt;
-        &lt;div class=&quot;viz-row lv-actions&quot; data-track-buttons&gt;&lt;/div&gt;
-      &lt;/div&gt;
-      &lt;div class=&quot;lv-square&quot; role=&quot;group&quot; aria-label=&quot;표준기저와 새 기저에서 본 변환&quot;&gt;
+      &lt;div class=&quot;lv-diagram-scroll&quot;&gt;&lt;div class=&quot;lv-square&quot; role=&quot;group&quot; aria-label=&quot;표준기저와 새 기저에서 본 변환&quot;&gt;
         &lt;div class=&quot;lv-square-row lv-square-columns&quot;&gt;&lt;span&gt;입력&lt;/span&gt;&lt;span&gt;출력&lt;/span&gt;&lt;/div&gt;
-        &lt;p class=&quot;lv-square-row-title&quot;&gt;표준기저&lt;/p&gt;
+        &lt;p class=&quot;lv-square-row-title&quot;&gt;표준좌표&lt;/p&gt;
         &lt;div class=&quot;lv-square-row&quot;&gt;
           &lt;figure class=&quot;lv-path-node&quot;&gt;
             &lt;svg data-direct-input-plot class=&quot;lv-plot lv-path-plot&quot; role=&quot;img&quot;&gt;&lt;/svg&gt;
@@ -1975,16 +2021,87 @@ html&gt;body{padding:0}&lt;/style&gt;
           &lt;/div&gt;
           &lt;p data-composition-formula class=&quot;lv-square-equation tabular-nums&quot;&gt;&lt;/p&gt;
         &lt;/div&gt;
-      &lt;/div&gt;
+      &lt;/div&gt;&lt;/div&gt;
+      &lt;p data-direct-scale class=&quot;text-small text-muted lv-scale-note&quot;&gt;&lt;/p&gt;
       &lt;p data-composition-status class=&quot;lv-composition-status&quot; hidden&gt;&lt;/p&gt;
     &lt;/section&gt;
-  &lt;/div&gt;
-  &lt;section data-svd-summary class=&quot;lv-section&quot; aria-labelledby=&quot;lv-svd-summary-heading&quot; hidden&gt;
+&lt;section id=&quot;lv-representation-view&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;lv-tab-representation&quot; data-representation-view class=&quot;lv-routes cb-view&quot; aria-label=&quot;두 기저에 대한 선형함수의 행렬표현&quot; hidden&gt;
+&lt;div data-cb-results class=&quot;lv-routes&quot;&gt;
+        &lt;div class=&quot;lv-scene-heading cb-scene-heading&quot;&gt;
+          &lt;b data-cb-map-label&gt;&lt;/b&gt;
+          &lt;div class=&quot;lv-plot-controls&quot;&gt;
+            &lt;span data-cb-rotation-hint class=&quot;text-small text-muted&quot;&gt;드래그하여 회전&lt;/span&gt;
+            &lt;button class=&quot;btn btn-ghost&quot; type=&quot;button&quot; data-cb-reset-camera&gt;시점 초기화&lt;/button&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;p data-cb-geometry-warning class=&quot;text-small&quot; role=&quot;status&quot; hidden&gt;&lt;/p&gt;
+        &lt;div class=&quot;lv-diagram-scroll&quot;&gt;&lt;div data-cb-diagram class=&quot;lv-square cb-square&quot; role=&quot;group&quot; aria-label=&quot;표준좌표와 두 기저의 좌표를 연결하는 사각형 그림&quot;&gt;
+          &lt;div class=&quot;lv-square-row lv-square-columns&quot;&gt;&lt;span data-cb-domain-label&gt;&lt;/span&gt;&lt;span data-cb-codomain-label&gt;&lt;/span&gt;&lt;/div&gt;
+          &lt;p class=&quot;lv-square-row-title&quot;&gt;표준좌표&lt;/p&gt;
+          &lt;div class=&quot;lv-square-row&quot;&gt;
+            &lt;figure class=&quot;lv-path-node&quot;&gt;
+              &lt;svg data-cb-plot=&quot;0&quot; class=&quot;lv-plot lv-path-plot&quot; role=&quot;img&quot;&gt;&lt;/svg&gt;
+              &lt;figcaption class=&quot;text-small tabular-nums&quot; data-cb-caption=&quot;0&quot;&gt;&lt;/figcaption&gt;
+            &lt;/figure&gt;
+            &lt;div class=&quot;lv-square-link lv-right-link&quot; role=&quot;img&quot; aria-label=&quot;표준행렬 M으로 나타낸 선형함수&quot;&gt;&lt;b&gt;M&lt;/b&gt;&lt;span aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+            &lt;figure class=&quot;lv-path-node&quot;&gt;
+              &lt;svg data-cb-plot=&quot;1&quot; class=&quot;lv-plot lv-path-plot&quot; role=&quot;img&quot;&gt;&lt;/svg&gt;
+              &lt;figcaption class=&quot;text-small tabular-nums&quot; data-cb-caption=&quot;1&quot;&gt;&lt;/figcaption&gt;
+            &lt;/figure&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;lv-square-row cb-vertical-links&quot;&gt;
+            &lt;div class=&quot;lv-square-link lv-up-link&quot; role=&quot;img&quot; aria-label=&quot;B 좌표를 표준좌표로 바꾸는 행렬&quot;&gt;&lt;span aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;b&gt;P&lt;sub&gt;ℬ&lt;/sub&gt;&lt;/b&gt;&lt;/div&gt;
+            &lt;div class=&quot;lv-square-link lv-up-link&quot; role=&quot;img&quot; aria-label=&quot;A 좌표를 표준좌표로 바꾸는 행렬&quot;&gt;&lt;span aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;b&gt;P&lt;sub&gt;𝒜&lt;/sub&gt;&lt;/b&gt;&lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;lv-square-row cb-coordinate-headings&quot;&gt;&lt;span&gt;입력 기저 ℬ의 좌표&lt;/span&gt;&lt;span&gt;출력 기저 𝒜의 좌표&lt;/span&gt;&lt;/div&gt;
+          &lt;div class=&quot;lv-square-row&quot;&gt;
+            &lt;figure class=&quot;lv-path-node&quot;&gt;
+              &lt;svg data-cb-plot=&quot;2&quot; class=&quot;lv-plot lv-path-plot&quot; role=&quot;img&quot;&gt;&lt;/svg&gt;
+              &lt;figcaption class=&quot;text-small tabular-nums&quot; data-cb-caption=&quot;2&quot;&gt;&lt;/figcaption&gt;
+            &lt;/figure&gt;
+            &lt;div class=&quot;lv-square-link lv-right-link cb-result-arrow&quot; role=&quot;img&quot; aria-label=&quot;B 좌표를 A 좌표로 보내는 T의 표현행렬&quot;&gt;&lt;b&gt;[T]&lt;sub&gt;𝒜←ℬ&lt;/sub&gt;&lt;/b&gt;&lt;span aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+            &lt;figure class=&quot;lv-path-node&quot;&gt;
+              &lt;svg data-cb-plot=&quot;3&quot; class=&quot;lv-plot lv-path-plot&quot; role=&quot;img&quot;&gt;&lt;/svg&gt;
+              &lt;figcaption class=&quot;text-small tabular-nums&quot; data-cb-caption=&quot;3&quot;&gt;&lt;/figcaption&gt;
+            &lt;/figure&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;&lt;/div&gt;
+        &lt;section class=&quot;lv-results cb-result&quot; aria-live=&quot;polite&quot;&gt;
+          &lt;h3&gt;행렬표현&lt;/h3&gt;
+          &lt;div data-cb-matrix-result class=&quot;cb-matrix-result tabular-nums&quot;&gt;&lt;/div&gt;
+          &lt;p class=&quot;text-small&quot; data-cb-column-equation&gt;&lt;/p&gt;
+          &lt;p class=&quot;text-small text-muted cb-formula&quot;&gt;[T]&lt;sub&gt;𝒜←ℬ&lt;/sub&gt; = P&lt;sub&gt;𝒜&lt;/sub&gt;&lt;sup&gt;−1&lt;/sup&gt; M P&lt;sub&gt;ℬ&lt;/sub&gt;&lt;/p&gt;
+        &lt;/section&gt;
+      &lt;/div&gt;
+
+    &lt;/section&gt;
+&lt;section data-inspect class=&quot;lv-results&quot;&gt;
+    &lt;h3 data-inspect-label class=&quot;sr-only&quot;&gt;분해 행렬&lt;/h3&gt;
+    &lt;div class=&quot;lv-inspect-content&quot;&gt;
+      &lt;section data-diagonalization class=&quot;lv-section&quot; aria-labelledby=&quot;lv-diagonalization-heading&quot; hidden&gt;
+        &lt;h3 id=&quot;lv-diagonalization-heading&quot;&gt;대각화&lt;/h3&gt;
+        &lt;div data-basis class=&quot;lv-basis tabular-nums&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
+
+
+      &lt;/section&gt;
+      &lt;section id=&quot;lv-svd-results&quot; data-svd-results class=&quot;lv-section&quot; aria-labelledby=&quot;lv-svd-heading&quot; hidden&gt;
+        &lt;h3 id=&quot;lv-svd-heading&quot;&gt;특잇값 분해&lt;/h3&gt;
+        &lt;div data-svd-matrices class=&quot;lv-basis tabular-nums&quot;&gt;&lt;/div&gt;
+        &lt;p data-svd-exact-note class=&quot;text-small text-muted&quot; hidden&gt;&lt;/p&gt;
+        &lt;div data-svd-direction-plots hidden class=&quot;lv-plots lv-two&quot;&gt;
+          &lt;svg data-svd-input-plot class=&quot;lv-plot lv-direction-plot&quot; role=&quot;img&quot; aria-label=&quot;입력 특이벡터&quot;&gt;&lt;/svg&gt;
+          &lt;svg data-svd-output-plot class=&quot;lv-plot lv-direction-plot&quot; role=&quot;img&quot; aria-label=&quot;특이벡터의 상&quot;&gt;&lt;/svg&gt;
+        &lt;/div&gt;
+        &lt;p data-svd-pair class=&quot;tabular-nums&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;
+      &lt;/section&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+&lt;section data-svd-summary class=&quot;lv-section lv-result-block&quot; aria-labelledby=&quot;lv-svd-summary-heading&quot; hidden&gt;
     &lt;h3 id=&quot;lv-svd-summary-heading&quot;&gt;특잇값&lt;/h3&gt;
     &lt;div data-singular-values class=&quot;lv-basis tabular-nums&quot;&gt;&lt;/div&gt;
     &lt;p data-svd-notation class=&quot;text-small text-muted&quot; hidden&gt;&lt;/p&gt;
   &lt;/section&gt;
-  &lt;section data-eigen-summary class=&quot;lv-section&quot; aria-labelledby=&quot;lv-eigen-summary-heading&quot; hidden&gt;
+&lt;section data-eigen-summary class=&quot;lv-section lv-result-block&quot; aria-labelledby=&quot;lv-eigen-summary-heading&quot; hidden&gt;
     &lt;div class=&quot;lv-scene-heading&quot;&gt;
       &lt;h3 id=&quot;lv-eigen-summary-heading&quot;&gt;고유공간의 기저&lt;/h3&gt;
       &lt;p data-characteristic class=&quot;text-small text-muted tabular-nums&quot;&gt;&lt;/p&gt;
@@ -1992,37 +2109,13 @@ html&gt;body{padding:0}&lt;/style&gt;
     &lt;dl data-eigen-spaces class=&quot;lv-eigen-spaces tabular-nums&quot;&gt;&lt;/dl&gt;
     &lt;p data-real-roots-note class=&quot;text-small text-muted&quot; hidden&gt;&lt;/p&gt;
   &lt;/section&gt;
-  &lt;details data-inspect class=&quot;lv-inspect&quot;&gt;
-    &lt;summary data-inspect-label&gt;고유공간과 행렬&lt;/summary&gt;
-    &lt;div class=&quot;lv-inspect-content&quot;&gt;
-      &lt;section data-diagonalization class=&quot;lv-section&quot; aria-labelledby=&quot;lv-diagonalization-heading&quot; hidden&gt;
-        &lt;h3 id=&quot;lv-diagonalization-heading&quot;&gt;대각화&lt;/h3&gt;
-        &lt;div data-basis class=&quot;lv-basis tabular-nums&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
-        &lt;div data-columns class=&quot;lv-columns viz-row tabular-nums&quot; role=&quot;group&quot; aria-label=&quot;그림에서 강조할 고유벡터&quot;&gt;&lt;/div&gt;
-        &lt;details class=&quot;lv-edit&quot;&gt;
-          &lt;summary&gt;고유벡터 선택 바꾸기&lt;/summary&gt;
-          &lt;div data-editor&gt;&lt;/div&gt;
-          &lt;button class=&quot;btn btn-ghost&quot; type=&quot;button&quot; data-reset-basis&gt;처음 선택으로&lt;/button&gt;
-        &lt;/details&gt;
-        &lt;p data-basis-error class=&quot;text-destructive&quot; role=&quot;alert&quot; hidden&gt;&lt;/p&gt;
-      &lt;/section&gt;
-      &lt;section id=&quot;lv-svd-results&quot; data-svd-results class=&quot;lv-section&quot; aria-labelledby=&quot;lv-svd-heading&quot; hidden&gt;
-        &lt;h3 id=&quot;lv-svd-heading&quot;&gt;특잇값 분해&lt;/h3&gt;
-        &lt;div data-svd-matrices class=&quot;lv-basis tabular-nums&quot;&gt;&lt;/div&gt;
-        &lt;p data-svd-exact-note class=&quot;text-small text-muted&quot; hidden&gt;&lt;/p&gt;
-        &lt;div data-svd-vectors class=&quot;viz-row lv-actions&quot; role=&quot;group&quot; aria-label=&quot;그림에서 강조할 특이벡터&quot;&gt;&lt;/div&gt;
-        &lt;div data-svd-direction-plots class=&quot;lv-plots lv-two&quot;&gt;
-          &lt;svg data-svd-input-plot class=&quot;lv-plot lv-direction-plot&quot; role=&quot;img&quot; aria-label=&quot;입력 특이벡터&quot;&gt;&lt;/svg&gt;
-          &lt;svg data-svd-output-plot class=&quot;lv-plot lv-direction-plot&quot; role=&quot;img&quot; aria-label=&quot;특이벡터의 상&quot;&gt;&lt;/svg&gt;
-        &lt;/div&gt;
-        &lt;p data-svd-pair class=&quot;tabular-nums&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;
-      &lt;/section&gt;
+
     &lt;/div&gt;
-  &lt;/details&gt;
+  &lt;/div&gt;
 &lt;/div&gt;
 &lt;style&gt;
 #linear-diagonalization-explorer {
-  --lv-path-height: 238px;
+  --lv-path-height: clamp(220px,23vw,270px);
   --lv-in: var(--viz-series-1,var(--blue,var(--foreground)));
   --lv-out: var(--viz-series-2,var(--orange,var(--foreground)));
   --lv-space: var(--viz-series-3,var(--green,var(--foreground)));
@@ -2033,14 +2126,35 @@ html&gt;body{padding:0}&lt;/style&gt;
   color: var(--foreground);
 }
 #linear-diagonalization-explorer [hidden] { display: none !important; }
-#linear-diagonalization-explorer .lv-workspace { display: grid; gap: 1em; }
-#linear-diagonalization-explorer .lv-settings { display: grid; grid-template-columns: minmax(12rem,16rem) max-content minmax(0,1fr); gap: .55em 1.5em; align-items: start; }
+#linear-diagonalization-explorer .lv-workspace { display: grid; grid-template-columns: 15rem minmax(0,1fr); align-items: start; gap: 1.75em; }
+#linear-diagonalization-explorer .lv-sidebar { min-width: 0; padding-right: 1.4em; border-right: 1px solid var(--border); }
+#linear-diagonalization-explorer .lv-main { display: grid; gap: 1.15em; min-width: 0; }
+#linear-diagonalization-explorer .lv-panel-heading { margin: 0 0 .25em; }
+#linear-diagonalization-explorer .lv-settings,
+#linear-diagonalization-explorer .cb-settings { display: grid; gap: 1.15em; min-width: 0; }
+#linear-diagonalization-explorer .lv-sidebar .form-label { display: grid; gap: .35em; margin: 0; min-width: 0; }
+#linear-diagonalization-explorer .lv-sidebar .form-select { width: 100%; min-width: 0; }
+#linear-diagonalization-explorer .lv-sidebar .lv-actions { display: grid; justify-items: stretch; gap: .55em; }
+#linear-diagonalization-explorer .lv-basis-settings { border-top: 1px solid var(--border); padding-top: .9em; }
+#linear-diagonalization-explorer .lv-tab { padding: .65em 1em; border-color: transparent; }
+#linear-diagonalization-explorer .lv-tab[aria-selected=&quot;true&quot;] { background: var(--foreground); color: var(--background); border-color: var(--foreground); }
+#linear-diagonalization-explorer .lv-tab:focus-visible,
+#linear-diagonalization-explorer .lv-column:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+#linear-diagonalization-explorer .lv-figure-toolbar { display: flex; gap: 1em; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+#linear-diagonalization-explorer .lv-figure-toolbar .form-check { margin: 0; }
+#linear-diagonalization-explorer .lv-scale-note { text-align: center; margin: 0; }
+#linear-diagonalization-explorer .lv-results,
+#linear-diagonalization-explorer .lv-result-block { border-top: 1px solid var(--border); padding-top: 1em; min-width: 0; }
+#linear-diagonalization-explorer .lv-results { display: grid; gap: .85em; }
+#linear-diagonalization-explorer .lv-result-formula { flex-basis: 100%; }
+#linear-diagonalization-explorer .lv-diagram-scroll { max-width: 100%; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; }
+#linear-diagonalization-explorer .lv-diagram-scroll &gt; .lv-square { margin-inline: auto; }
 #linear-diagonalization-explorer .lv-setting-options,
 #linear-diagonalization-explorer .lv-matrix-editor { display: grid; gap: .4em; }
 #linear-diagonalization-explorer [data-error] { grid-column: 1 / -1; }
 #linear-diagonalization-explorer .lv-settings label { margin: 0; min-width: 0; }
 #linear-diagonalization-explorer .lv-dimensions { display: grid; grid-template-columns: 1fr 1fr; gap: .6em; }
-#linear-diagonalization-explorer .lv-view-switch { gap: .45em; padding-bottom: .65em; border-bottom: 1px solid var(--border); }
+#linear-diagonalization-explorer .lv-view-switch { gap: .35em; padding-bottom: .75em; margin-bottom: .25em; border-bottom: 1px solid var(--border); }
 #linear-diagonalization-explorer .lv-scene { min-width: 0; }
 #linear-diagonalization-explorer .lv-scene-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .35em .7em; }
 #linear-diagonalization-explorer .lv-scene-heading h3 { margin: 0; }
@@ -2049,20 +2163,17 @@ html&gt;body{padding:0}&lt;/style&gt;
 #linear-diagonalization-explorer .lv-routes,
 #linear-diagonalization-explorer .lv-inspect-content { display: grid; gap: .55em; }
 #linear-diagonalization-explorer .lv-routes { min-width: 0; gap: 1em; }
-#linear-diagonalization-explorer .lv-square { width: min(100%, 44rem); justify-self: center; }
+#linear-diagonalization-explorer .lv-square { width: 100%; min-width: 0; max-width: 52rem; justify-self: center; }
 #linear-diagonalization-explorer .lv-square-row {
   display: grid;
-  grid-template-columns: minmax(0,1fr) clamp(2.25rem,12vw,5.8rem) minmax(0,1fr);
+  grid-template-columns: minmax(0,1fr) clamp(3.4rem,12vw,5.8rem) minmax(0,1fr);
   column-gap: .3em;
   align-items: start;
 }
-#linear-diagonalization-explorer .lv-square-columns { text-align: center; font-weight: 600; }
+#linear-diagonalization-explorer .lv-square-columns { text-align: center; font-weight: 500; }
 #linear-diagonalization-explorer .lv-square-columns &gt; :last-child { grid-column: 3; }
 #linear-diagonalization-explorer .lv-square-row-title { text-align: center; line-height: 1.5; margin: 0; color: var(--muted-foreground); }
 #linear-diagonalization-explorer .lv-square-svd [data-linear-edge=&quot;basis&quot;] { margin-top: calc(var(--lv-path-height) / 2 - 1.5rem + 1.5em); }
-#linear-diagonalization-explorer .lv-track-vectors { justify-content: center; align-items: center; }
-#linear-diagonalization-explorer .lv-track-vectors button { display: inline-flex; align-items: center; gap: .4em; }
-#linear-diagonalization-explorer .lv-track-vectors i { width: .56em; height: .56em; border-radius: 50%; }
 #linear-diagonalization-explorer [data-track-coordinates] { font-weight: 500; }
 #linear-diagonalization-explorer .lv-path-node { min-width: 0; margin: 0; text-align: center; overflow-wrap: anywhere; }
 #linear-diagonalization-explorer .lv-path-node figcaption { display: grid; gap: .15em; }
@@ -2103,22 +2214,20 @@ html&gt;body{padding:0}&lt;/style&gt;
 #linear-diagonalization-explorer [data-basis-edge=&quot;right&quot;] { grid-column: 3; }
 #linear-diagonalization-explorer .lv-square-equation { text-align: center; margin: .75em 0 0; }
 #linear-diagonalization-explorer .lv-composition-status { margin: 0; text-align: center; }
-#linear-diagonalization-explorer .lv-inspect { border-top: 1px solid var(--border); padding-top: .8em; }
-#linear-diagonalization-explorer .lv-inspect-content { padding-top: .85em; }
+#linear-diagonalization-explorer .lv-inspect-content { padding-top: 0; }
 #linear-diagonalization-explorer .lv-matrix-label { display: flex; align-items: baseline; flex-wrap: wrap; gap: .55em; }
 #linear-diagonalization-explorer .lv-matrix {
   display: grid;
   width: max-content;
   max-width: 100%;
-  grid-template-columns: repeat(var(--lv-cols),minmax(0,4.2em));
+  grid-template-columns: repeat(var(--lv-cols),minmax(0,3.25em));
   gap: .3em;
   margin: 0;
   padding: .2em .52em;
   border-inline: 1px solid var(--foreground);
 }
 #linear-diagonalization-explorer .lv-actions,
-#linear-diagonalization-explorer .lv-eigen,
-#linear-diagonalization-explorer .lv-columns { gap: .45em; }
+#linear-diagonalization-explorer .lv-eigen { gap: .45em; }
 #linear-diagonalization-explorer .lv-eigen i { display: inline-block; width: .57em; height: .57em; border-radius: 50%; flex: none; }
 #linear-diagonalization-explorer .lv-plots { display: grid; grid-template-columns: minmax(0,1fr); gap: .9em; }
 #linear-diagonalization-explorer .lv-plots.lv-two { grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -2143,8 +2252,6 @@ html&gt;body{padding:0}&lt;/style&gt;
 #linear-diagonalization-explorer .lv-section {
   display: grid;
   gap: .55em;
-  border-top: 1px solid var(--border);
-  padding-top: .8em;
 }
 #linear-diagonalization-explorer .lv-section p { margin: 0; overflow-wrap: anywhere; }
 #linear-diagonalization-explorer .lv-eigen-spaces {
@@ -2158,7 +2265,6 @@ html&gt;body{padding:0}&lt;/style&gt;
 #linear-diagonalization-explorer .lv-eigen-spaces dd &gt; span { display: inline-block; }
 #linear-diagonalization-explorer [data-svd-results] { margin-top: .75em; }
 #linear-diagonalization-explorer [data-editor] { display: grid; gap: .55em; }
-#linear-diagonalization-explorer .lv-columns button { max-width: 100%; white-space: normal; }
 #linear-diagonalization-explorer .lv-edit { margin: .1em 0; }
 #linear-diagonalization-explorer .lv-edit[open] &gt; p { margin-block: .5em; }
 #linear-diagonalization-explorer .lv-edit-row {
@@ -2184,29 +2290,103 @@ html&gt;body{padding:0}&lt;/style&gt;
   text-align: right;
 }
 #linear-diagonalization-explorer .lv-mini-matrix::before,
-#linear-diagonalization-explorer .lv-mini-matrix::after {
+#linear-diagonalization-explorer .lv-mini-matrix::after,
+#linear-diagonalization-explorer .lv-column-matrix::before,
+#linear-diagonalization-explorer .lv-column-matrix::after {
   content: &quot;&quot;;
   position: absolute;
   inset-block: 0;
   width: .25em;
   border-block: 1px solid var(--muted-foreground);
+  pointer-events: none;
 }
-#linear-diagonalization-explorer .lv-mini-matrix::before { inset-inline-start: 0; }
-#linear-diagonalization-explorer .lv-mini-matrix::after { inset-inline-end: 0; }
+#linear-diagonalization-explorer :is(.lv-mini-matrix,.lv-column-matrix)::before { inset-inline-start: 0; }
+#linear-diagonalization-explorer :is(.lv-mini-matrix,.lv-column-matrix)::after { inset-inline-end: 0; }
 #linear-diagonalization-explorer .lv-fraction { display: inline-grid; text-align: center; vertical-align: middle; line-height: 1.15; }
 #linear-diagonalization-explorer .lv-fraction &gt; span:first-child { border-bottom: 1px solid currentColor; padding: 0 .12em .08em; }
 #linear-diagonalization-explorer .lv-fraction &gt; span:last-child { padding: .08em .12em 0; }
 #linear-diagonalization-explorer b { font-weight: 500; }
 #linear-diagonalization-explorer .lv-eigen button { display: inline-flex; align-items: center; gap: .35em; }
-@media (max-width: 720px) {
-  #linear-diagonalization-explorer { --lv-path-height: 184px; }
-  #linear-diagonalization-explorer .lv-settings { grid-template-columns: minmax(0,1fr); max-width: 24rem; }
-  #linear-diagonalization-explorer .lv-plot { height: 255px; }
-  #linear-diagonalization-explorer .lv-path-plot { height: var(--lv-path-height); }
-}
+
 @media (max-width: 470px) {
   #linear-diagonalization-explorer .lv-plots.lv-two { grid-template-columns: minmax(0,1fr); }
 }
+#linear-diagonalization-explorer .cb-view { min-width: 0; }
+#linear-diagonalization-explorer .cb-editors { display: grid; gap: 1.25em; }
+#linear-diagonalization-explorer .cb-input-block { display: grid; gap: .55em; min-width: 0; }
+#linear-diagonalization-explorer .cb-input-block &gt; h3 { margin: 0; }
+#linear-diagonalization-explorer .cb-map-domains { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: .5em; align-items: center; }
+#linear-diagonalization-explorer .cb-map-domains select { text-align: center; }
+#linear-diagonalization-explorer .cb-basis-vectors { display: grid; gap: .5em; min-width: 0; }
+#linear-diagonalization-explorer .cb-vector-row { display: grid; grid-template-columns: 2em .4em minmax(0,1fr) .4em; gap: .2em; align-items: center; }
+#linear-diagonalization-explorer .cb-vector-name { white-space: nowrap; }
+#linear-diagonalization-explorer .cb-vector-input { box-sizing: border-box; min-width: 0; width: 100%; padding-inline: .3em; text-align: center; }
+#linear-diagonalization-explorer .cb-editors [aria-invalid=&quot;true&quot;] { border-color: var(--destructive); }
+#linear-diagonalization-explorer .cb-basis-vectors[aria-invalid=&quot;true&quot;] .cb-vector-name { color: var(--destructive); }
+#linear-diagonalization-explorer .cb-examples { border-top: 1px solid var(--border); padding-top: .85em; }
+#linear-diagonalization-explorer .cb-examples &gt; select { margin-top: .65em; }
+#linear-diagonalization-explorer .cb-coordinate-headings { text-align: center; color: var(--muted-foreground); }
+#linear-diagonalization-explorer .cb-coordinate-headings &gt; :last-child,
+#linear-diagonalization-explorer .cb-vertical-links &gt; :last-child { grid-column: 3; }
+#linear-diagonalization-explorer .cb-square figcaption { min-height: 1.5em; }
+#linear-diagonalization-explorer .cb-result-arrow &gt; b { white-space: nowrap; }
+#linear-diagonalization-explorer .lv-plot [data-vector-arrow]:not([data-sample-vector]) &gt; line:not([stroke=&quot;transparent&quot;]) { stroke-width: 2.2; }
+#linear-diagonalization-explorer .lv-plot [data-vector-arrow][data-tracked] &gt; line:not([stroke=&quot;transparent&quot;]) { stroke-width: 2.7; }
+#linear-diagonalization-explorer .cb-result { justify-items: start; text-align: left; }
+#linear-diagonalization-explorer .cb-result p { margin: 0; overflow-wrap: anywhere; }
+#linear-diagonalization-explorer .cb-matrix-result { display: flex; gap: .65em; align-items: center; max-width: 100%; min-width: 0; overflow-x: auto; padding: .15em; }
+#linear-diagonalization-explorer .cb-matrix-result &gt; * { flex-shrink: 0; }
+#linear-diagonalization-explorer .lv-column { display: grid; gap: .45em; align-items: center; justify-items: center; padding: .35em .55em; border-radius: .2em; min-width: 2.7em; }
+#linear-diagonalization-explorer .lv-column:not([aria-pressed=&quot;true&quot;]) { border-color: transparent; }
+#linear-diagonalization-explorer .lv-column .lv-fraction { pointer-events: none; }
+#linear-diagonalization-explorer .lv-column:hover { background: var(--accent); color: var(--accent-foreground); }
+#linear-diagonalization-explorer .cb-formula { word-spacing: .15em; }
+
+
+
+
+#linear-diagonalization-explorer .lv-matrix input { width: 100%; min-width: 0; box-sizing: border-box; text-align: center; padding-inline: .2em; }
+#linear-diagonalization-explorer .lv-column-matrix { position: relative; display: inline-flex; gap: .2em; padding: .2em .4em; border-inline: 1px solid var(--muted-foreground); }
+#linear-diagonalization-explorer .lv-column-matrix &gt; .lv-column { height: auto; grid-auto-rows: 1fr; }
+@supports (grid-template-rows: subgrid) {
+  #linear-diagonalization-explorer .lv-column-matrix {
+    display: inline-grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(var(--lv-matrix-rows),auto);
+    row-gap: .45em;
+  }
+  #linear-diagonalization-explorer .lv-column-matrix &gt; .lv-column {
+    grid-row: 1 / -1;
+    grid-template-rows: subgrid;
+    row-gap: inherit;
+  }
+}
+#linear-diagonalization-explorer .lv-equation { max-width: 100%; overflow-x: auto; padding: .15em; }
+#linear-diagonalization-explorer .lv-equation &gt; * { flex-shrink: 0; }
+
+@media (max-width: 800px) {
+  #linear-diagonalization-explorer { --lv-path-height: 230px; }
+  #linear-diagonalization-explorer .lv-workspace { grid-template-columns: minmax(0,1fr); gap: 1.4em; }
+  #linear-diagonalization-explorer .lv-sidebar { padding-right: 0; padding-bottom: 1.15em; border-right: 0; border-bottom: 1px solid var(--border); }
+  #linear-diagonalization-explorer .lv-sidebar &gt; section { max-width: 24rem; }
+  #linear-diagonalization-explorer .lv-plot:not(.lv-path-plot):not(.lv-direction-plot) { height: 300px; }
+}
+@media (max-width: 450px) {
+  #linear-diagonalization-explorer { --lv-path-height: clamp(10rem,52vw,13.75rem); }
+  #linear-diagonalization-explorer .lv-square-row {
+    grid-template-columns: minmax(0,1fr) 3.25rem minmax(0,1fr);
+    column-gap: .15em;
+  }
+  #linear-diagonalization-explorer .lv-tab { padding: .6em .7em; }
+  #linear-diagonalization-explorer .lv-scene-heading { align-items: center; }
+  #linear-diagonalization-explorer .lv-plot-controls { gap: .5em; }
+  #linear-diagonalization-explorer .lv-plot-controls &gt; .text-muted { display: none; }
+  #linear-diagonalization-explorer .lv-eigen-spaces { grid-template-columns: minmax(0,1fr); gap: .25em; }
+  #linear-diagonalization-explorer .lv-eigen-spaces dd { margin-bottom: .65em; }
+}
+
+#linear-diagonalization-explorer .lv-column[aria-pressed=&quot;true&quot;] { background: var(--accent); color: var(--accent-foreground); border-color: var(--border); box-shadow: inset 0 -2px 0 var(--lv-column-color,var(--primary)); }
+#linear-diagonalization-explorer .lv-matrix-label &gt; b { min-width: 2em; }
 &lt;/style&gt;
 &lt;script&gt;
 (function () {
@@ -2950,12 +3130,19 @@ html&gt;body{padding:0}&lt;/style&gt;
   let svd = null;
   let singularColumn = null;
   let compositionView = false;
+  let representationView = false;
   let svdOpen = false;
   let directVectors;
   let directBasis;
   let composition = null;
   let trackedBasis = null;
   let queued = 0;
+
+  function syncMatrixVisibility() {
+    const invalid=!el(&quot;error&quot;).hidden;
+    el(&quot;visual-main&quot;).hidden=invalid &amp;&amp; !representationView;
+    el(&quot;basis-settings&quot;).hidden=invalid || !compositionView || !result?.diagonalizable || svdOpen;
+  }
 
   function matrixControls() {
     el(&quot;n&quot;).value = n();
@@ -2977,6 +3164,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     el(&quot;symmetric&quot;).disabled = n() !== m();
     el(&quot;error&quot;).hidden = true;
     el(&quot;error&quot;).textContent = &quot;&quot;;
+    syncMatrixVisibility();
   }
 
   function mathEntry(value) {
@@ -3004,16 +3192,32 @@ html&gt;body{padding:0}&lt;/style&gt;
     return cell;
   }
 
-  function miniMatrix(name, rows, exact=null) {
+  function miniMatrix(name, rows, exact=null, selection=null) {
     const box = document.createElement(&quot;span&quot;);
     box.className = &quot;lv-equation&quot;;
     const label = document.createElement(&quot;span&quot;);
     const approximate=!exact &amp;&amp; rows.some(row=&gt;row.some(value=&gt;Number(format(value).replace(&quot;−&quot;,&quot;-&quot;))!==value));
     label.textContent=name ? name+(approximate?&quot; ≈&quot;:&quot; =&quot;) : &quot;&quot;;
     const cells = document.createElement(&quot;span&quot;);
-    cells.className = &quot;lv-mini-matrix&quot;;
-    cells.style.setProperty(&quot;--lv-mini-cols&quot;,rows[0].length);
-    (exact??rows.map(row=&gt;row.map(value=&gt;format(value)))).forEach(row=&gt;row.forEach(value=&gt;cells.append(mathEntry(value))));
+    const values=exact??rows.map(row=&gt;row.map(value=&gt;format(value)));
+    if (selection) {
+      cells.className=&quot;lv-column-matrix&quot;;
+      cells.style.setProperty(&quot;--lv-matrix-rows&quot;,rows.length);
+      for(let j=0;j&lt;rows[0].length;j++) {
+        const column=document.createElement(&quot;button&quot;);
+        column.type=&quot;button&quot;;column.className=&quot;btn lv-column&quot;;
+        column.dataset[selection.key]=String(j);
+        column.style.setProperty(&quot;--lv-column-color&quot;,basisColors[j]);
+        column.setAttribute(&quot;aria-pressed&quot;,String(j===selection.active));
+        column.setAttribute(&quot;aria-label&quot;,name+&quot;의 &quot;+(j+1)+&quot;번째 열 = (&quot;+values.map(row=&gt;row[j]).join(&quot;, &quot;)+&quot;)&quot;);
+        values.forEach(row=&gt;column.append(mathEntry(row[j])));
+        cells.append(column);
+      }
+    } else {
+      cells.className=&quot;lv-mini-matrix&quot;;
+      cells.style.setProperty(&quot;--lv-mini-cols&quot;,rows[0].length);
+      values.forEach(row=&gt;row.forEach(value=&gt;cells.append(mathEntry(value))));
+    }
     if (name) box.append(label);
     box.append(cells);
     return box;
@@ -3109,18 +3313,6 @@ html&gt;body{padding:0}&lt;/style&gt;
     el(&quot;basis-error&quot;).hidden = true;
     if (!show) return;
     const selected = editEigenbasis(choiceSpaces,choices);
-    el(&quot;columns&quot;).replaceChildren();
-    choices.forEach((choice,j)=&gt;{
-      const eigen = choiceSpaces[choice.group];
-      const vector = columnVector(choice);
-      const exact=exactChosenColumn(choice);
-      const label = &quot;p&quot; + subscript[j] + (vector.every(Number.isFinite)
-        ? exact ? &quot; = (&quot;+exact.join(&quot;, &quot;)+&quot;)&quot; : &quot; ≈ &quot;+tuple(vector) : &quot;&quot;) + &quot; · &quot; + symbol(eigen);
-      const button = uiButton(label,&quot;basisVector&quot;,j);
-      button.disabled = !vector.every(Number.isFinite) || norm(vector)===0;
-      button.setAttribute(&quot;aria-pressed&quot;,String(!button.disabled &amp;&amp; j===basisColumn));
-      el(&quot;columns&quot;).append(button);
-    });
     if (!selected.ok) {
       const name = selected.column === null ? &quot;선택한 벡터&quot; : &quot;p&quot;+subscript[selected.column];
       const errors = {
@@ -3136,9 +3328,11 @@ html&gt;body{padding:0}&lt;/style&gt;
     diagonalBasis = selected;
     const exactP=choices.map(exactChosenColumn);
     const exactD=choices.map((choice,i)=&gt;choices.map((_,j)=&gt;i===j?choiceSpaces[choice.group].steps?.label:&quot;0&quot;));
+    const relation=document.createElement(&quot;span&quot;);relation.className=&quot;lv-result-formula&quot;;
+    relation.textContent=selected.orthonormal ? &quot;PᵀAP = D&quot; : &quot;P⁻¹AP = D&quot;;
     el(&quot;basis&quot;).replaceChildren(
-      document.createTextNode(selected.orthonormal ? &quot;PᵀAP = D&quot; : &quot;P⁻¹AP = D&quot;),
-      miniMatrix(&quot;P&quot;,selected.P,exactP.every(Boolean)?transpose(exactP):null),
+      relation,
+      miniMatrix(&quot;P&quot;,selected.P,exactP.every(Boolean)?transpose(exactP):null,{key:&quot;basisVector&quot;,active:compositionView?trackedBasis:basisColumn}),
       miniMatrix(&quot;D&quot;,selected.D,exactD.every(row=&gt;row.every(Boolean))?exactD:null)
     );
   }
@@ -3263,23 +3457,17 @@ html&gt;body{padding:0}&lt;/style&gt;
     });
     el(&quot;singular-values&quot;).replaceChildren(...singularValues);
     el(&quot;svd-exact-note&quot;).hidden=!!svd.exact;
-    el(&quot;svd-exact-note&quot;).textContent=svd.exact?&quot;&quot;:&quot;U와 Vᵀ는 근삿값으로 표시합니다.&quot;;
+    el(&quot;svd-exact-note&quot;).textContent=svd.exact?&quot;&quot;:&quot;U와 V는 근삿값으로 표시합니다.&quot;;
     const exactSigma=svd.S.map((row,i)=&gt;row.map((_,j)=&gt;i===j?svd.sigmaDisplay[i]:&quot;0&quot;));
+    const relation=document.createElement(&quot;span&quot;);relation.className=&quot;lv-result-formula&quot;;relation.textContent=&quot;A = UΣVᵀ&quot;;
     el(&quot;svd-matrices&quot;).replaceChildren(
-      document.createTextNode(&quot;A = UΣVᵀ&quot;),
+      relation,
       miniMatrix(&quot;U&quot;,svd.U,svd.exact?.U),
       miniMatrix(&quot;Σ&quot;,svd.S,exactSigma),
-      miniMatrix(&quot;Vᵀ&quot;,transpose(svd.V),svd.exact?transpose(svd.exact.V):null)
+      miniMatrix(&quot;V&quot;,svd.V,svd.exact?.V,{key:&quot;singularVector&quot;,active:trackedBasis})
     );
-    el(&quot;svd-vectors&quot;).replaceChildren();
-    el(&quot;svd-pair&quot;).textContent = &quot;&quot;;
-    for (let i=0; i&lt;n(); i++) {
-      const button = uiButton(&quot;방향 &quot; + (i+1) + &quot; · &quot; + (i&lt;svd.values.length
-        ? &quot;σ&quot;+subscript[i]+&quot; = &quot;+svd.sigmaDisplay[i] : &quot;출력 0&quot;), &quot;singularVector&quot;, i);
-      button.setAttribute(&quot;aria-pressed&quot;,String(i===singularColumn));
-      el(&quot;svd-vectors&quot;).append(button);
-    }
     updateSvdPair();
+    el(&quot;svd-pair&quot;).hidden=trackedBasis===null;
   }
 
   function updateDirectVectors() {
@@ -3289,7 +3477,6 @@ html&gt;body{padding:0}&lt;/style&gt;
     el(&quot;direct-input-label&quot;).textContent = showCoordinates(&quot;x&quot;,input);
     el(&quot;direct-output-label&quot;).textContent = showCoordinates(&quot;Ax&quot;,output);
     const canRotate=n()===3 || m()===3;
-    el(&quot;direct-hint&quot;).hidden = !canRotate;
     el(&quot;reset-camera&quot;).hidden = !canRotate;
   }
 
@@ -3333,13 +3520,24 @@ html&gt;body{padding:0}&lt;/style&gt;
     return name + (exact?&quot; = &quot;:&quot; ≈ &quot;) + tuple(vector);
   }
 
+  function syncMatrixSelections() {
+    const selectedP=compositionView?(svdOpen?null:trackedBasis):basisColumn;
+    root.querySelectorAll(&quot;[data-basis-vector]&quot;).forEach(button=&gt;
+      button.setAttribute(&quot;aria-pressed&quot;,String(Number(button.dataset.basisVector)===selectedP)));
+    root.querySelectorAll(&quot;[data-singular-vector]&quot;).forEach(button=&gt;
+      button.setAttribute(&quot;aria-pressed&quot;,String(compositionView &amp;&amp; svdOpen &amp;&amp; Number(button.dataset.singularVector)===trackedBasis)));
+  }
+
   function selectTrackedBasis(index) {
     if (!compositionView || !Number.isInteger(index) || index&lt;0 || index&gt;=directBasis.basis.length) return;
     trackedBasis=trackedBasis===index ? null : index;
-    el(&quot;track-buttons&quot;).querySelectorAll(&quot;button&quot;).forEach((button,i)=&gt;{
-      button.setAttribute(&quot;aria-pressed&quot;,String(i===trackedBasis));
-    });
-    drawTransformPlots();
+    if(svdOpen) {
+      singularColumn=trackedBasis===null?index:trackedBasis;
+      updateSvdPair();
+      el(&quot;svd-pair&quot;).hidden=trackedBasis===null;
+    }
+    syncMatrixSelections();
+    drawPlots();
   }
 
   function refreshComposition() {
@@ -3362,17 +3560,6 @@ html&gt;body{padding:0}&lt;/style&gt;
 
     const images=basis.map(v=&gt;product(state.A,v));
     directBasis={basis,images,symbol};
-    const trackButtons=basis.map((_,i)=&gt;{
-      const name=symbol+subscript[i];
-      const button=uiButton(name,&quot;trackBasis&quot;,i);
-      button.setAttribute(&quot;aria-label&quot;,name+&quot; 따라가기&quot;);
-      button.setAttribute(&quot;aria-pressed&quot;,String(i===trackedBasis));
-      const swatch=document.createElement(&quot;i&quot;);
-      swatch.style.background=basisColors[i];
-      button.replaceChildren(swatch,document.createTextNode(name));
-      return button;
-    });
-    el(&quot;track-buttons&quot;).replaceChildren(...trackButtons);
     const scaled=scaling ? transpose(scaling) : [];
     const reconstructed=scaled.map(v=&gt;product(reconstruction,v));
     const agrees=(v,w)=&gt;norm(v.map((x,i)=&gt;x-w[i]))&lt;=1e-8*Math.max(1,norm(w));
@@ -3398,7 +3585,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     status.hidden=!!composition;
     if (!composition) {
       status.textContent = svdOpen || diagonalBasis ? &quot;현재 분해의 중간 좌표를 안정적으로 계산할 수 없습니다.&quot;
-        : result.diagonalizable ? &quot;아래에서 고유벡터 기저를 선택할 수 있습니다.&quot;
+        : result.diagonalizable ? &quot;입력 영역에서 고유벡터 기저를 다시 선택하세요.&quot;
           : result.square ? &quot;이 행렬은 실수에서 대각화할 수 없습니다.&quot;
             : &quot;직사각행렬은 특잇값 분해를 선택하면 두 기저에서 볼 수 있습니다.&quot;;
       return;
@@ -3424,26 +3611,26 @@ html&gt;body{padding:0}&lt;/style&gt;
 
   function setPlotHeadings() {
     const split = !result.square;
-    el(&quot;view-spaces&quot;).textContent = split ? &quot;영공간·열공간&quot; : &quot;고유공간&quot;;
     el(&quot;output-wrap&quot;).hidden = !split;
     el(&quot;plots&quot;).classList.toggle(&quot;lv-two&quot;,split);
-    el(&quot;scene-heading&quot;).textContent = split ? &quot;입력과 출력 공간&quot; : &quot;고유공간 · &quot; + dimensions[n()];
+    el(&quot;scene-heading&quot;).textContent = compositionView ? &quot;A : &quot;+dimensions[n()]+&quot; → &quot;+dimensions[m()] : split ? &quot;영공간·열공간&quot; : &quot;고유공간 · &quot; + dimensions[n()];
     el(&quot;input-heading&quot;).textContent = split ? &quot;입력 &quot; + dimensions[n()] : &quot;&quot;;
     el(&quot;output-heading&quot;).textContent = &quot;출력 &quot; + dimensions[m()];
     el(&quot;input-caption&quot;).textContent = split ? &quot;영공간 · &quot; + space(result.kernel,n()) : &quot;&quot;;
     el(&quot;output-caption&quot;).textContent = split ? &quot;열공간 · &quot; + space(result.image,m()) : &quot;&quot;;
     el(&quot;rotation-hint&quot;).hidden = n() !== 3 &amp;&amp; (!split || m() !== 3);
     const showSvd=compositionView &amp;&amp; svdOpen;
-    el(&quot;inspect&quot;).hidden = !showSvd &amp;&amp; !result.diagonalizable;
+    el(&quot;inspect&quot;).hidden = !compositionView || (!showSvd &amp;&amp; !result.diagonalizable);
     el(&quot;inspect-label&quot;).textContent = showSvd ? &quot;특이벡터와 분해 행렬&quot; : &quot;고유벡터와 대각행렬&quot;;
     syncPlotRotation();
   }
 
   function summarize() {
     setPlotHeadings();
+    syncMatrixSelections();
     renderEigenSummary();
     el(&quot;diagonalization&quot;).hidden = (compositionView &amp;&amp; svdOpen) || !result.diagonalizable;
-    el(&quot;columns&quot;).hidden=compositionView;
+    syncMatrixVisibility();
     el(&quot;eigen&quot;).replaceChildren();
     el(&quot;eigen&quot;).hidden = result.eig.length === 0;
     if (!result.square) {
@@ -3501,7 +3688,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     const h = svg.clientHeight || 240;
     const scale = commonScale ?? (dim === 1 ? w*.39 : Math.min(w,h)*.353)/limit;
     const left = w/2, top = h/2;
-    const az = state.az * Math.PI/180, tilt=state.tilt*Math.PI/180;
+    const az = (vectorView?.az ?? state.az) * Math.PI/180, tilt=(vectorView?.tilt ?? state.tilt)*Math.PI/180;
     function project(v) {
       if (dim === 1) return [left+v[0]*scale,top];
       if (dim === 2) return [left+v[0]*scale,top-v[1]*scale];
@@ -3528,14 +3715,26 @@ html&gt;body{padding:0}&lt;/style&gt;
       const a=project(v),b=project(z);
       return svgNode(svg,&quot;line&quot;,{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:color,&quot;stroke-width&quot;:width,opacity,&quot;stroke-linecap&quot;:&quot;round&quot;});
     }
-    const labelBounds=[];
-    function label([x,y],value,color=&quot;var(--foreground)&quot;) {
+    const labelBounds=[], tickLabels=[];
+    function label([x,y],value,color=&quot;var(--foreground)&quot;,isVector=false) {
       const width=value.length*8+3;
-      for (const [dx,dy] of [[7,-7],[7,16],[-width-7,-7],[-width-7,16],[7,-23]]) {
+      const offsets=[[7,-7],[7,16],[-width-7,-7],[-width-7,16],[7,-23]];
+      if (isVector) {
+        // Coincident tips still need separate labels, even for several zero images.
+        for (let step=1;step&lt;=6;step++) {
+          for (const dx of [7,-width-7,-width/2]) offsets.push([dx,-7-19*step],[dx,16+19*step]);
+        }
+      }
+      for (const [dx,dy] of offsets) {
         const lx=bounded(x+dx,5,w-width-5), ly=bounded(y+dy,15,h-5);
         const box={left:lx,right:lx+width,top:ly-13,bottom:ly+3};
         if (labelBounds.some(b=&gt;box.left&lt;b.right &amp;&amp; box.right&gt;b.left &amp;&amp; box.top&lt;b.bottom &amp;&amp; box.bottom&gt;b.top)) continue;
         labelBounds.push(box);
+        if (isVector) {
+          const ex=bounded(x,box.left,box.right), ey=bounded(y,box.top,box.bottom);
+          if (Math.hypot(ex-x,ey-y)&gt;14)
+            svgNode(svg,&quot;line&quot;,{x1:x,y1:y,x2:ex,y2:ey,stroke:color,&quot;stroke-width&quot;:1,opacity:.55});
+        }
         svgNode(svg,&quot;text&quot;,{x:lx,y:ly,fill:color,&quot;font-size&quot;:13,&quot;paint-order&quot;:&quot;stroke&quot;,stroke:&quot;var(--background)&quot;,&quot;stroke-width&quot;:2.5},value);
         break;
       }
@@ -3610,7 +3809,7 @@ html&gt;body{padding:0}&lt;/style&gt;
       }
     }
     axisDirections.forEach((v,i)=&gt;{
-      const color=frame?basisColors[i]:&quot;var(--foreground)&quot;;
+      const color=frame &amp;&amp; !vectorView?.neutralFrame?basisColors[i]:&quot;var(--foreground)&quot;;
       const axis=line(times(v,-limit*1.18),times(v,limit*1.18),color,frame?1.25:1,frame ? .62 : vectorView ? .38 : .56);
       axis.setAttribute(&quot;data-axis-index&quot;,i);
     });
@@ -3625,8 +3824,14 @@ html&gt;body{padding:0}&lt;/style&gt;
           if (k===0) continue;
           const [tx,ty]=project(times(v,k*spacing));
           svgNode(svg,&quot;line&quot;,{x1:tx-3*dy,y1:ty+3*dx,x2:tx+3*dy,y2:ty-3*dx,stroke:frame?basisColors[i]:&quot;var(--muted-foreground)&quot;,opacity:.48});
+          if (vectorView?.numberTicks &amp;&amp; w&gt;=220 &amp;&amp; Math.abs(k)===1) tickLabels.push({point:[tx+4,ty-4],value:format(k*(frameTicks?.[i]?.units ?? spacing))});
         }
       });
+    }
+    for (const segment of vectorView?.segments ?? []) {
+      const mark=line(segment.start,segment.end,segment.color,1.5,.75);
+      mark.setAttribute(&quot;stroke-dasharray&quot;,&quot;4 4&quot;);
+      mark.setAttribute(&quot;data-coordinate-component&quot;,&quot;&quot;);
     }
     const arrowLabels=[];
     const basisTips=arrows.filter(arrow=&gt;arrow.basisIndex!==undefined).map(arrow=&gt;({arrow,tip:project(arrow.v)}));
@@ -3641,7 +3846,7 @@ html&gt;body{padding:0}&lt;/style&gt;
         &quot;data-vector-arrow&quot;:arrow.name,
         ...(basis?{&quot;data-basis-index&quot;:arrow.basisIndex}:{}),
         ...(arrow.sample?{&quot;data-sample-vector&quot;:&quot;&quot;}:{}),
-        ...(arrow.tracked?{&quot;data-tracked&quot;:&quot;&quot;}:tracking?{opacity:.24}:arrow.sample?{opacity:.62}:{})
+        ...(arrow.tracked?{&quot;data-tracked&quot;:&quot;&quot;}:tracking?{opacity:vectorView?.inactiveOpacity ?? .24}:arrow.sample?{opacity:.62}:{})
       });
       const overlapping=basis ? basisTips.filter(({tip})=&gt;Math.hypot(p[0]-tip[0],p[1]-tip[1])&lt;1) : [];
       if (l&lt;1) {
@@ -3666,17 +3871,18 @@ html&gt;body{padding:0}&lt;/style&gt;
           svgNode(group,&quot;circle&quot;,{cx:p[0],cy:p[1],r:9,fill:&quot;transparent&quot;});
         }
       }
-      if (!tracking || arrow.tracked) arrowLabels.push({point:p,value:arrow.name+(zero?&quot; = 0&quot;:&quot;&quot;),color:arrow.color,sample:!!arrow.sample});
+      if (!tracking || arrow.tracked || vectorView?.allLabels) arrowLabels.push({point:p,value:arrow.name+(zero?&quot; = 0&quot;:&quot;&quot;),color:arrow.color,priority:arrow.tracked?0:arrow.sample?2:1});
     });
-    arrowLabels.sort((a,b)=&gt;Number(a.sample)-Number(b.sample));
-    for (const {point,value,color} of arrowLabels) label(point,value,color);
-    label([left-16,top+24],&quot;0&quot;,vectorView?&quot;var(--muted-foreground)&quot;:&quot;var(--foreground)&quot;);
+    arrowLabels.sort((a,b)=&gt;a.priority-b.priority);
+    for (const {point,value,color} of arrowLabels) label(point,value,color,true);
     const axisName=vectorView?.axisName ?? (svg===el(&quot;input-plot&quot;) ? &quot;x&quot; : &quot;y&quot;);
     axisDirections.forEach((v,i)=&gt;{
       const p=project(times(v,limit*1.18));
-      const color=frame?basisColors[i]:vectorView?&quot;var(--muted-foreground)&quot;:&quot;var(--foreground)&quot;;
+      const color=frame &amp;&amp; !vectorView?.neutralFrame?basisColors[i]:vectorView?&quot;var(--muted-foreground)&quot;:&quot;var(--foreground)&quot;;
       if (Math.hypot(p[0]-left,p[1]-top)&gt;18) label(p,axisName+subscript[i],color);
     });
+    label([left-16,top+24],&quot;0&quot;,vectorView?&quot;var(--muted-foreground)&quot;:&quot;var(--foreground)&quot;);
+    for (const {point,value} of tickLabels) label(point,value,&quot;var(--muted-foreground)&quot;);
     return frameTicks?.map(({units})=&gt;units);
   }
 
@@ -3755,6 +3961,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   }
 
   function drawPlots() {
+    if (representationView) { representation.draw(); return; }
     if (compositionView) {
       drawTransformPlots();
       if (!svdOpen || !svd) return;
@@ -3828,6 +4035,8 @@ html&gt;body{padding:0}&lt;/style&gt;
     });
     el(&quot;error&quot;).hidden=valid;
     el(&quot;error&quot;).textContent=valid?&quot;&quot;:&quot;−99부터 99까지의 정수를 입력하면 그림이 갱신됩니다.&quot;;
+    el(&quot;preset&quot;).value=valid?state.preset:&quot;&quot;;
+    syncMatrixVisibility();
     if (!valid) return false;
     if (state.A.every((row,i)=&gt;row.every((v,j)=&gt;values[i*n()+j]===v))) return true;
     state.A=Array.from({length:m()},(_,i)=&gt;values.slice(i*n(),(i+1)*n()));
@@ -3837,6 +4046,490 @@ html&gt;body{padding:0}&lt;/style&gt;
     recalculate();
     return true;
   }
+
+/* Exact, DOM-free change-of-basis arithmetic. Matrices are arrays of rows. */
+const basisMath = (() =&gt; {
+  &#x27;use strict&#x27;;
+  const limits = Object.freeze({ dimension: 3, inputMagnitude: 10000,
+    inputDenominator: 1000000, decimalPlaces: 6, inputLength: 40, resultBits: 2048 });
+  const ZERO = Object.freeze({ n: 0n, d: 1n });
+  const ONE = Object.freeze({ n: 1n, d: 1n });
+  const abs = x =&gt; x &lt; 0n ? -x : x;
+  const fail = message =&gt; { throw new Error(message); };
+  function gcd(a, b) {
+    a = abs(a); b = abs(b);
+    while (b) { const r = a % b; a = b; b = r; }
+    return a;
+  }
+  function make(n, d = 1n) {
+    if (d === 0n) fail(&#x27;분모가 0인 수는 사용할 수 없습니다.&#x27;);
+    if (n === 0n) return ZERO;
+    if (d &lt; 0n) { n = -n; d = -d; }
+    const g = gcd(n, d); n /= g; d /= g;
+    if (abs(n).toString(2).length &gt; limits.resultBits || d.toString(2).length &gt; limits.resultBits)
+      fail(&#x27;계산 결과가 너무 큽니다. 더 작은 정수나 간단한 분수를 입력하세요.&#x27;);
+    return Object.freeze({ n, d });
+  }
+  function parse(value) {
+    if (typeof value === &#x27;number&#x27;) {
+      if (!Number.isFinite(value)) fail(&#x27;유한한 수를 입력하세요.&#x27;);
+      value = String(value);
+    }
+    if (typeof value !== &#x27;string&#x27;) fail(&#x27;정수, 소수 또는 분수(예: -3/2)를 입력하세요.&#x27;);
+    const s = value.trim();
+    if (!s) fail(&#x27;값을 입력하세요.&#x27;);
+    if (s.length &gt; limits.inputLength) fail(&#x27;입력값이 너무 깁니다. 간단한 정수나 분수를 입력하세요.&#x27;);
+    let n, d;
+    const fraction = /^([+-]?\d+)\s*\/\s*([+-]?\d+)$/.exec(s);
+    if (fraction) {
+      n = BigInt(fraction[1]); d = BigInt(fraction[2]);
+      if (d === 0n) fail(&#x27;분모는 0이 될 수 없습니다.&#x27;);
+      if (abs(d) &gt; BigInt(limits.inputDenominator))
+        fail(&#x27;입력 분모의 절댓값은 1,000,000 이하여야 합니다.&#x27;);
+      if (abs(n) &gt; 10000000000n) fail(&#x27;분자가 너무 큽니다. 약분한 분수를 입력하세요.&#x27;);
+    } else {
+      if (!/^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/.test(s))
+        fail(&#x27;정수, 소수 또는 분수(예: -3/2)를 완전하게 입력하세요.&#x27;);
+      const negative = s[0] === &#x27;-&#x27;;
+      const unsigned = /^[+-]/.test(s) ? s.slice(1) : s;
+      const parts = unsigned.split(&#x27;.&#x27;);
+      const decimals = parts[1] || &#x27;&#x27;;
+      if (decimals.length &gt; limits.decimalPlaces) fail(&#x27;소수는 소수점 아래 6자리까지 입력하세요.&#x27;);
+      n = BigInt((parts[0] || &#x27;0&#x27;) + decimals) * (negative ? -1n : 1n);
+      d = 10n ** BigInt(decimals.length);
+    }
+    if (abs(n) &gt; BigInt(limits.inputMagnitude) * abs(d))
+      fail(&#x27;입력값의 절댓값은 10,000 이하여야 합니다.&#x27;);
+    return make(n, d);
+  }
+  function rational(value) {
+    if (value &amp;&amp; typeof value.n === &#x27;bigint&#x27; &amp;&amp; typeof value.d === &#x27;bigint&#x27;) return make(value.n, value.d);
+    return parse(value);
+  }
+  function format(value) {
+    const q = rational(value);
+    return q.d === 1n ? String(q.n) : `${q.n}/${q.d}`;
+  }
+  function toNumber(value) {
+    const q = rational(value);
+    // Avoid Infinity/Infinity when a large exact numerator and denominator cancel.
+    const a = abs(q.n), an = a.toString(), dn = q.d.toString();
+    const aHead = an.slice(0, 15), dHead = dn.slice(0, 15);
+    let result = Number(aHead) / Number(dHead);
+    let exponent = (an.length - aHead.length) - (dn.length - dHead.length);
+    while (exponent !== 0) {
+      const step = Math.max(-300, Math.min(300, exponent));
+      result *= 10 ** step; exponent -= step;
+    }
+    if (!Number.isFinite(result) || (result === 0 &amp;&amp; q.n !== 0n))
+      fail(&#x27;이 정확한 결과는 그림에서 표현할 수 있는 수의 범위를 넘습니다.&#x27;);
+    return q.n &lt; 0n ? -result : result;
+  }
+  function add(a, b) {
+    a = rational(a); b = rational(b);
+    const g = gcd(a.d, b.d);
+    return make(a.n * (b.d / g) + b.n * (a.d / g), (a.d / g) * b.d);
+  }
+  function negate(a) { a = rational(a); return make(-a.n, a.d); }
+  function subtract(a, b) { return add(a, negate(b)); }
+  function product(a, b) {
+    a = rational(a); b = rational(b);
+    const g = gcd(a.n, b.d), h = gcd(b.n, a.d);
+    return make((a.n / g) * (b.n / h), (a.d / h) * (b.d / g));
+  }
+  function quotient(a, b) {
+    a = rational(a); b = rational(b);
+    if (b.n === 0n) fail(&#x27;0으로 나눌 수 없습니다.&#x27;);
+    return product(a, make(b.d, b.n));
+  }
+  function dimension(n, label = &#x27;차원&#x27;) {
+    if (!Number.isInteger(n) || n &lt; 1 || n &gt; limits.dimension)
+      fail(`${label}은 1, 2, 3 중 하나여야 합니다.`);
+    return n;
+  }
+  function matrix(A, label = &#x27;행렬&#x27;) {
+    if (!Array.isArray(A) || !A.length) fail(`${label}의 성분을 입력하세요.`);
+    dimension(A.length, `${label}의 행 수`);
+    if (!Array.isArray(A[0]) || !A[0].length) fail(`${label}의 성분을 입력하세요.`);
+    const width = dimension(A[0].length, `${label}의 열 수`);
+    return Array.from(A, (row, i) =&gt; {
+      if (!Array.isArray(row) || row.length !== width) fail(`${label}의 각 행은 같은 수의 성분을 가져야 합니다.`);
+      return Array.from(row, (entry, j) =&gt; {
+        try { return rational(entry); }
+        catch (error) { fail(`${label}의 (${i + 1}, ${j + 1}) 성분: ${error.message}`); }
+      });
+    });
+  }
+  function identity(n) {
+    dimension(n);
+    return Array.from({ length: n }, (_, i) =&gt; Array.from({ length: n }, (_, j) =&gt; i === j ? ONE : ZERO));
+  }
+  function multiply(A, B) {
+    A = matrix(A); B = matrix(B);
+    if (A[0].length !== B.length) fail(&#x27;행렬 곱에서는 앞 행렬의 열 수와 뒤 행렬의 행 수가 같아야 합니다.&#x27;);
+    return A.map(row =&gt; B[0].map((_, j) =&gt; row.reduce((sum, q, k) =&gt; add(sum, product(q, B[k][j])), ZERO)));
+  }
+  function determinant(A) {
+    A = matrix(A);
+    if (A.length !== A[0].length) fail(&#x27;행렬식은 정사각행렬에 대해 구합니다.&#x27;);
+    if (A.length === 1) return A[0][0];
+    if (A.length === 2) return subtract(product(A[0][0], A[1][1]), product(A[0][1], A[1][0]));
+    const minor = (j, k) =&gt; subtract(product(A[1][j], A[2][k]), product(A[1][k], A[2][j]));
+    return add(subtract(product(A[0][0], minor(1, 2)), product(A[0][1], minor(0, 2))), product(A[0][2], minor(0, 1)));
+  }
+  function invert(A, label, basis) {
+    A = matrix(A, label);
+    const n = A.length;
+    if (n !== A[0].length) fail(`${label}은 정사각행렬이어야 합니다.`);
+    const I = identity(n), aug = A.map((row, i) =&gt; row.concat(I[i]));
+    for (let j = 0; j &lt; n; j++) {
+      const pivot = aug.findIndex((row, i) =&gt; i &gt;= j &amp;&amp; row[j].n !== 0n);
+      if (pivot &lt; 0) fail(basis ? `${label} 벡터들이 일차종속이므로 기저로 사용할 수 없습니다.` : `${label}의 역행렬이 없습니다. 행렬식이 0입니다.`);
+      [aug[j], aug[pivot]] = [aug[pivot], aug[j]];
+      const p = aug[j][j];
+      aug[j] = aug[j].map(q =&gt; quotient(q, p));
+      for (let i = 0; i &lt; n; i++) {
+        if (i === j || aug[i][j].n === 0n) continue;
+        const factor = aug[i][j];
+        aug[i] = aug[i].map((q, k) =&gt; subtract(q, product(factor, aug[j][k])));
+      }
+    }
+    return aug.map(row =&gt; row.slice(n));
+  }
+  function inverse(A, label = &#x27;행렬&#x27;) { return invert(A, label, false); }
+  function validateBasis(A, label = &#x27;기저&#x27;) {
+    A = matrix(A, label); invert(A, label, true); return A;
+  }
+  function transform(M, PB, PA) {
+    M = matrix(M, &#x27;표준행렬&#x27;); PB = matrix(PB, &#x27;정의역 기저&#x27;); PA = matrix(PA, &#x27;공역 기저&#x27;);
+    const m = M.length, n = M[0].length;
+    if (PB.length !== n || PB[0].length !== n) fail(`정의역 기저 행렬은 ${n}×${n}이어야 합니다.`);
+    if (PA.length !== m || PA[0].length !== m) fail(`공역 기저 행렬은 ${m}×${m}이어야 합니다.`);
+    invert(PB, &#x27;정의역 기저&#x27;, true);
+    return multiply(multiply(invert(PA, &#x27;공역 기저&#x27;, true), M), PB);
+  }
+  function columns(A) {
+    A = matrix(A); return A[0].map((_, j) =&gt; A.map(row =&gt; row[j]));
+  }
+  function applyVector(A, v) {
+    A = matrix(A);
+    if (!Array.isArray(v) || v.length !== A[0].length) fail(`벡터에는 ${A[0].length}개의 성분이 필요합니다.`);
+    return multiply(A, v.map(q =&gt; [q])).map(row =&gt; row[0]);
+  }
+  function scale(A, q) { q = rational(q); return matrix(A).map(row =&gt; row.map(a =&gt; product(a, q))); }
+  function equal(A, B) {
+    A = matrix(A); B = matrix(B);
+    return A.length === B.length &amp;&amp; A[0].length === B[0].length &amp;&amp;
+      A.every((row, i) =&gt; row.every((a, j) =&gt; a.n === B[i][j].n &amp;&amp; a.d === B[i][j].d));
+  }
+  return Object.freeze({ parse, format, toNumber, identity, multiply, inverse, transform, columns,
+    determinant, validateBasis, matrix, applyVector, scale, equal, add, subtract, product, quotient, negate, limits });
+})();
+
+  const representation = (() =&gt; {
+    const panel = el(&quot;representation-view&quot;);
+    const q = key =&gt; root.querySelector(&quot;[data-cb-&quot; + key + &quot;]&quot;);
+    const plots = [...panel.querySelectorAll(&quot;[data-cb-plot]&quot;)];
+    const presets = {
+      identity3: { M:[[1,0,0],[0,1,0],[0,0,1]], PB:[[1,1,0],[0,1,1],[0,0,1]], PA:[[2,0,1],[0,1,0],[0,0,1]] },
+      different2: { M:[[2,1],[0,1]], PB:[[1,1],[0,1]], PA:[[1,0],[1,1]] },
+      same3: { M:[[2,1,0],[1,2,0],[0,0,1]], PB:[[1,1,0],[0,1,1],[1,0,1]], PA:[[1,1,0],[0,1,1],[1,0,1]] },
+      rectangular: { M:[[1,2,0],[0,1,0]], PB:[[1,1,0],[0,1,0],[0,0,1]], PA:[[1,0],[1,1]] }
+    };
+    let raw, calculated = null, geometrySupported = true, selected = null, az = initialAz, tilt = initialTilt, pending = 0;
+    const basisText={PB:[],PA:[]};
+    const names = { M:&quot;표준행렬 M&quot;, PB:&quot;정의역의 기저 ℬ&quot;, PA:&quot;공역의 기저 𝒜&quot; };
+    const display = value =&gt; basisMath.format(value).replace(/-/g,&quot;−&quot;);
+    const exactTuple = vector =&gt; &quot;(&quot; + vector.map(display).join(&quot;, &quot;) + &quot;)&quot;;
+    const numeric = matrix =&gt; matrix.map(row =&gt; row.map(basisMath.toNumber));
+    const dimension = () =&gt; ({ n:raw.M[0].length, m:raw.M.length });
+
+    function basisDirectionsVisible(matrix) {
+      const vectors = basisMath.columns(matrix).map(v =&gt; {
+        const numbers = v.map(basisMath.toNumber), length = norm(numbers);
+        return numbers.map(value=&gt;value/length);
+      });
+      if(vectors.length===1)return true;
+      if(vectors.length===2)return Math.abs(vectors[0][0]*vectors[1][1]-vectors[0][1]*vectors[1][0])&gt;1e-9;
+      const [u,v,w]=vectors;
+      return Math.abs(u[0]*(v[1]*w[2]-v[2]*w[1])-u[1]*(v[0]*w[2]-v[2]*w[0])+u[2]*(v[0]*w[1]-v[1]*w[0]))&gt;1e-9;
+    }
+
+    function seedBasisText(key) {
+      basisText[key]=raw[key][0].map((_,j)=&gt;raw[key].map(row=&gt;String(row[j])).join(&quot;, &quot;));
+    }
+
+    function vectorParts(value) {
+      let text=String(value).trim();
+      if((text.startsWith(&quot;(&quot;)&amp;&amp;text.endsWith(&quot;)&quot;))||(text.startsWith(&quot;[&quot;)&amp;&amp;text.endsWith(&quot;]&quot;)))text=text.slice(1,-1);
+      return text.split(/[,，]/).map(value=&gt;value.trim());
+    }
+
+    function editors() {
+      const {n,m} = dimension();
+      q(&quot;n&quot;).value = String(n); q(&quot;m&quot;).value = String(m);
+      const matrixBox=root.querySelector(&#x27;[data-cb-editor=&quot;M&quot;]&#x27;);
+      matrixBox.style.setProperty(&quot;--lv-cols&quot;,n);
+      matrixBox.replaceChildren();
+      raw.M.forEach((row,i)=&gt;row.forEach((value,j)=&gt;{
+        const field=document.createElement(&quot;input&quot;);
+        field.type=&quot;text&quot;;field.inputMode=&quot;text&quot;;field.autocomplete=&quot;off&quot;;field.spellcheck=false;
+        field.className=&quot;form-control tabular-nums&quot;;field.maxLength=basisMath.limits.inputLength;
+        field.dataset.cbField=&quot;M&quot;;field.dataset.cbRow=String(i);field.dataset.cbCol=String(j);
+        field.setAttribute(&quot;aria-label&quot;,&quot;표준행렬 M, &quot;+(i+1)+&quot;행 &quot;+(j+1)+&quot;열&quot;);
+        field.value=String(value);matrixBox.append(field);
+      }));
+      for(const [key,size,letter] of [[&quot;PB&quot;,n,&quot;b&quot;],[&quot;PA&quot;,m,&quot;a&quot;]]) {
+        const box=root.querySelector(&#x27;[data-cb-editor=&quot;&#x27;+key+&#x27;&quot;]&#x27;);box.replaceChildren();
+        for(let j=0;j&lt;size;j++) {
+          const name=letter+subscript[j];
+          const row=document.createElement(&quot;div&quot;);row.className=&quot;cb-vector-row&quot;;row.dataset.cbVectorRow=String(j);
+          const label=document.createElement(&quot;span&quot;);label.className=&quot;cb-vector-name&quot;;label.textContent=name+&quot; =&quot;;
+          const left=document.createElement(&quot;span&quot;),right=document.createElement(&quot;span&quot;);
+          left.textContent=&quot;(&quot;;right.textContent=&quot;)&quot;;left.setAttribute(&quot;aria-hidden&quot;,&quot;true&quot;);right.setAttribute(&quot;aria-hidden&quot;,&quot;true&quot;);
+          const field=document.createElement(&quot;input&quot;);
+          field.type=&quot;text&quot;;field.inputMode=&quot;text&quot;;field.autocomplete=&quot;off&quot;;field.spellcheck=false;
+          field.className=&quot;form-control tabular-nums cb-vector-input&quot;;
+          field.maxLength=basisMath.limits.inputLength*size+size*2;
+          field.dataset.cbVectorField=key;field.dataset.cbVectorIndex=String(j);
+          field.setAttribute(&quot;aria-label&quot;,names[key]+&quot;의 &quot;+name+&quot;, 성분을 쉼표로 구분&quot;);
+          field.placeholder=Array.from({length:size},(_,i)=&gt;String(Number(i===j))).join(&quot;, &quot;);
+          field.value=basisText[key][j];row.append(label,left,field,right);box.append(row);
+        }
+      }
+    }
+
+
+    function setPreset(name) {
+      raw = Object.fromEntries(Object.entries(presets[name]).map(([key,matrix]) =&gt; [key,matrix.map(row=&gt;row.map(String))]));
+      seedBasisText(&quot;PB&quot;);seedBasisText(&quot;PA&quot;);
+      selected = null;
+      q(&quot;preset&quot;).value = name;
+      editors(); calculate();
+    }
+
+    function error(message) {
+      calculated = null;
+      q(&quot;error&quot;).textContent = message;
+      q(&quot;error&quot;).hidden = false;
+      q(&quot;results&quot;).hidden = true;
+      syncRotation();
+    }
+
+    function calculate() {
+      const parsed = {M:[],PB:[],PA:[]};
+      let firstError = &quot;&quot;;
+      const matrixBox=root.querySelector(&#x27;[data-cb-editor=&quot;M&quot;]&#x27;);matrixBox.removeAttribute(&quot;aria-invalid&quot;);
+      parsed.M=raw.M.map((row,i)=&gt;row.map((value,j)=&gt;{
+        const field=matrixBox.querySelector(&#x27;[data-cb-row=&quot;&#x27;+i+&#x27;&quot;][data-cb-col=&quot;&#x27;+j+&#x27;&quot;]&#x27;);
+        try {
+          const result=basisMath.parse(String(value).replace(/−/g,&quot;-&quot;));
+          field.setAttribute(&quot;aria-invalid&quot;,&quot;false&quot;);return result;
+        } catch(e) {
+          field.setAttribute(&quot;aria-invalid&quot;,&quot;true&quot;);
+          if(!firstError)firstError=&quot;M의 &quot;+(i+1)+&quot;행 &quot;+(j+1)+&quot;열: &quot;+e.message;
+          return null;
+        }
+      }));
+      for(const [key,letter] of [[&quot;PB&quot;,&quot;b&quot;],[&quot;PA&quot;,&quot;a&quot;]]) {
+        const box=root.querySelector(&#x27;[data-cb-editor=&quot;&#x27;+key+&#x27;&quot;]&#x27;);box.removeAttribute(&quot;aria-invalid&quot;);
+        const size=raw[key].length,columns=[];
+        for(let j=0;j&lt;size;j++) {
+          const field=box.querySelector(&#x27;[data-cb-vector-index=&quot;&#x27;+j+&#x27;&quot;]&#x27;);
+          const parts=vectorParts(basisText[key][j]),name=letter+subscript[j];
+          if(parts.length!==size) {
+            field.setAttribute(&quot;aria-invalid&quot;,&quot;true&quot;);
+            if(!firstError)firstError=name+&quot;: 성분 &quot;+size+&quot;개를 쉼표로 구분해 입력하세요.&quot;;
+            columns.push(Array(size).fill(null));continue;
+          }
+          let valid=true;
+          const vector=parts.map((part,i)=&gt;{
+            try{return basisMath.parse(part.replace(/−/g,&quot;-&quot;));}
+            catch(e){
+              valid=false;
+              if(!firstError)firstError=name+&quot;의 &quot;+(i+1)+&quot;번째 성분: &quot;+e.message;
+              return null;
+            }
+          });
+          field.setAttribute(&quot;aria-invalid&quot;,String(!valid));columns.push(vector);
+          if(valid)parts.forEach((part,i)=&gt;raw[key][i][j]=part);
+        }
+        parsed[key]=Array.from({length:size},(_,i)=&gt;columns.map(vector=&gt;vector[i]));
+      }
+      if (firstError) { error(firstError); return; }
+      for (const key of [&quot;PB&quot;,&quot;PA&quot;]) {
+        try { basisMath.validateBasis(parsed[key],names[key]); }
+        catch (e) {
+          root.querySelector(&#x27;[data-cb-editor=&quot;&#x27;+key+&#x27;&quot;]&#x27;).setAttribute(&quot;aria-invalid&quot;,&quot;true&quot;);
+          error(e.message); return;
+        }
+      }
+      try {
+        const C = basisMath.transform(parsed.M,parsed.PB,parsed.PA);
+        const images = basisMath.multiply(parsed.M,parsed.PB);
+        calculated = { ...parsed, C, images,
+          b:basisMath.columns(parsed.PB), a:basisMath.columns(parsed.PA),
+          image:basisMath.columns(images), c:basisMath.columns(C) };
+        // Check that numeric geometry can also represent every exact value.
+        [parsed.PB,parsed.PA,images,C].forEach(numeric);
+        geometrySupported=basisDirectionsVisible(parsed.PB)&amp;&amp;basisDirectionsVisible(parsed.PA);
+      } catch (e) { error(e.message); return; }
+      q(&quot;error&quot;).hidden = true; q(&quot;error&quot;).textContent = &quot;&quot;;
+      q(&quot;results&quot;).hidden = false;
+      q(&quot;diagram&quot;).hidden = !geometrySupported;
+      q(&quot;geometry-warning&quot;).hidden = geometrySupported;
+      q(&quot;geometry-warning&quot;).textContent = geometrySupported ? &quot;&quot; : &quot;기저벡터의 방향이 너무 가까워 그림에서 구별하기 어렵습니다. 아래 행렬은 정확한 계산 결과입니다.&quot;;
+      renderResults(); syncRotation(); drawRepresentation();
+    }
+
+    function select(index) {
+      const focused=document.activeElement?.dataset?.cbColumn;
+      selected = selected === index ? null : index;
+      renderResults(); drawRepresentation();
+      if(focused!==undefined)q(&quot;matrix-result&quot;).querySelector(&#x27;[data-cb-column=&quot;&#x27;+focused+&#x27;&quot;]&#x27;)?.focus({preventScroll:true});
+    }
+
+    function renderResults() {
+      if (!calculated) return;
+      const {n,m} = dimension();
+      const identity = n===m &amp;&amp; basisMath.equal(calculated.M,basisMath.identity(n));
+      q(&quot;map-label&quot;).textContent = &quot;T : &quot;+dimensions[n]+&quot; → &quot;+dimensions[m]+(identity ? &quot; · 항등함수&quot; : &quot;&quot;);
+      q(&quot;domain-label&quot;).textContent = &quot;입력 &quot;+dimensions[n];
+      q(&quot;codomain-label&quot;).textContent = &quot;출력 &quot;+dimensions[m];
+      const result = q(&quot;matrix-result&quot;); result.replaceChildren();
+      const label = document.createElement(&quot;span&quot;); label.innerHTML = &quot;[T]&lt;sub&gt;𝒜←ℬ&lt;/sub&gt; =&quot;;
+      const matrix = document.createElement(&quot;span&quot;); matrix.className = &quot;lv-column-matrix&quot;;
+      matrix.style.setProperty(&quot;--lv-matrix-rows&quot;,m);
+      matrix.setAttribute(&quot;role&quot;,&quot;group&quot;); matrix.setAttribute(&quot;aria-label&quot;,&quot;선형함수 T의 B에서 A로의 표현행렬&quot;);
+      calculated.c.forEach((column,j) =&gt; {
+        const button = document.createElement(&quot;button&quot;);
+        button.type = &quot;button&quot;; button.className = &quot;btn lv-column&quot;;
+        button.dataset.cbColumn = String(j);
+        button.style.setProperty(&quot;--lv-column-color&quot;,basisColors[j]);
+        button.setAttribute(&quot;aria-pressed&quot;,String(j===selected));
+        button.setAttribute(&quot;aria-label&quot;,(j+1)+&quot;번째 열, [T(b&quot;+subscript[j]+&quot;)] A = &quot;+exactTuple(column));
+        column.forEach(value =&gt; button.append(mathEntry(display(value))));
+        matrix.append(button);
+      });
+      result.append(label,matrix);
+      const descriptions = selected===null
+        ? [Array.from({length:n},(_,j)=&gt;&quot;b&quot;+subscript[j]).join(&quot;, &quot;), Array.from({length:n},(_,j)=&gt;&quot;T(b&quot;+subscript[j]+&quot;)&quot;).join(&quot;, &quot;), &quot;[bⱼ]ℬ = eⱼ&quot;, &quot;각 T(bⱼ)의 𝒜-좌표&quot;]
+        : [&quot;b&quot;+subscript[selected]+&quot; = &quot;+exactTuple(calculated.b[selected]),
+          &quot;T(b&quot;+subscript[selected]+&quot;) = &quot;+exactTuple(calculated.image[selected]),
+          &quot;[b&quot;+subscript[selected]+&quot;]ℬ = &quot;+exactTuple(basisMath.identity(n).map(row=&gt;row[selected])),
+          &quot;[T(b&quot;+subscript[selected]+&quot;)]𝒜 = &quot;+exactTuple(calculated.c[selected])];
+      descriptions.forEach((text,i) =&gt; panel.querySelector(&#x27;[data-cb-caption=&quot;&#x27;+i+&#x27;&quot;]&#x27;).textContent=text);
+      q(&quot;column-equation&quot;).textContent = selected===null
+        ? &quot;j번째 열 = [T(bⱼ)]𝒜&quot;
+        : imageExpansion(selected);
+      const has3D = geometrySupported &amp;&amp; (n===3 || m===3);
+      q(&quot;rotation-hint&quot;).hidden = !has3D;
+      q(&quot;reset-camera&quot;).hidden = !has3D;
+    }
+
+    function imageExpansion(j) {
+      const terms = [];
+      calculated.c[j].forEach((value,k) =&gt; {
+        if (value.n===0n) return;
+        const negative=value.n&lt;0n;
+        const absolute=negative ? basisMath.negate(value) : value;
+        const coefficient=absolute.n===absolute.d ? &quot;&quot; : display(absolute)+&quot; &quot;;
+        terms.push((terms.length ? (negative?&quot; − &quot;:&quot; + &quot;) : (negative?&quot;−&quot;:&quot;&quot;))+coefficient+&quot;a&quot;+subscript[k]);
+      });
+      return &quot;T(b&quot;+subscript[j]+&quot;) = &quot;+(terms.join(&quot;&quot;)||&quot;0&quot;);
+    }
+
+    function drawRepresentation() {
+      if (!representationView || !calculated || !geometrySupported || panel.hidden) return;
+      const {n,m}=dimension();
+      const b=calculated.b.map(v=&gt;v.map(basisMath.toNumber));
+      const a=calculated.a.map(v=&gt;v.map(basisMath.toNumber));
+      const image=calculated.image.map(v=&gt;v.map(basisMath.toNumber));
+      const coordinates=calculated.c.map(v=&gt;v.map(basisMath.toNumber));
+      let segments=[];
+      if (selected!==null) {
+        let start=Array.from({length:m},()=&gt;basisMath.parse(&quot;0&quot;));
+        calculated.c[selected].forEach((coefficient,k)=&gt;{
+          if (coefficient.n===0n) return;
+          const end=start.map((value,i)=&gt;basisMath.add(value,basisMath.product(coefficient,calculated.a[k][i])));
+          segments.push({start:start.map(basisMath.toNumber),end:end.map(basisMath.toNumber),color:basisColors[selected]}); start=end;
+        });
+      }
+      const groups=[b,[...image,...a,...segments.flatMap(s=&gt;[s.start,s.end])]];
+      const grids=groups.map(group=&gt;pathGrid(group));
+      const physicalWidth=Math.min(...plots.map(plot=&gt;Math.min(Math.round(plot.getBoundingClientRect().width)||180,plot.clientHeight||238)));
+      const pixels=physicalWidth*(n===3||m===3 ? .34 : .39);
+      const panels=[
+        {dim:n,vectors:b,frame:null,axisName:&quot;x&quot;,title:&quot;입력 기저벡터의 표준좌표&quot;,names:b.map((_,j)=&gt;&quot;b&quot;+subscript[j])},
+        {dim:m,vectors:image,frame:null,axisName:&quot;y&quot;,title:&quot;기저벡터의 상의 표준좌표&quot;,names:image.map((_,j)=&gt;&quot;T(b&quot;+subscript[j]+&quot;)&quot;)},
+        {dim:n,vectors:b,frame:b,axisName:&quot;β&quot;,title:&quot;입력 기저 B에서의 좌표&quot;,names:b.map((_,j)=&gt;&quot;b&quot;+subscript[j]),coordinates:b.map((_,j)=&gt;Array.from({length:n},(_,i)=&gt;Number(i===j)))},
+        {dim:m,vectors:image,frame:a,axisName:&quot;α&quot;,title:&quot;출력 기저 A에서의 좌표&quot;,names:image.map((_,j)=&gt;&quot;T(b&quot;+subscript[j]+&quot;)&quot;),coordinates}
+      ];
+      panels.forEach((item,i)=&gt;{
+        const {limit,spacing,divisions}=grids[i%2];
+        const arrows=item.vectors.map((v,j)=&gt;({v,name:item.names[j],coordinates:item.coordinates?.[j],color:basisColors[j],basisIndex:j,tracked:j===selected}));
+        if(i===3) a.forEach((v,k)=&gt;arrows.unshift({v,name:&quot;a&quot;+subscript[k],color:&quot;var(--muted-foreground)&quot;,sample:true}));
+        draw(plots[i],item.dim,arrows,[],limit,pixels/limit,{
+          frame:item.frame,axisName:item.axisName,title:item.title,spacing,divisions,az,tilt,
+          allLabels:true,inactiveOpacity:.55,neutralFrame:true,numberTicks:true,segments:i===3?segments:[]
+        });
+        const exactVectors=i===0?calculated.b:i===1?calculated.image:i===2?basisMath.columns(basisMath.identity(n)):calculated.c;
+        const descriptions=item.names.map((name,j)=&gt;name+(i&gt;=2?&quot;의 기저 좌표 &quot;:&quot; = &quot;)+exactTuple(exactVectors[j]));
+        if(i===3)calculated.a.forEach((vector,k)=&gt;descriptions.push(&quot;출력 기저 a&quot;+subscript[k]+&quot; = &quot;+exactTuple(vector)));
+        plots[i].setAttribute(&quot;aria-label&quot;,[item.title,dimensions[item.dim],...descriptions].join(&quot; · &quot;));
+      });
+    }
+
+    root.addEventListener(&quot;input&quot;,event=&gt;{
+      const field=event.target;
+      if(field.hasAttribute(&quot;data-cb-vector-field&quot;)) {
+        basisText[field.dataset.cbVectorField][Number(field.dataset.cbVectorIndex)]=field.value;
+        q(&quot;preset&quot;).value=&quot;&quot;;calculate();return;
+      }
+      if(!field.hasAttribute(&quot;data-cb-field&quot;))return;
+      raw[field.dataset.cbField][Number(field.dataset.cbRow)][Number(field.dataset.cbCol)]=field.value;
+      q(&quot;preset&quot;).value=&quot;&quot;; calculate();
+    });
+    root.addEventListener(&quot;change&quot;,event=&gt;{
+      const target=event.target;
+      if(target.hasAttribute(&quot;data-cb-vector-field&quot;)) {
+        const key=target.dataset.cbVectorField,j=Number(target.dataset.cbVectorIndex);
+        if(basisText[key][j]!==target.value) {
+          basisText[key][j]=target.value;q(&quot;preset&quot;).value=&quot;&quot;;calculate();
+        }
+        if(target.getAttribute(&quot;aria-invalid&quot;)===&quot;false&quot;) {
+          target.value=vectorParts(target.value).join(&quot;, &quot;);basisText[key][j]=target.value;
+        }
+        return;
+      }
+      if(target===q(&quot;preset&quot;)) {
+        if(presets[target.value])setPreset(target.value);
+      } else if(target===q(&quot;n&quot;)||target===q(&quot;m&quot;)) {
+        const old=dimension(),n=Number(q(&quot;n&quot;).value),m=Number(q(&quot;m&quot;).value);
+        raw.M=Array.from({length:m},(_,i)=&gt;Array.from({length:n},(_,j)=&gt;raw.M[i]?.[j]??String(Number(i===j))));
+        if(n!==old.n){raw.PB=basisMath.identity(n).map(row=&gt;row.map(basisMath.format));seedBasisText(&quot;PB&quot;);}
+        if(m!==old.m){raw.PA=basisMath.identity(m).map(row=&gt;row.map(basisMath.format));seedBasisText(&quot;PA&quot;);}
+        q(&quot;preset&quot;).value=&quot;&quot;; selected=null; editors(); calculate();
+      }
+    });
+    panel.addEventListener(&quot;click&quot;,event=&gt;{
+      const button=event.target.closest(&quot;button&quot;);
+      if(!button)return;
+      if(button.hasAttribute(&quot;data-cb-column&quot;))select(Number(button.dataset.cbColumn));
+      else if(button===q(&quot;reset-camera&quot;)){az=initialAz;tilt=initialTilt;drawRepresentation();}
+    });
+    const syncRotation=installPlotRotation(plots,
+      plot=&gt;({enabled:representationView &amp;&amp; !!calculated &amp;&amp; geometrySupported &amp;&amp; (Number(plot.dataset.cbPlot)%2===0?dimension().n:dimension().m)===3,az,tilt}),
+      (newAz,newTilt)=&gt;{az=newAz;tilt=newTilt;drawRepresentation();},select);
+    if(typeof ResizeObserver===&quot;function&quot;) {
+      const observer=new ResizeObserver(()=&gt;{
+        cancelAnimationFrame(pending);pending=requestAnimationFrame(drawRepresentation);
+      });
+      plots.forEach(plot=&gt;observer.observe(plot));
+    }
+    setPreset(&quot;identity3&quot;);
+    return { draw:drawRepresentation, setVisible:visible=&gt;{panel.hidden=!visible;q(&quot;settings&quot;).hidden=!visible;syncRotation();if(visible)drawRepresentation();} };
+  })();
 
   const smallInteger=()=&gt;Math.floor(Math.random()*7)-3;
   root.addEventListener(&quot;input&quot;,(event)=&gt;{
@@ -3866,18 +4559,34 @@ html&gt;body{padding:0}&lt;/style&gt;
   root.addEventListener(&quot;click&quot;,(event)=&gt;{
     const b=event.target.closest(&quot;button&quot;);
     if (!b || b.disabled) return;
-    if (b===el(&quot;view-spaces&quot;) || b===el(&quot;view-composition&quot;)) {
+    if (b===el(&quot;view-spaces&quot;) || b===el(&quot;view-composition&quot;) || b===el(&quot;view-representation&quot;)) {
+      const isRepresentation=b===el(&quot;view-representation&quot;);
       const next=b===el(&quot;view-composition&quot;);
-      if (next===compositionView) return;
-      compositionView=next;
-      el(&quot;view-spaces&quot;).setAttribute(&quot;aria-pressed&quot;,String(!next));
-      el(&quot;view-composition&quot;).setAttribute(&quot;aria-pressed&quot;,String(next));
-      el(&quot;spaces-view&quot;).hidden=next;
-      el(&quot;composition-view&quot;).hidden=!next;
-      refreshSvd();
-      if (next) refreshComposition();
-      summarize();
-      drawPlots();
+      if (isRepresentation===representationView &amp;&amp; (isRepresentation || next===compositionView)) return;
+      representationView=isRepresentation;
+      syncMatrixVisibility();
+      el(&quot;view-spaces&quot;).setAttribute(&quot;aria-pressed&quot;,String(!isRepresentation &amp;&amp; !next));
+      el(&quot;view-composition&quot;).setAttribute(&quot;aria-pressed&quot;,String(!isRepresentation &amp;&amp; next));
+      el(&quot;view-representation&quot;).setAttribute(&quot;aria-pressed&quot;,String(isRepresentation));
+      for (const key of [&quot;spaces&quot;,&quot;composition&quot;,&quot;representation&quot;]) {
+        const tab=el(&quot;view-&quot;+key),active=tab===b;
+        tab.setAttribute(&quot;aria-selected&quot;,String(active));
+        tab.setAttribute(&quot;tabindex&quot;,active?&quot;0&quot;:&quot;-1&quot;);
+      }
+      root.querySelector(&quot;.lv-settings&quot;).hidden=isRepresentation;
+      el(&quot;legacy-toolbar&quot;).hidden=isRepresentation;
+      el(&quot;spaces-view&quot;).hidden=isRepresentation || next;
+      el(&quot;composition-view&quot;).hidden=isRepresentation || !next;
+      representation.setVisible(isRepresentation);
+      if (isRepresentation) {
+        for (const key of [&quot;eigen-summary&quot;,&quot;svd-summary&quot;,&quot;inspect&quot;]) el(key).hidden=true;
+      } else {
+        compositionView=next;
+        refreshSvd();
+        if (next) refreshComposition();
+        summarize();
+        drawPlots();
+      }
     } else if (b===el(&quot;random&quot;)) {
       setMatrix(Array.from({length:m()},()=&gt;Array.from({length:n()},smallInteger)));
     } else if (b===el(&quot;symmetric&quot;)) {
@@ -3888,17 +4597,16 @@ html&gt;body{padding:0}&lt;/style&gt;
       state.az=initialAz;
       state.tilt=initialTilt;
       drawPlots();
-    } else if (b.hasAttribute(&quot;data-track-basis&quot;)) {
-      selectTrackedBasis(Number(b.dataset.trackBasis));
     } else if (b.hasAttribute(&quot;data-eigen-index&quot;)) {
       state.active=Number(b.dataset.eigenIndex);
       showBasisColumn(null);
       const next=el(&quot;eigen&quot;).querySelector(&#x27;[data-eigen-index=&quot;&#x27;+state.active+&#x27;&quot;]&#x27;);
       if (next &amp;&amp; document.activeElement===document.body) next.focus();
     } else if (b.hasAttribute(&quot;data-basis-vector&quot;)) {
-      const column = Number(b.dataset.basisVector);
-      showBasisColumn(column === basisColumn ? null : column);
-      el(&quot;columns&quot;).querySelector(&#x27;[data-basis-vector=&quot;&#x27;+column+&#x27;&quot;]&#x27;)?.focus();
+      const column=Number(b.dataset.basisVector);
+      if(compositionView)selectTrackedBasis(column);
+      else showBasisColumn(column===basisColumn?null:column);
+      el(&quot;basis&quot;).querySelector(&#x27;[data-basis-vector=&quot;&#x27;+column+&#x27;&quot;]&#x27;)?.focus({preventScroll:true});
     } else if (b.hasAttribute(&quot;data-move-earlier&quot;) || b.hasAttribute(&quot;data-move-later&quot;)) {
       const earlier = b.hasAttribute(&quot;data-move-earlier&quot;);
       const from = Number(earlier ? b.dataset.moveEarlier : b.dataset.moveLater);
@@ -3922,12 +4630,16 @@ html&gt;body{padding:0}&lt;/style&gt;
       summarize();
       drawPlots();
     } else if (b.hasAttribute(&quot;data-singular-vector&quot;)) {
-      singularColumn = Number(b.dataset.singularVector);
-      el(&quot;svd-vectors&quot;).querySelectorAll(&quot;button&quot;).forEach((button,i)=&gt;
-        button.setAttribute(&quot;aria-pressed&quot;,String(i===singularColumn)));
-      updateSvdPair();
-      drawPlots();
+      selectTrackedBasis(Number(b.dataset.singularVector));
     }
+  });
+  root.querySelector(&quot;.lv-view-switch&quot;).addEventListener(&quot;keydown&quot;,event=&gt;{
+    const tabs=[...root.querySelectorAll(&#x27;[role=&quot;tab&quot;]&#x27;)];
+    const index=tabs.indexOf(event.target);
+    if(index&lt;0)return;
+    const next=event.key===&quot;ArrowRight&quot;?(index+1)%tabs.length:event.key===&quot;ArrowLeft&quot;?(index+tabs.length-1)%tabs.length:event.key===&quot;Home&quot;?0:event.key===&quot;End&quot;?tabs.length-1:null;
+    if(next===null)return;
+    event.preventDefault();tabs[next].click();tabs[next].focus({preventScroll:true});
   });
   const syncPlotRotation = installPlotRotation(
     [el(&quot;input-plot&quot;),el(&quot;output-plot&quot;),directInputPlot,directOutputPlot,svdInputPlot,svdOutputPlot,...stagePlots],
